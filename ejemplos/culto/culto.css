@@ -241,3 +241,93 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 .culto-footer a:hover { color: var(--bronce); }
 
 .lib-notes { border-top: 1px solid var(--linea); }
+
+/* ==========================================================================
+   Ajustes de diciembre (culto.js acompaña lo interactivo)
+   ========================================================================== */
+
+/* ---------- Mandamientos: descripción a la derecha del título y tarjeta entera clickeable ---------- */
+.cf-item.is-link { cursor: pointer; }
+.cf-item__head, .cf-item__acc { z-index: 1; }
+@media (min-width: 761px) {
+  .cf-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .cf-item__head { justify-content: flex-start; gap: 1.1rem; }
+  .cf-item__num { order: -1; min-width: 1.6em; }
+  .cf-item__content { display: flex; align-items: center; gap: 1.4rem; }
+  .cf-item__content > p { flex: 1; margin: 0; }
+  .cf-item__content .cf-more { flex: 0 0 auto; margin: 0; }
+  /* Cerrada, la descripción no ocupa alto pero tampoco salta: entra desde la derecha al abrirse. */
+  .cf-item__content { opacity: 1; transform: none; transition: opacity .6s ease .1s, transform .7s cubic-bezier(.22, 1, .36, 1) .1s; }
+  .cf-js .cf-item:not(.is-open) .cf-item__content { opacity: 0; transform: translateX(1.5rem); transition-delay: 0s; }
+}
+
+/* ---------- Linterna: halo de bronce que sigue al cursor ---------- */
+[data-linterna], .linterna-fija { position: relative; }
+[data-linterna]::after, .linterna-fija::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle var(--linterna-r, 15rem) at var(--lx, 50%) var(--ly, 50%), rgba(240, 201, 122, var(--linterna-a, .2)), rgba(195, 155, 95, .06) 45%, transparent 72%);
+  opacity: 0; transition: opacity .45s ease; }
+[data-linterna].is-lit::after { opacity: 1; animation: linternaOn .55s steps(1, end); }
+/* Se prende como una linterna: dos parpadeos y queda. */
+@keyframes linternaOn { 0% { opacity: .55; } 14% { opacity: .1; } 28% { opacity: .85; } 42% { opacity: .3; } 56%, 100% { opacity: 1; } }
+.cf-card[data-linterna]::after { --linterna-r: 18rem; --linterna-a: .26; border-radius: 1rem; }
+.svc-cards li[data-linterna]::after { --linterna-r: 11rem; }
+/* Navbar y pie: siempre prendida (arranca en un lugar fijo y después sigue al cursor). */
+.linterna-fija::after { opacity: 1; transition: none; }
+/* La posición inicial va en el elemento (no en el ::after) para que la que pone culto.js la pise. */
+.site-nav__inner.linterna-fija { --lx: 2.2rem; --ly: 50%; }
+.culto-footer.linterna-fija { --lx: 12%; --ly: 30%; }
+.site-nav__inner.linterna-fija::after { --linterna-r: 9rem; --linterna-a: .32; z-index: 0; opacity: 0; transition: opacity .45s ease; }
+.brand-landed .site-nav__inner.linterna-fija::after { opacity: 1; }
+.culto-footer.linterna-fija { overflow: hidden; }
+.culto-footer.linterna-fija::after { --linterna-r: 24rem; --linterna-a: .16; z-index: 0; }
+.culto-footer__inner { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { [data-linterna].is-lit::after { animation: none; } }
+
+/* ---------- Entrá al templo: título centrado y las cuatro tarjetas en una fila, a todo el ancho ---------- */
+.cf-work__inner { width: min(1680px, calc(100vw - 2.5rem)); }
+.cf-work h2 { text-align: center; margin-inline: auto; }
+.cf-cards[data-cards="row"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.6vw, 1.75rem); }
+.cf-cards[data-cards="row"] .cf-card:nth-child(even) { margin: 0; }
+.cf-cards[data-cards="row"] .cf-card h3 { font-size: clamp(1.6rem, 2vw, 2rem); }
+@media (max-width: 1000px) { .cf-cards[data-cards="row"] { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; } }
+/* Teléfono: siguen una al lado de la otra, en un riel que se desliza. */
+@media (max-width: 600px) {
+  .cf-work__inner { width: 100%; }
+  .cf-work h2 { padding-inline: 1.25rem; }
+  .cf-cards[data-cards="row"] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78vw; gap: 1rem; padding: 0 1.25rem 1rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+  .cf-cards[data-cards="row"]::-webkit-scrollbar { display: none; }
+  .cf-cards[data-cards="row"] .cf-card { scroll-snap-align: start; }
+}
+
+/* ---------- Café: "Lo que pasa en la taza" con las tarjetas en una fila ---------- */
+.svc-cards--row { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(2rem, 5vh, 3.5rem); }
+.svc-cards--row li { overflow: hidden; }
+@media (max-width: 900px) { .svc-cards--row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; } }
+@media (max-width: 420px) { .svc-cards--row li { padding: 1rem; } .svc-cards--row b { font-size: 1.3rem; } }
+
+/* ---------- Ola de granos en pantallas táctiles: tocar para jugar ---------- */
+.culto-tap { position: absolute; z-index: 5; right: clamp(.8rem, 3vw, 1.5rem); top: clamp(.8rem, 3vw, 1.5rem); display: inline-flex; align-items: center; gap: .45rem;
+  padding: .6rem .95rem .6rem .75rem; border: 0; border-radius: 999px; background: rgba(11, 11, 10, .72); box-shadow: inset 0 0 0 1px rgba(195, 155, 95, .5);
+  color: var(--hueso); font: 500 .66rem/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); -webkit-tap-highlight-color: transparent; }
+.culto-tap .material-icons-round { font-size: 1.05rem; color: var(--bronce); }
+.cf-frame.is-playing .culto-tap { background: var(--bronce); color: var(--negro); box-shadow: none; }
+.cf-frame.is-playing .culto-tap .material-icons-round { color: var(--negro); }
+.cf-frame::after { content: ""; position: absolute; z-index: 3; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--bronce); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.cf-frame.is-playing::after { opacity: 1; }
+
+/* ---------- Sedes en el teléfono: tocar una sede despliega cómo llegar ---------- */
+@media (max-width: 900px) {
+  .service-accordion__item { align-items: flex-start; padding-right: 2.6rem; -webkit-tap-highlight-color: transparent; }
+  .service-accordion__item::after { content: "+"; position: absolute; right: .2rem; top: 1.35rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%;
+    background: none; box-shadow: inset 0 0 0 1px rgba(195, 155, 95, .5); color: var(--bronce); font: 300 1.3rem/1 "Outfit", system-ui, sans-serif; transition: transform .45s cubic-bezier(.22, 1, .36, 1), background-color .3s ease, color .3s ease; }
+  .service-accordion__item.is-open::after { transform: rotate(45deg); background: var(--bronce); color: var(--negro); }
+  .service-accordion__copy { min-width: 0; padding-top: .15rem; }
+  .service-accordion__copy .sede-num { display: block; margin-bottom: .35rem; font-size: 1rem; }
+  .service-accordion__item.is-open .service-accordion__copy p { display: block; margin: .6rem 0 0; color: var(--hueso-2); font-size: .92rem; line-height: 1.55; animation: sedeIn .4s cubic-bezier(.22, 1, .36, 1) both; }
+  .service-accordion__item.is-open .service-accordion__copy .sede-dir { margin: 0 0 .45rem; font-size: 1.35rem; }
+  .service-accordion__item.is-open .service-card__more { display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem; padding: .65rem 1rem; border-radius: 999px;
+    background: var(--bronce); color: var(--negro); font: 400 1.05rem/1 var(--cartel); letter-spacing: .08em; text-decoration: none; animation: sedeIn .4s cubic-bezier(.22, 1, .36, 1) .08s both; }
+  .service-accordion__item.is-open .service-card__more .material-icons-round { font-size: 1rem; }
+}
+@keyframes sedeIn { from { opacity: 0; transform: translateY(.4rem); } to { opacity: 1; transform: none; } }

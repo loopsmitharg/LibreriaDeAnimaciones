@@ -6,7 +6,7 @@
      .cf-fade      fundido + desplazamiento
      [data-frame]  portada que se abre con clip-path + parallax interno
      [data-item]   tarjetas-acordeón que se abren con el scroll (y con clic si el encabezado es <button>)
-     [data-card]   tarjetas que entran; la columna derecha con parallax
+     [data-card]   tarjetas que entran; la columna derecha con parallax (salvo en [data-cards="row"])
    Más: menú de navegación (barra que se oculta al bajar + panel móvil).
    ========================================================================== */
 (() => {
@@ -150,9 +150,9 @@
       yPercent: 5, ease: 'none',
       scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true },
     });
-    // Columna derecha: el marco se mueve un poco más lento que el scroll.
+    // Columna derecha: el marco se mueve un poco más lento que el scroll (no en data-cards="row": van alineadas).
     const box = card.querySelector('.cf-card__img');
-    if (box && i % 2 === 1 && matchMedia('(min-width: 720px)').matches) {
+    if (box && i % 2 === 1 && card.parentElement.dataset.cards !== 'row' && matchMedia('(min-width: 720px)').matches) {
       gsap.fromTo(box, { y: 40 }, { y: -40, ease: 'none',
         scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
     }

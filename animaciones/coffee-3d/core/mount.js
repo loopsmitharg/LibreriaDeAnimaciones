@@ -59,6 +59,18 @@ export async function mountScene(def, host, { roast = def.roast || "medium", rig
     const paint = (p) => { progress = p; inst.progress?.(p); api?.onProgress?.(p); };
     st = ScrollTrigger.create({ trigger: track, start: "top top", end: "bottom bottom", scrub: def.scrub ?? .7, onUpdate: (s) => paint(s.progress) });
     paint(0); stage.keep(st);
+    // params.velocity: la escena responde a la velocidad del scroll. Corre DESPUÉS del update del efecto,
+    // así el zoom y el balanceo se suman a la cámara que el efecto acaba de ubicar (no se acumulan entre cuadros).
+    if (o.velocity && !reducedMotion()) {
+      const fov0 = stage.camera.fov; let v = 0, spin = 0;
+      stage.tick((dt) => {
+        v = kit.damp(v, kit.clamp(st.getVelocity() / 2600, -1, 1), 5, dt);  // -1..1, suavizada
+        spin += v * dt * 1.8;
+        swarms.forEach((s) => { s.group.rotation.z = spin * .35; });
+        stage.camera.fov = fov0 + Math.abs(v) * 9; stage.camera.updateProjectionMatrix();
+        stage.camera.rotateZ(v * .06);
+      });
+    }
     ["wheel", "touchstart", "keydown"].forEach((t) => stage.on(window, t, stopAuto, { passive: true }));
   }
   if (reducedMotion() && !def.scroll) stage.paused = true;                    // movimiento reducido: la escena arranca quieta; Play la activa

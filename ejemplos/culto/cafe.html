@@ -21,6 +21,7 @@
   <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
   <script defer src="../../animaciones/cursor-invertido/script.js"></script>
+  <script defer src="culto.js"></script>
 
   <script type="importmap">{"imports":{"three":"../../assets/vendor/three/build/three.module.js","three/addons/":"../../assets/vendor/three/jsm/","cannon-es":"../../assets/vendor/cannon-es/cannon-es.js"}}</script>
   <script type="module" src="../../animaciones/cafeteria-ejemplo/shared/scenes.js"></script>
@@ -53,9 +54,9 @@
       <p class="cf-fade"><span class="rito">Una sola obsesión:</span> que cada taza salga igual de buena que la anterior.</p>
     </section>
 
-    <!-- Escena de scroll (coffee-3d · 11 Macro Journey) con textos de la marca -->
+    <!-- Escena de scroll (coffee-3d · 11 Macro Journey) con textos de la marca: 2,5 pantallas y reacción a la velocidad del scroll -->
     <section class="cf-story cf-story--dark" aria-label="Un grano, de cerca">
-      <div data-c3="journey" data-c3-scroll data-roast="espresso" data-captions="textos-grano"></div>
+      <div data-c3="journey" data-c3-scroll data-screens="2.5" data-velocity data-roast="espresso" data-captions="textos-grano"></div>
       <script type="application/json" id="textos-grano">[
         { "at": 0.02, "to": 0.18, "kicker": "I · El lote", "title": "Todos distintos", "text": "Ningún grano es igual a otro. Por eso probamos cada lote antes de servirlo." },
         { "at": 0.22, "to": 0.38, "kicker": "II · La elección", "title": "Elegimos uno", "text": "Y lo seguimos de cerca hasta la taza." },
@@ -71,13 +72,13 @@
       <div class="svc-prose">
         <p class="cf-fade">Trabajamos con café de especialidad y una carta corta a propósito: pocas cosas, bien hechas. El espresso es la base de casi todo, así que lo calibramos cada mañana y lo volvemos a probar a la tarde.</p>
         <p class="cf-fade">Si te gusta intenso, pedí un espresso o un cortado. Si preferís algo más suave, un filtrado del origen de la semana. Y si no sabés, preguntá: para eso estamos.</p>
-        <ul class="svc-cards">
-          <li><span class="material-icons-round" aria-hidden="true">coffee</span><b>Espresso</b><small>La base del rito. Corto, con crema.</small></li>
-          <li><span class="material-icons-round" aria-hidden="true">coffee_maker</span><b>Filtrados</b><small>V60 y Chemex con el origen de la semana.</small></li>
-          <li><span class="material-icons-round" aria-hidden="true">local_cafe</span><b>Con leche</b><small>Flat white, latte y capuccino.</small></li>
-          <li><span class="material-icons-round" aria-hidden="true">ac_unit</span><b>Fríos</b><small>Cold brew de 18 horas y iced latte.</small></li>
-        </ul>
       </div>
+      <ul class="svc-cards svc-cards--row">
+        <li data-linterna><span class="material-icons-round" aria-hidden="true">coffee</span><b>Espresso</b><small>La base del rito. Corto, con crema.</small></li>
+        <li data-linterna><span class="material-icons-round" aria-hidden="true">coffee_maker</span><b>Filtrados</b><small>V60 y Chemex con el origen de la semana.</small></li>
+        <li data-linterna><span class="material-icons-round" aria-hidden="true">local_cafe</span><b>Con leche</b><small>Flat white, latte y capuccino.</small></li>
+        <li data-linterna><span class="material-icons-round" aria-hidden="true">ac_unit</span><b>Fríos</b><small>Cold brew de 18 horas y iced latte.</small></li>
+      </ul>
     </section>
 
     <section class="svc-section svc-section--split" id="alquimistas" aria-labelledby="t-alq">

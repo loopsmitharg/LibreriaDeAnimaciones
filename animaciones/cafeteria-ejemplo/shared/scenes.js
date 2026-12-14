@@ -8,6 +8,7 @@
  * - Las escenas comunes se montan cuando están cerca de la pantalla (y el bucle se pausa solo fuera de ella).
  * - Las de scroll se montan enseguida porque crean su propio tramo alto; al terminar avisan con "cf:layout".
  * - Largo de las escenas de scroll: data-screens="2.5" (en pantallas) reemplaza el del efecto.
+ * - Velocidad: data-velocity en una escena de scroll suma giro, zoom y balanceo según lo rápido que se scrollea.
  * - Textos de las escenas de scroll: data-captions="<id de un <script type=application/json>>" reemplaza los del efecto.
  * Si WebGL o los módulos fallan, queda el contenido HTML de respaldo (.cf-hero__fallback, etc.).
  */
@@ -49,7 +50,8 @@ async function montar(host) {
     const listaId = host.dataset.captions;
     const lista = listaId ? JSON.parse(document.getElementById(listaId).textContent) : null;
     const params = tpl ? { html: tpl.innerHTML } : {};
-    if (host.dataset.fit) params.fit = host.dataset.fit;   // data-fit="frame": el hero acomoda los granos en pantallas verticales
+    if (host.dataset.fit) params.fit = host.dataset.fit;
+    if (host.dataset.velocity !== undefined) params.velocity = true;   // data-velocity (escenas de scroll): la escena reacciona a la velocidad del scroll   // data-fit="frame": el hero acomoda los granos en pantallas verticales
     // data-screens="2.5": cuántas pantallas de scroll dura una escena de scroll (pisa el def.scroll del efecto).
     const largo = Number(host.dataset.screens);
     const base = def.scroll && largo > 0 ? { ...def, scroll: largo } : def;

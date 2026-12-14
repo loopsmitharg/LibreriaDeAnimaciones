@@ -158,9 +158,10 @@ function initializeBrandMorph() {
   ScrollTrigger.addEventListener("refresh", () => setLanded(timeline.progress() >= BRAND_LAND, false));
 
   // Mobile: tras aterrizar, la frase sube al centro y crece hasta el ancho.
+  // Con data-rise="all" en .brand-stage pasa también en desktop.
   const phrase = handoff?.querySelector("p");
   if (phrase) {
-    gsap.matchMedia().add(MOTION.flow, () => {
+    gsap.matchMedia().add(stage.dataset.rise === "all" ? "all" : MOTION.flow, () => {
       const pin = stage.querySelector(".brand-stage__pin");
       gsap
         .timeline({ scrollTrigger: { trigger: stage, start: "top top", end: "bottom bottom", scrub: 0.68, invalidateOnRefresh: true } })
@@ -195,7 +196,8 @@ function initializeIntroAutoScroll() {
   const getLandingScroll = () => Math.ceil(Math.max(stage.offsetHeight - window.innerHeight, 1) * BRAND_SETTLE);
   const beforeLanding = () => window.scrollY < getLandingScroll() - 6;
   const getNextScroll = () => Math.round(next.getBoundingClientRect().top + window.scrollY);
-  const inHandoff = () => !!next && window.matchMedia(MOTION.pinned).matches && !beforeLanding() && window.scrollY < getNextScroll() - 8;
+  // Con data-rise="all" la cola del pin tiene la frase que sube: no se salta.
+  const inHandoff = () => !!next && stage.dataset.rise !== "all" && window.matchMedia(MOTION.pinned).matches && !beforeLanding() && window.scrollY < getNextScroll() - 8;
 
   const abort = () => {
     if (!tween) return;
