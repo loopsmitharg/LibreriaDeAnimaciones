@@ -122,18 +122,14 @@
       </ol>
     </section>
 
-    <!-- Escena de scroll (coffee-3d · 07 Coffee Explosion) con textos de la marca -->
-    <section class="cf-story cf-story--dark" aria-label="Del grano a la devoción">
+    <!-- Escena quieta (coffee-3d · 07 Coffee Explosion detenida en la mitad): sin tramo de scroll; los dos títulos quedan unidos por una línea -->
+    <section class="cf-story cf-story--dark cf-story--fija" aria-label="Del grano a la devoción">
       <div class="cf-story__intro">
-        <span class="cf-kicker">Bajá despacio</span>
         <h2 data-words>Todo empieza en un grano</h2>
+        <span class="cf-story__line" data-story-line aria-hidden="true"></span>
+        <h2 data-words>Y se vuelve costumbre</h2>
       </div>
-      <div data-c3="explosion" data-c3-scroll data-screens="2.5" data-roast="espresso" data-rig="side" data-captions="textos-culto"></div>
-      <script type="application/json" id="textos-culto">[
-        { "at": 0.04, "to": 0.3, "kicker": "I · Origen", "title": "Un grano oscuro", "text": "Lo elegimos, lo tostamos y lo cuidamos como lo que es: el centro de todo." },
-        { "at": 0.36, "to": 0.62, "kicker": "II · Extracción", "title": "Se abre en la taza", "text": "Molienda, agua y tiempo. Siempre la misma receta, siempre a mano.", "side": "right" },
-        { "at": 0.74, "to": 1.1, "kicker": "III · Devoción", "title": "Y se vuelve costumbre", "text": "", "side": "center" }
-      ]</script>
+      <div data-c3="explosion" data-progress="0.5" data-roast="espresso" data-rig="side"></div>
     </section>
 
     <!-- Tarjetas del Scroll de agencia, en una sola fila a todo el ancho -->

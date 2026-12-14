@@ -331,3 +331,20 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
   .service-accordion__item.is-open .service-card__more .material-icons-round { font-size: 1rem; }
 }
 @keyframes sedeIn { from { opacity: 0; transform: translateY(.4rem); } to { opacity: 1; transform: none; } }
+
+/* ---------- Escena del grano en la home: quieta, dos títulos alineados y unidos por una línea ---------- */
+.cf-story--fija [data-c3] { position: relative; height: 100vh; min-height: 640px;
+  background: radial-gradient(110% 85% at 50% 45%, #1d1813 0%, #0f0d0b 55%, var(--negro) 100%); }
+.cf-story--fija .cf-story__intro { bottom: 0; display: flex; flex-direction: column; align-items: flex-start;
+  padding: clamp(5rem, 12vh, 8rem) 0; }
+.cf-story--fija .cf-story__intro h2 { max-width: 14ch; }
+.cf-story__line { flex: 1; width: 1px; min-height: 3rem; margin: 1.4rem 0 1.4rem .15em; transform-origin: top;
+  background: linear-gradient(to bottom, var(--bronce), rgba(195, 155, 95, .35)); }
+
+/* ---------- Café: el título va encima de la escena ---------- */
+.cf-story--portada .cf-story__head { position: absolute; z-index: 4; top: 0; left: 0; right: 0; pointer-events: none;
+  padding-top: clamp(6.5rem, 15vh, 9rem); }
+.cf-story--portada .cf-story__head p { color: var(--hueso-2); }
+
+/* El Rito: .next-section p (scroll-logo-al-navbar) lo dejaba en 1.05rem; queda unos 2 pt más grande */
+.next-section .cf-overview__text { font-size: 1.22rem; }

@@ -3,7 +3,9 @@
      - Linterna: un halo de bronce sigue al cursor. En [data-linterna] se prende al entrar; en el navbar y el pie
        queda siempre prendida.
      - Tarjetas de los mandamientos: toda la tarjeta lleva al enlace que tiene adentro.
-     - Mandamientos: al recargar la página la animación de apertura vuelve a correr.
+     - Mandamientos: al recargar la página, y cada vez que se vuelve a la sección, la animación de apertura vuelve a correr.
+     - Home: la línea que une "Todo empieza en un grano" con "Y se vuelve costumbre" se dibuja con el scroll.
+     - Café: el título va encima de la escena y se va hacia arriba con el primer scroll.
      - Ola de granos en el teléfono: se toca para jugar; mientras tanto el dedo mueve la ola, y si no, se scrollea normal.
      - Sedes en el teléfono: tocar una sede despliega cómo llegar.
    ========================================================================== */
@@ -50,6 +52,30 @@
     else history.scrollRestoration = 'manual';
     scrollTo({ top: 0, behavior: 'instant' });
     addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }));
+  }
+
+  /* ---------- Mandamientos: la apertura se repite cada vez que se vuelve a la sección ---------- */
+  // cafe.js abre cada tarjeta al bajar y la cierra al subir por encima. Acá, cuando la lista sale de la pantalla
+  // (por arriba o por abajo) se cierran, y al volver desde abajo se abren otra vez una tras otra.
+  const lista = document.querySelector('.cf-items[data-items]');
+  if (lista && window.ScrollTrigger) {
+    const items = $$('[data-item]', lista).slice(1);   // la primera arranca abierta
+    let timers = [];
+    const cerrar = () => { timers.forEach(clearTimeout); timers = []; items.forEach((it) => it.classList.remove('is-open')); };
+    const abrir = () => { timers.forEach(clearTimeout); timers = items.map((it, i) => setTimeout(() => it.classList.add('is-open'), 180 + i * 220)); };
+    ScrollTrigger.create({ trigger: lista, start: 'top bottom', end: 'bottom top', onLeave: cerrar, onLeaveBack: cerrar, onEnterBack: abrir });
+  }
+
+  /* ---------- Escena del grano (home): la línea que une los dos títulos se dibuja al llegar ---------- */
+  const linea = document.querySelector('[data-story-line]');
+  if (linea && window.gsap && window.ScrollTrigger && !reduced) {
+    gsap.fromTo(linea, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: linea.closest('.cf-story'), start: 'top 65%', end: 'center center', scrub: .6 } });
+  }
+
+  /* ---------- Café: el título va encima de la escena y se va hacia arriba con el primer scroll ---------- */
+  const head = document.querySelector('[data-story-head]');
+  if (head && window.gsap && window.ScrollTrigger && !reduced) {
+    gsap.to(head, { yPercent: -60, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: head.closest('.cf-story'), start: 'top top', end: () => `+=${innerHeight * .6}`, scrub: .4 } });
   }
 
   /* ---------- Ola de granos: tocar para jugar (pantallas táctiles) ---------- */

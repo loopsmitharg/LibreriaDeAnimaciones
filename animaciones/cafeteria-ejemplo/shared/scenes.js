@@ -8,6 +8,7 @@
  * - Las escenas comunes se montan cuando están cerca de la pantalla (y el bucle se pausa solo fuera de ella).
  * - Las de scroll se montan enseguida porque crean su propio tramo alto; al terminar avisan con "cf:layout".
  * - Largo de las escenas de scroll: data-screens="2.5" (en pantallas) reemplaza el del efecto.
+ * - Escena quieta: data-progress="0.5" monta una escena de scroll sin tramo de scroll, detenida en ese punto (sigue viva con su propio movimiento).
  * - Velocidad: data-velocity en una escena de scroll suma giro, zoom y balanceo según lo rápido que se scrollea.
  * - Textos de las escenas de scroll: data-captions="<id de un <script type=application/json>>" reemplaza los del efecto.
  * Si WebGL o los módulos fallan, queda el contenido HTML de respaldo (.cf-hero__fallback, etc.).
@@ -54,13 +55,15 @@ async function montar(host) {
     if (host.dataset.velocity !== undefined) params.velocity = true;   // data-velocity (escenas de scroll): la escena reacciona a la velocidad del scroll   // data-fit="frame": el hero acomoda los granos en pantallas verticales
     // data-screens="2.5": cuántas pantallas de scroll dura una escena de scroll (pisa el def.scroll del efecto).
     const largo = Number(host.dataset.screens);
-    const base = def.scroll && largo > 0 ? { ...def, scroll: largo } : def;
+    const quieta = host.dataset.progress !== undefined ? Number(host.dataset.progress) : null;   // data-progress: escena de scroll fija en un punto
+    const base = quieta !== null ? { ...def, scroll: 0 } : def.scroll && largo > 0 ? { ...def, scroll: largo } : def;
     const scene = await mountScene(conTextos(base, lista), host, { roast: host.dataset.roast || def.roast, rig: host.dataset.rig || def.rig, params });
+    if (quieta !== null) scene.inst.progress?.(quieta);
     host.dataset.c3State = "ready";
     const caja = host.closest(".cf-hero, .cf-frame, .cf-story");
     caja?.classList.add("is-ready");
     caja?.querySelector(".cf-hero__fallback")?.setAttribute("aria-hidden", "true");   // el mismo texto ya vive sobre la escena
-    if (def.scroll) dispatchEvent(new Event("cf:layout"));
+    if (base.scroll) dispatchEvent(new Event("cf:layout"));
     return scene;
   } catch (err) {
     host.dataset.c3State = "error";

@@ -48,20 +48,20 @@
   </div>
 
   <main class="svc-page">
-    <section class="cf-top">
-      <span class="cf-kicker cf-fade">El café</span>
-      <h1 data-words>Oscura devoción</h1>
-      <p class="cf-fade"><span class="rito">Una sola obsesión:</span> que cada taza salga igual de buena que la anterior.</p>
-    </section>
-
-    <!-- Escena de scroll (coffee-3d · 11 Macro Journey) con textos de la marca: 2,5 pantallas y reacción a la velocidad del scroll -->
-    <section class="cf-story cf-story--dark" aria-label="Un grano, de cerca">
+    <!-- Escena de scroll (coffee-3d · 11 Macro Journey) con textos de la marca: 2,5 pantallas y reacción a la velocidad del scroll.
+         El título de la página va encima de la escena y se va hacia arriba con el primer scroll (culto.js). -->
+    <section class="cf-story cf-story--dark cf-story--portada" aria-label="Un grano, de cerca">
+      <div class="cf-top cf-story__head" data-story-head>
+        <span class="cf-kicker cf-fade">El café</span>
+        <h1 data-words>Oscura devoción</h1>
+        <p class="cf-fade"><span class="rito">Una sola obsesión:</span> que cada taza salga igual de buena que la anterior.</p>
+      </div>
       <div data-c3="journey" data-c3-scroll data-screens="2.5" data-velocity data-roast="espresso" data-captions="textos-grano"></div>
       <script type="application/json" id="textos-grano">[
-        { "at": 0.02, "to": 0.18, "kicker": "I · El lote", "title": "Todos distintos", "text": "Ningún grano es igual a otro. Por eso probamos cada lote antes de servirlo." },
-        { "at": 0.22, "to": 0.38, "kicker": "II · La elección", "title": "Elegimos uno", "text": "Y lo seguimos de cerca hasta la taza." },
-        { "at": 0.42, "to": 0.58, "kicker": "III · El tueste", "title": "Oscuro, sin quemar", "text": "Poros abiertos, aceites a la vista, dulzor intacto.", "side": "right" },
-        { "at": 0.62, "to": 0.8, "kicker": "IV · La hendidura", "title": "Donde vive el sabor", "text": "Molienda pareja para que el agua lo encuentre todo.", "side": "right" },
+        { "at": 0.14, "to": 0.3, "kicker": "I · El lote", "title": "Todos distintos", "text": "Ningún grano es igual a otro. Por eso probamos cada lote antes de servirlo." },
+        { "at": 0.34, "to": 0.48, "kicker": "II · La elección", "title": "Elegimos uno", "text": "Y lo seguimos de cerca hasta la taza." },
+        { "at": 0.52, "to": 0.66, "kicker": "III · El tueste", "title": "Oscuro, sin quemar", "text": "Poros abiertos, aceites a la vista, dulzor intacto.", "side": "right" },
+        { "at": 0.7, "to": 0.84, "kicker": "IV · La hendidura", "title": "Donde vive el sabor", "text": "Molienda pareja para que el agua lo encuentre todo.", "side": "right" },
         { "at": 0.86, "to": 1.1, "kicker": "V · La taza", "title": "Oscura devoción", "text": "", "side": "center" }
       ]</script>
     </section>
