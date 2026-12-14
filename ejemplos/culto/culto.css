@@ -348,3 +348,19 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 
 /* El Rito: .next-section p (scroll-logo-al-navbar) lo dejaba en 1.05rem; queda unos 2 pt más grande */
 .next-section .cf-overview__text { font-size: 1.22rem; }
+
+/* Mandamientos: repetición sin cambiar la altura (culto.js). La tarjeta se ve cerrada pero conserva su alto. */
+.cf-item__content { transition: opacity .6s ease .1s, transform .7s cubic-bezier(.22, 1, .36, 1) .1s; }
+.cf-js .cf-item.is-replay { color: var(--hueso-2); }
+.cf-js .cf-item.is-replay .cf-item__fill { background: #121110; box-shadow: inset 0 0 0 1px var(--linea); }
+.cf-js .cf-item.is-replay .cf-item__bg { opacity: 0; }
+.cf-js .cf-item.is-replay .cf-item__content { opacity: 0; transform: translateX(1.5rem); transition: none; }
+
+/* Panel de ?prueba=scroll (culto.js): solo aparece con ese parámetro en la URL */
+.culto-prueba { position: fixed; z-index: 99999; left: .5rem; right: .5rem; bottom: .5rem; max-height: 42vh; overflow: auto; padding: .7rem .8rem;
+  border-radius: .8rem; background: rgba(8, 8, 7, .92); box-shadow: inset 0 0 0 1px var(--bronce); color: var(--hueso);
+  font: 500 .72rem/1.35 "IBM Plex Mono", monospace; }
+.culto-prueba b { color: var(--bronce); margin-right: .6rem; }
+.culto-prueba ol { margin: .4rem 0; padding-left: 1.1rem; }
+.culto-prueba li.is-alerta { color: #ff8a6a; font-weight: 700; }
+.culto-prueba button { font: inherit; color: var(--negro); background: var(--bronce); border: 0; border-radius: 999px; padding: .3rem .8rem; }

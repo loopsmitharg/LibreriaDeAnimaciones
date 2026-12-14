@@ -135,11 +135,24 @@
       });
     });
   });
-  let refrescar;
+  // ScrollTrigger.refresh() lleva el scroll a 0 para medir y lo devuelve. En iOS, si pasa mientras el dedo o la
+  // inercia mueven la página, Safari pierde la vuelta y la página "rebota" al inicio. Se espera a que esté quieta.
+  let refrescar, pendiente = false, tocando = false;
+  const refrescarQuieto = () => {
+    clearTimeout(refrescar);
+    refrescar = setTimeout(() => {
+      if (tocando || ScrollTrigger.isScrolling()) { pendiente = true; return; }
+      pendiente = false;
+      ScrollTrigger.refresh();
+    }, 80);
+  };
+  const reintentar = () => { if (pendiente) refrescarQuieto(); };
+  addEventListener('touchstart', () => { tocando = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach((t) => addEventListener(t, (e) => { tocando = e.touches.length > 0; reintentar(); }, { passive: true }));
+  ScrollTrigger.addEventListener('scrollEnd', reintentar);
   $$('.cf-item__acc').forEach((acc) => acc.addEventListener('transitionend', (e) => {
     if (e.propertyName !== 'grid-template-rows') return;
-    clearTimeout(refrescar);
-    refrescar = setTimeout(() => ScrollTrigger.refresh(), 50);
+    refrescarQuieto();
   }));
 
   /* ---------- Tarjetas en dos columnas ---------- */
@@ -159,5 +172,5 @@
   });
 
   // Las escenas 3D de scroll agregan altura al montarse: avisan con este evento.
-  addEventListener('cf:layout', () => ScrollTrigger.refresh());
+  addEventListener('cf:layout', refrescarQuieto);
 })();

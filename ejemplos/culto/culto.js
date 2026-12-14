@@ -51,19 +51,26 @@
     if (window.ScrollTrigger) ScrollTrigger.clearScrollMemory('manual');
     else history.scrollRestoration = 'manual';
     scrollTo({ top: 0, behavior: 'instant' });
-    addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }));
+    // En el load solo si la persona todavía no empezó a scrollear: con red lenta el load llega tarde y la mandaría al logo.
+    let movio = false;
+    const marcar = () => { movio = true; };
+    ['touchstart', 'wheel', 'keydown'].forEach((t) => addEventListener(t, marcar, { passive: true, once: true }));
+    addEventListener('load', () => { if (!movio) scrollTo({ top: 0, behavior: 'instant' }); });
   }
 
   /* ---------- Mandamientos: la apertura se repite cada vez que se vuelve a la sección ---------- */
-  // cafe.js abre cada tarjeta al bajar y la cierra al subir por encima. Acá, cuando la lista sale de la pantalla
-  // (por arriba o por abajo) se cierran, y al volver desde abajo se abren otra vez una tras otra.
+  // cafe.js abre cada tarjeta al bajar y la cierra al subir por encima (eso pasa debajo de la pantalla: no mueve nada).
+  // Cuando la lista queda arriba de la pantalla NO se cierran: achicarlas cambiaría la altura de lo que está arriba y
+  // en iOS (sin scroll anchoring) la página saltaría. Se apaga solo el contenido (.is-replay, sin cambiar la altura)
+  // y al volver desde abajo se prende otra vez, una tras otra.
   const lista = document.querySelector('.cf-items[data-items]');
   if (lista && window.ScrollTrigger) {
     const items = $$('[data-item]', lista).slice(1);   // la primera arranca abierta
     let timers = [];
-    const cerrar = () => { timers.forEach(clearTimeout); timers = []; items.forEach((it) => it.classList.remove('is-open')); };
-    const abrir = () => { timers.forEach(clearTimeout); timers = items.map((it, i) => setTimeout(() => it.classList.add('is-open'), 180 + i * 220)); };
-    ScrollTrigger.create({ trigger: lista, start: 'top bottom', end: 'bottom top', onLeave: cerrar, onLeaveBack: cerrar, onEnterBack: abrir });
+    const apagar = () => { timers.forEach(clearTimeout); timers = []; items.forEach((it) => it.classList.add('is-replay')); };
+    const prender = () => { timers.forEach(clearTimeout); timers = items.map((it, i) => setTimeout(() => it.classList.remove('is-replay'), 180 + i * 220)); };
+    const limpiar = () => { timers.forEach(clearTimeout); timers = []; items.forEach((it) => it.classList.remove('is-replay')); };
+    ScrollTrigger.create({ trigger: lista, start: 'top bottom', end: 'bottom top', onLeave: apagar, onEnterBack: prender, onLeaveBack: limpiar });
   }
 
   /* ---------- Escena del grano (home): la línea que une los dos títulos se dibuja al llegar ---------- */
@@ -76,6 +83,48 @@
   const head = document.querySelector('[data-story-head]');
   if (head && window.gsap && window.ScrollTrigger && !reduced) {
     gsap.to(head, { yPercent: -60, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: head.closest('.cf-story'), start: 'top top', end: () => `+=${innerHeight * .6}`, scrub: .4 } });
+  }
+
+  /* ---------- Prueba para iPhone: ?prueba=scroll ---------- */
+  // Abre un panel que anota cada refresh de ScrollTrigger, cada scrollTo hecho por código y cualquier salto
+  // brusco del scroll (más de 400 px de golpe, o vuelta a la zona del logo desde más abajo).
+  // Sirve para pedirle a quien prueba en un iPhone que repita el gesto y mande una captura del panel.
+  if (new URLSearchParams(location.search).get('prueba') === 'scroll') {
+    const panel = document.createElement('div');
+    panel.className = 'culto-prueba';
+    panel.innerHTML = '<b>Prueba de scroll</b><span data-y></span><ol></ol><button type="button">Borrar</button>';
+    document.body.append(panel);
+    const yEl = panel.querySelector('[data-y]'), ol = panel.querySelector('ol');
+    const t0 = performance.now();
+    const anotar = (txt, alerta) => {
+      const li = document.createElement('li');
+      li.textContent = `${((performance.now() - t0) / 1000).toFixed(1)}s · ${txt}`;
+      if (alerta) li.className = 'is-alerta';
+      ol.prepend(li);
+      while (ol.children.length > 14) ol.lastChild.remove();
+    };
+    panel.querySelector('button').addEventListener('click', () => { ol.innerHTML = ''; });
+    const orig = window.scrollTo.bind(window);
+    window.scrollTo = (...a) => { const top = typeof a[0] === 'object' ? a[0].top : a[1]; anotar(`scrollTo(${Math.round(top)}) desde ${Math.round(scrollY)}`); return orig(...a); };
+    if (window.ScrollTrigger) {
+      ScrollTrigger.addEventListener('refreshInit', () => anotar(`refresh en y=${Math.round(scrollY)}`));
+      ScrollTrigger.addEventListener('refresh', () => anotar(`refresh terminado, y=${Math.round(scrollY)}`));
+    }
+    let tocando = false;
+    addEventListener('touchstart', () => { tocando = true; }, { passive: true });
+    addEventListener('touchend', () => { tocando = false; }, { passive: true });
+    const stage = document.querySelector('.brand-stage');
+    let last = scrollY, maxY = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY, d = y - last;
+      maxY = Math.max(maxY, y);
+      yEl.textContent = `y=${Math.round(y)} · alto=${document.documentElement.scrollHeight}${tocando ? ' · dedo' : ''}`;
+      const zonaLogo = stage ? stage.offsetHeight - innerHeight : innerHeight;
+      if (Math.abs(d) > 400) anotar(`SALTO ${Math.round(last)} → ${Math.round(y)}${tocando ? ' (con el dedo)' : ''}`, true);
+      if (last > zonaLogo + 200 && y < zonaLogo && d < -200) anotar(`VOLVIÓ AL LOGO desde ${Math.round(last)}`, true);
+      last = y;
+    }, { passive: true });
+    anotar(`inicio · ${navigator.userAgent.match(/(iPhone|iPad|Android|Mac OS X|Windows)[^;)]*/)?.[0] || 'navegador'}`);
   }
 
   /* ---------- Ola de granos: tocar para jugar (pantallas táctiles) ---------- */
