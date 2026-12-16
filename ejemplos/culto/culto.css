@@ -1,73 +1,80 @@
 /* ==========================================================================
    Culto Café · "Oscura devoción" — identidad del sitio de ejemplo
    Se carga ÚLTIMO, después de los CSS de los componentes de la librería:
-     - animaciones/cafeteria-ejemplo/shared/cafe.css   (reveals, acordeón por scroll, tarjetas, menú móvil)
+     - animaciones/cafeteria-ejemplo/shared/cafe.css   (reveals, tarjetas, portada con clip-path, menú móvil)
      - animaciones/scroll-logo-al-navbar/style.css      (navbar en píldora + intro del logo)
-     - animaciones/acordeon-horizontal/style.css        (sedes)
-     - animaciones/titulos-sticky/style.css             (títulos sticky)
+     - animaciones/titulos-sticky/style.css             (página Café)
      - animaciones/menu-carta-pedidos/style.css         (carta con pedido)
-   Acá solo se pisan sus variables y algunos detalles para que hablen el mismo idioma:
-   negro, hueso y bronce, tipografía de cartel y numerales romanos.
+   La identidad sale del local (Instagram @culto.arg): negro, hueso y dorado; el wordmark CULTO en una romana
+   ancha (Cinzel), el monograma CC con trazo interior, la insignia redonda, el sol dorado y la infografía de tazas.
+   Sin 3D, sin cursor propio, sin letra mono, sin cuadrícula y sin íconos de Google.
    ========================================================================== */
 :root {
   --negro: #0b0b0a;
   --negro-2: #141412;
   --negro-3: #1c1b19;
   --hueso: #ece6da;
-  --hueso-2: #a39d92;
-  --bronce: #c39b5f;
+  --hueso-2: #a9a296;
+  --bronce: #c9a15c;
+  --oro: #e0b96a;
   --linea: rgba(236, 230, 218, .14);
-  --cartel: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  --cartel: "Cinzel", "Trajan Pro", "Times New Roman", serif;
   --rito: "Cormorant Garamond", "Playfair Display", Georgia, serif;
 
   /* cafe.css */
   --paper: var(--negro); --ink: var(--hueso); --espresso: var(--negro-2); --roast: var(--negro-3);
-  --caramel: var(--bronce); --muted: var(--hueso-2); --closed: #191816; --serif: var(--cartel);
+  --caramel: var(--bronce); --muted: var(--hueso-2); --closed: #191816; --serif: var(--cartel); --mono: var(--cartel);
   --c3-ink: var(--hueso); --c3-accent: var(--bronce);
-  /* scroll-logo-al-navbar / acordeon-horizontal / titulos-sticky */
+  /* scroll-logo-al-navbar / titulos-sticky */
   --color-bg: var(--negro); --color-bg-soft: var(--negro-2); --color-text: var(--hueso); --color-text-muted: var(--hueso-2);
   --color-accent: var(--bronce); --color-secondary: #8a6a3a; --color-on-accent: var(--negro);
-  --color-border: var(--linea); --color-grid: rgba(236, 230, 218, .05);
-  --brand-ratio-name: .62; --brand-ratio-gap: .3; --nav-symbol: 2.3rem; --nav-height: 5rem;
+  --color-border: var(--linea); --color-grid: transparent;
+  --brand-ratio-name: .44; --brand-ratio-gap: .26; --nav-symbol: 2.4rem; --nav-height: 5rem;
   /* menu-carta-pedidos */
   --bg-cream: var(--negro); --bg-beige: var(--negro-3); --wood-dark: var(--hueso); --wood-light: var(--hueso-2);
   --gold: var(--bronce); --white: var(--negro-2); --white-pink: #1f1d1a; --border-light: var(--linea); --bg-light-gray: var(--negro-3);
-  --text-secondary: var(--hueso-2); --gold-tint: rgba(195, 155, 95, .14); --gold-glow: rgba(195, 155, 95, .35);
-  --glass-bg: rgba(11, 11, 10, .82); --glass-pills-bg: rgba(28, 27, 25, .85); --glass-pills-border: var(--linea);
-  --panel-bg: rgba(20, 20, 18, .98); --card-shadow: 0 0 0 1px var(--linea); --card-shadow-hover: 0 0 0 1px rgba(195, 155, 95, .5), 0 20px 40px rgba(0, 0, 0, .5);
+  --text-secondary: var(--hueso-2); --gold-tint: rgba(201, 161, 92, .14); --gold-glow: rgba(201, 161, 92, .35);
+  --glass-bg: rgba(11, 11, 10, .88); --glass-pills-bg: rgba(28, 27, 25, .9); --glass-pills-border: var(--linea);
+  --panel-bg: rgba(20, 20, 18, .98); --card-shadow: 0 0 0 1px var(--linea); --card-shadow-hover: 0 0 0 1px rgba(201, 161, 92, .5), 0 20px 40px rgba(0, 0, 0, .5);
   --header-h: 5.2rem;
 }
 html, body { background: var(--negro); color: var(--hueso); }
 body { font-family: "Outfit", system-ui, sans-serif; }
 ::selection { background: var(--bronce); color: var(--negro); }
-/* Grano de película sobre todo el sitio (muy sutil). */
-body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+img { max-width: 100%; }
 
-/* ---------- Monograma CC ---------- */
-.mono { display: block; width: 100%; height: 100%; color: var(--hueso); }
-.mono path { fill: none; }
-.mono .mono-cut { stroke: var(--negro); }
-.brand-symbol { background: none; border-radius: 50%; color: var(--hueso); box-shadow: inset 0 0 0 1px var(--linea); padding: calc(var(--s) * .12); }
-.brand-lockup__name, .site-brand__name { font-family: var(--cartel); font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
-.brand-lockup__name span, .site-brand__name span { margin-left: .18em; color: var(--bronce); }
+/* ---------- Marca: monograma CC (trazo con filete interior), insignia y sol ---------- */
+.mono { display: block; width: 100%; height: 100%; overflow: visible; }
+.mono path, .insignia path[class] { fill: none; stroke-linecap: square; stroke-linejoin: round; }
+.mono-l { stroke: var(--hueso); stroke-width: 10; }
+.mono-c { stroke: var(--negro); stroke-width: 3; }
+.insignia { display: block; width: 100%; height: 100%; overflow: visible; }
+.insignia__disco { fill: var(--negro); stroke: var(--hueso); stroke-width: 3; }
+.insignia__txt { fill: var(--hueso); font: 700 21px var(--cartel); letter-spacing: 3px; }
+.insignia__txt--b { font-size: 15px; letter-spacing: 1.6px; }
+.insignia__mini { fill: var(--hueso); font: 600 8.5px var(--cartel); letter-spacing: 1.2px; }
+.sol { display: block; fill: var(--oro); }
 
-/* ---------- Navbar (del logo al navbar) en todas las páginas ---------- */
-.site-nav__inner::before { background: rgba(11, 11, 10, .78); }
-.site-nav__links a { font-family: var(--cartel); font-size: 1.15rem; letter-spacing: .06em; }
+.brand-symbol { background: var(--negro); border-radius: 50%; color: var(--hueso); box-shadow: inset 0 0 0 1px rgba(201, 161, 92, .45); padding: calc(var(--s) * .14); }
+.brand-lockup__symbol { padding: 0; box-shadow: none; background: none; }
+.brand-lockup__name, .site-brand__name { font-family: var(--cartel); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.brand-lockup__name span, .site-brand__name span { display: inline-block; margin-left: .55em; color: var(--bronce); font-size: .36em; font-weight: 600; letter-spacing: .32em; vertical-align: middle; }
+
+/* ---------- Navbar en todas las páginas ---------- */
+.site-nav__inner::before { background: rgba(11, 11, 10, .8); }
+.site-nav__links a { font: 600 .82rem/1 var(--cartel); letter-spacing: .14em; text-transform: uppercase; }
 .site-nav__links a[aria-current="page"] { color: var(--bronce); }
-.site-nav__links a.is-cta { margin-left: .4rem; background: var(--bronce); color: var(--negro); }
 @media (max-width: 760px) {
   .site-nav__links { display: none; }
   .site-nav { top: .7rem; width: calc(100% - 1.4rem); }
   .site-nav__inner { padding: .4rem .4rem .4rem .55rem; }
 }
 
-/* Botón de menú: píldora con la palabra (MENÚ / CERRAR) y un disco de bronce con dos trazos que se cruzan. */
+/* Botón de menú: píldora con la palabra (MENÚ / CERRAR) y un disco dorado con dos trazos que se cruzan. */
 .site-nav .cf-burger { position: relative; display: none; flex: 0 0 auto; width: auto; height: 2.9rem; margin-left: auto; padding: 0 3.35rem 0 1.1rem; border-radius: 999px;
-  background: rgba(236, 230, 218, .05); box-shadow: inset 0 0 0 1px rgba(195, 155, 95, .42); color: var(--hueso); -webkit-tap-highlight-color: transparent;
+  background: rgba(236, 230, 218, .05); box-shadow: inset 0 0 0 1px rgba(201, 161, 92, .42); color: var(--hueso); -webkit-tap-highlight-color: transparent;
   transition: box-shadow .35s ease, background-color .35s ease; }
-.site-nav .cf-burger::before { content: "Menú"; content: "Menú" / ""; display: block; font: 400 1.18rem/1 var(--cartel); letter-spacing: .14em; transform: translateY(.06em); }
+.site-nav .cf-burger::before { content: "Menú"; content: "Menú" / ""; display: block; font: 600 .78rem/1 var(--cartel); letter-spacing: .2em; text-transform: uppercase; }
 .site-nav .cf-burger::after { content: ""; position: absolute; top: .35rem; right: .35rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--bronce);
   transition: transform .5s cubic-bezier(.22, 1, .36, 1), background-color .35s ease; }
 .site-nav .cf-burger span { position: absolute; z-index: 1; top: calc(1.45rem - .75px); right: calc(.35rem + 1.1rem - .5rem); width: 1rem; height: 1.5px; margin: 0; border-radius: 2px;
@@ -79,7 +86,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .site-nav .cf-burger:hover span:nth-child(3) { width: 1rem; }
 .site-nav .cf-burger:focus-visible { outline: 2px solid var(--bronce); outline-offset: 3px; }
 @media (max-width: 760px) { .site-nav .cf-burger { display: block; } }
-
 .site-nav.is-open .cf-burger { background: transparent; box-shadow: inset 0 0 0 1px var(--linea); }
 .site-nav.is-open .cf-burger::before { content: "Cerrar"; content: "Cerrar" / ""; color: var(--hueso-2); }
 .site-nav.is-open .cf-burger::after { transform: rotate(90deg); background: var(--hueso); }
@@ -89,208 +95,77 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 /* Abierto, el menú tapa todo (filtros sticky y botón de pedido incluidos) y el navbar queda encima. */
 .site-nav.is-open { z-index: 1002; }
 .cf-drawer { z-index: 1001; overflow-y: auto; overscroll-behavior: contain; }
-/* Con el menú abierto la página no se mueve. cafe.js pone overflow:hidden en el body, pero acá el html tiene
-   overflow-x:clip (scroll-logo-al-navbar) y entonces el body ya no controla el scroll de la ventana: se traba en el html. */
+/* El html tiene overflow-x:clip (scroll-logo-al-navbar): el bloqueo del scroll va en el html. */
 html:has(.cf-drawer.is-open) { overflow: hidden; }
 
 /* Menú móvil: se abre desde el disco del botón; ítems numerados en romanos, separados por filetes. */
 .cf-drawer { grid-template-rows: 1fr auto; align-content: stretch; gap: 2rem; padding: 6.5rem 1.4rem max(1.6rem, env(safe-area-inset-bottom));
-  background: radial-gradient(90% 55% at 0% 100%, rgba(195, 155, 95, .16), transparent 70%),
-    linear-gradient(rgba(236, 230, 218, .035) 1px, transparent 1px) 0 0 / 100% 3.5rem, var(--negro);
+  background: radial-gradient(90% 55% at 0% 100%, rgba(201, 161, 92, .16), transparent 70%), var(--negro);
   clip-path: circle(0% at calc(100% - 2.6rem) 2.15rem); }
 .cf-drawer.is-open { clip-path: circle(150% at calc(100% - 2.6rem) 2.15rem); }
 .cf-drawer nav { align-self: center; }
 .cf-drawer ul { gap: 0; counter-reset: rito; border-top: 1px solid var(--linea); }
 .cf-drawer li { counter-increment: rito; border-bottom: 1px solid var(--linea); }
-.cf-drawer li a { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; padding: .55rem 0 .35rem;
-  font-family: var(--cartel); font-weight: 400; font-size: clamp(3rem, 15vw, 5rem); line-height: .95; letter-spacing: .02em; color: var(--hueso); }
-.cf-drawer li a::before { content: counter(rito, upper-roman) "."; align-self: start; padding-top: .55rem; font: 500 italic 1.05rem/1 var(--rito); letter-spacing: 0; color: var(--bronce); }
+.cf-drawer li a { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; padding: .9rem 0 .75rem;
+  font: 700 clamp(2.2rem, 11vw, 3.6rem)/1 var(--cartel); letter-spacing: .04em; text-transform: uppercase; color: var(--hueso); }
+.cf-drawer li a::before { content: counter(rito, upper-roman) "."; align-self: start; padding-top: .3rem; font: 500 italic 1.05rem/1 var(--rito); letter-spacing: 0; color: var(--bronce); }
 .cf-drawer li a::after { content: "→"; font: 300 1.5rem/1 "Outfit", system-ui, sans-serif; color: var(--hueso-2); transform: translateX(-.4rem); opacity: .55; transition: transform .35s ease, opacity .35s ease, color .35s ease; }
 .cf-drawer li a:hover::after, .cf-drawer li a:focus-visible::after { transform: none; opacity: 1; color: var(--bronce); }
 .cf-drawer li a[aria-current="page"] { color: var(--bronce); }
 .cf-drawer li a[aria-current="page"]::after { content: "●"; font-size: .55rem; color: var(--bronce); opacity: 1; transform: none; }
 .cf-drawer p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin: 0; padding-top: 1rem; border-top: 1px solid var(--linea);
-  color: var(--hueso-2); font: 500 .62rem/1.5 "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--hueso-2); font: 600 .62rem/1.5 var(--cartel); letter-spacing: .18em; text-transform: uppercase;
   opacity: 0; transform: translateY(.6rem); transition: opacity .4s ease, transform .4s ease; }
 .cf-drawer.is-open p { opacity: 1; transform: none; transition: opacity .6s ease .55s, transform .6s cubic-bezier(.22, 1, .36, 1) .55s; }
 @media (prefers-reduced-motion: reduce) { .site-nav .cf-burger span, .site-nav .cf-burger::after { transition: none; } }
 
-/* ---------- Intro: el monograma viaja al navbar ---------- */
-.brand-stage__pin::before { background: radial-gradient(circle at 50% 50%, rgba(195, 155, 95, .14), transparent 50%); }
-.brand-lockup { --lockup-symbol: clamp(6rem, 15vw, 15rem); }
+/* ---------- Intro: la insignia sobre el sol dorado viaja al navbar ---------- */
+/* Más corta que la del componente (160svh): el logo aterriza enseguida y no quedan pantallas vacías. */
+.brand-stage { min-height: 135svh; }
+.brand-stage__pin::before { background: radial-gradient(circle at 50% 50%, rgba(201, 161, 92, .16), transparent 55%); }
+.brand-stage__sol { position: absolute; z-index: 1; left: 50%; top: 50%; width: min(92vmin, 52rem); aspect-ratio: 1; translate: -50% -50%; opacity: .16; animation: solGira 140s linear infinite; }
+@keyframes solGira { to { rotate: 360deg; } }
+.brand-lockup { --lockup-symbol: clamp(5rem, 15vw, 14rem); }
 .brand-stage__handoff p { font-family: var(--rito); font-style: italic; font-weight: 500; letter-spacing: 0; }
-.brand-stage__handoff strong { font-style: normal; font-family: var(--cartel); font-weight: 400; letter-spacing: .04em; color: var(--bronce); }
-.brand-stage__eyebrow { position: absolute; z-index: 4; top: 22vh; left: 0; right: 0; text-align: center; color: var(--hueso-2); font: 500 .72rem/1 "IBM Plex Mono", monospace; letter-spacing: .4em; text-transform: uppercase; }
+.brand-stage__handoff strong { font: 700 .82em/1 var(--cartel); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--bronce); }
+.brand-stage__eyebrow { position: absolute; z-index: 4; top: 22vh; left: 0; right: 0; text-align: center; color: var(--hueso-2); font: 600 .72rem/1 var(--cartel); letter-spacing: .42em; text-transform: uppercase; }
+.brand-stage__scroll { font-size: 1.15rem; }
+.brand-stage__scroll span { animation: scrollCueDrop 2s ease-in-out infinite; }
 .next-section { min-height: 0; padding: 0; background: var(--negro); display: block; }
+@media (prefers-reduced-motion: reduce) { .brand-stage__sol { animation: none; } }
 
-/* ---------- Tipografía de los componentes de cafe.css ---------- */
-.cf-kicker, .kicker { color: var(--bronce); font: 500 .72rem/1 "IBM Plex Mono", monospace; letter-spacing: .3em; text-transform: uppercase; }
-.cf-top h1, .cf-top h2, .cf-features__title, .cf-work h2, .cf-outro h2, .cf-story__intro h2, .c3-caption strong {
-  font-family: var(--cartel); font-weight: 400; letter-spacing: .01em; line-height: .92; text-transform: uppercase; }
-.cf-top h1 { font-size: clamp(3.6rem, 10vw, 9rem); max-width: 12ch; }
+/* ---------- Tipografía de los componentes ---------- */
+.cf-kicker, .kicker { color: var(--bronce); font: 600 .72rem/1.3 var(--cartel); letter-spacing: .3em; text-transform: uppercase; }
+.cf-top h1, .cf-top h2, .cf-work h2, .cf-outro h2, .momentos h2, .culto-grano h2, .sede h2, .infografia__titulo {
+  font-family: var(--cartel); font-weight: 700; letter-spacing: .03em; line-height: 1.02; text-transform: uppercase; }
+.cf-top h1 { font-size: clamp(2.8rem, 8vw, 6.6rem); max-width: 14ch; }
 .cf-top p, .cf-outro p { color: var(--hueso-2); }
 .rito { font-family: var(--rito); font-style: italic; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--bronce); }
-.cf-overview__text { font-family: var(--rito); font-weight: 500; font-size: clamp(1.7rem, 3.2vw, 2.7rem); line-height: 1.18; letter-spacing: 0; }
-.cf-overview__text em { color: var(--bronce); }
-.cf-item h3 { font-family: var(--cartel); font-weight: 400; font-size: clamp(1.8rem, 3.6vw, 3rem); letter-spacing: .02em; text-transform: uppercase; }
-.cf-item__num { font-family: var(--rito); font-style: italic; font-size: 1.3rem; opacity: .8; color: var(--bronce); }
-.cf-item, .cf-item.is-open { color: var(--hueso); }
-.cf-js .cf-item:not(.is-open) { color: var(--hueso-2); }
-.cf-item .cf-item__fill, .cf-item.is-open .cf-item__fill { background: var(--negro-3); box-shadow: inset 0 0 0 1px rgba(195, 155, 95, .35); }
-.cf-js .cf-item:not(.is-open) .cf-item__fill { background: #121110; box-shadow: inset 0 0 0 1px var(--linea); }
-.cf-more span { background: var(--bronce); color: var(--negro); }
-.cf-btn { background: var(--bronce); color: var(--negro); font-family: var(--cartel); font-size: 1.2rem; letter-spacing: .06em; }
-.cf-frame { background: radial-gradient(120% 100% at 50% 100%, #2a2219 0, #121110 55%, #070706 100%); box-shadow: inset 0 0 0 1px var(--linea); }
+.cf-overview { padding: clamp(3.5rem, 9vh, 6rem) 0; }
+.cf-overview__text { font-family: var(--rito); font-weight: 500; line-height: 1.22; letter-spacing: 0; }
+/* .next-section p (scroll-logo-al-navbar) lo dejaba en 1.05rem */
+.next-section .cf-overview__text { font-size: clamp(1.5rem, 2.6vw, 2.3rem); }
+.cf-btn { background: var(--bronce); color: var(--negro); font: 700 .86rem/1 var(--cartel); letter-spacing: .14em; text-transform: uppercase; }
+.cf-frame { background: var(--negro-3); box-shadow: inset 0 0 0 1px var(--linea); }
+.cf-frame__media > img { object-position: 50% 22%; }
+.cf-frame__label { color: var(--hueso); font-weight: 700; text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
+.cf-outro { background: var(--negro); }
+.cf-outro h2 { font-size: clamp(2rem, 5vw, 4rem); }
+
+/* ---------- Entrá al templo: centrado, cuatro tarjetas con foto en una fila (carrusel en el teléfono) ---------- */
 .cf-work { background: var(--negro-2); border-top: 1px solid var(--linea); }
-.cf-card h3 { font-family: var(--cartel); font-weight: 400; font-size: 2rem; letter-spacing: .02em; text-transform: uppercase; }
+.cf-work__inner { width: min(1680px, calc(100vw - 2.5rem)); padding-bottom: clamp(5rem, 12vh, 8rem); }
+.cf-work h2 { text-align: center; margin-inline: auto; font-size: clamp(2.2rem, 5.4vw, 4.6rem); }
+.cf-card h3 { font: 700 clamp(1.25rem, 1.7vw, 1.6rem)/1.1 var(--cartel); letter-spacing: .04em; text-transform: uppercase; }
 .cf-card p { color: var(--hueso-2); }
 .cf-card__img { background: var(--negro-3); box-shadow: inset 0 0 0 1px var(--linea); }
-.cf-outro { background: var(--negro); }
-/* Escena de scroll: la sección queda del mismo negro que sus vecinas (sin borde arriba) y el degradé vive en el
-   escenario sticky, del alto de la pantalla, fundido al negro en los bordes. El título se superpone a la primera
-   pantalla de la escena en vez de ir antes: así el escenario no arranca con un corte debajo del título. */
-.cf-story--dark { background: var(--negro); }
-.cf-story--dark .c3-sticky { background: radial-gradient(110% 85% at 50% 45%, #1d1813 0%, #0f0d0b 55%, var(--negro) 100%); }
-/* Los granos se funden en el negro arriba y abajo: el borde del escenario nunca corta un grano. */
-.cf-story--dark .c3-canvas { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 82%, transparent 100%); }
-.cf-story .cf-story__intro { position: absolute; z-index: 4; top: 0; left: 0; right: 0; pointer-events: none; }
-.cf-story .c3-caption { background: rgba(11, 11, 10, .66); box-shadow: inset 0 0 0 1px var(--linea); }
-
-/* Viñetas de las tarjetas: numerales romanos y arte en CSS (sin fotos del local) */
-.culto-art { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
-  background: radial-gradient(70% 55% at 50% 45%, #2a2016, transparent 70%), repeating-linear-gradient(90deg, transparent 0 46px, rgba(195, 155, 95, .07) 46px 47px), var(--negro-3); }
-.culto-art b { font: 400 clamp(6rem, 16vw, 11rem)/1 var(--rito); font-style: italic; color: transparent; -webkit-text-stroke: 1px rgba(195, 155, 95, .7); }
-.culto-art .material-icons-round { position: absolute; bottom: 1.2rem; right: 1.2rem; color: var(--bronce); font-size: 1.6rem; }
-.culto-art--rombos { background: linear-gradient(45deg, transparent 48.5%, rgba(195, 155, 95, .35) 49.5% 50.5%, transparent 51.5%) 0 0 / 60px 60px,
-  linear-gradient(-45deg, transparent 48.5%, rgba(195, 155, 95, .35) 49.5% 50.5%, transparent 51.5%) 0 0 / 60px 60px, radial-gradient(60% 50% at 50% 40%, #2a2016, var(--negro-3) 70%); }
-.culto-art--rombos::after { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 42%; background: rgba(236, 230, 218, .5); }
-.culto-art--rombos::before { content: ""; position: absolute; left: 50%; top: 42%; width: 2.2rem; height: 2.2rem; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff8e6, #f0c97a 45%, rgba(240, 201, 122, 0) 72%); box-shadow: 0 0 60px 20px rgba(240, 201, 122, .25); }
-
-/* Fondos del acordeón por scroll: anillos y arcos en bronce */
-.culto-bg { display: block; width: 100%; height: 100%;
-  background: repeating-radial-gradient(circle at 85% 50%, transparent 0 22px, rgba(195, 155, 95, .22) 22px 23px), radial-gradient(60% 70% at 85% 50%, rgba(195, 155, 95, .18), transparent 70%); }
-.culto-bg--2 { background: repeating-linear-gradient(115deg, transparent 0 18px, rgba(195, 155, 95, .18) 18px 19px); }
-.culto-bg--3 { background: conic-gradient(from 200deg at 85% 55%, transparent, rgba(195, 155, 95, .35), transparent 30%), repeating-radial-gradient(circle at 85% 55%, transparent 0 40px, rgba(236, 230, 218, .1) 40px 41px); }
-.culto-bg--4 { background: linear-gradient(45deg, transparent 48.5%, rgba(195, 155, 95, .28) 49.5% 50.5%, transparent 51.5%) 0 0 / 56px 56px, linear-gradient(-45deg, transparent 48.5%, rgba(195, 155, 95, .28) 49.5% 50.5%, transparent 51.5%) 0 0 / 56px 56px; }
-
-/* ---------- Cursor invertido (efecto de animaciones/cursor-invertido, en bronce) ---------- */
-.cursor, .cursor-dot { position: fixed; top: 0; left: 0; z-index: 999; pointer-events: none; opacity: 0; }
-.cursor { width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; display: grid; place-items: center; border: 1px solid var(--bronce); border-radius: 50%; mix-blend-mode: difference; transition: width .26s cubic-bezier(.22,1,.36,1), height .26s cubic-bezier(.22,1,.36,1), margin .26s cubic-bezier(.22,1,.36,1), background .26s; }
-.cursor.is-active { width: 6rem; height: 6rem; margin: -3rem 0 0 -3rem; background: var(--hueso); color: var(--negro); mix-blend-mode: exclusion; }
-.cursor__label { font: 500 .62rem/1 "IBM Plex Mono", monospace; letter-spacing: .12em; }
-.cursor-dot { width: .4rem; height: .4rem; margin: -.2rem 0 0 -.2rem; border-radius: 50%; background: var(--bronce); }
-
-/* ---------- Títulos sticky (página Café) ---------- */
-.svc-h2 { font-family: var(--cartel); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .92; letter-spacing: .01em; text-transform: uppercase; }
-.svc-prose p { color: var(--hueso-2); }
-.svc-cards li { background: var(--negro-2); }
-.svc-cards .material-icons-round { background: rgba(195, 155, 95, .12); color: var(--bronce); }
-.svc-cards b { font-family: var(--cartel); font-weight: 400; font-size: 1.5rem; letter-spacing: .03em; }
-.svc-page { padding-top: 0; }
-
-/* ---------- Sedes: acordeón horizontal ---------- */
-.services__heading h1 { font-family: var(--cartel); font-weight: 400; letter-spacing: .01em; text-transform: uppercase; font-size: clamp(3.4rem, 8vw, 7.5rem); line-height: .9; }
-.service-accordion__copy h3 { font-family: var(--cartel); font-weight: 400 !important; letter-spacing: .02em !important; text-transform: uppercase; }
-.service-accordion__copy .sede-dir { display: block; margin-top: .6rem; color: var(--hueso); font: 500 italic clamp(1.3rem, 1.8vw, 1.9rem)/1.2 var(--rito); }
-@media (min-width: 901px) {
-  .service-accordion__item.is-active { background: radial-gradient(90% 120% at 100% 100%, rgba(195, 155, 95, .16), transparent 60%), linear-gradient(140deg, #1a1916, #0f0f0e); }
-  .services-accordion:has(> .service-accordion__item:first-child.is-active)::before, .service-accordion__item.is-active::before { background: rgba(195, 155, 95, .55); }
-}
-.service-accordion__item::after { background: linear-gradient(var(--bronce), #6e5430); }
-.sede-num { font: 500 italic 1.2rem/1 var(--rito); color: var(--bronce); }
-@media (min-width: 901px) {
-  .service-accordion__item:not(.is-active) .sede-num { display: none; }
-  .service-accordion__item.is-active .service-accordion__copy h3 { font-size: clamp(3rem, 6vw, 6rem); line-height: .9; }
-}
-
-/* ---------- Menú: carta con pedido en negro ---------- */
-.menu-page { padding-top: var(--header-h); }
-.menu-hero h1 { font-family: var(--cartel); font-weight: 400; font-size: clamp(4.5rem, 13vw, 10rem); letter-spacing: .02em; line-height: .9; }
-.menu-kicker { color: var(--bronce); font-family: "IBM Plex Mono", monospace; font-weight: 500; letter-spacing: .3em; }
-.menu-subtitle { color: var(--hueso-2); }
-.menu-note { display: inline-block; margin-top: 1.2rem; padding: .5rem .9rem; border: 1px dashed rgba(195, 155, 95, .5); border-radius: 999px; color: var(--bronce); font: 500 .72rem/1.3 "IBM Plex Mono", monospace; letter-spacing: .08em; }
-.filter-pill { color: var(--hueso); }
-.filter-pill.active { color: var(--negro); box-shadow: none; }
-.menu-card-rich { background: var(--negro-2); }
-.card-img-container.placeholder-img { color: rgba(195, 155, 95, .45); background: radial-gradient(70% 90% at 50% 100%, #2a2016, #161513 70%); border-bottom: 1px solid var(--linea); }
-.card-title { font-family: var(--cartel); font-weight: 400; font-size: 1.6rem; letter-spacing: .03em; text-transform: uppercase; }
-.card-price { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: .95rem; }
-.btn-icon-only { color: var(--bronce); }
-.btn-icon-only:hover, .fab-order, .btn-modal-add { color: var(--negro); }
-.fab-order:hover { background: var(--hueso); }
-.fab-badge { border-color: var(--negro); }
-.order-header h2, .modal-title, .order-total { font-family: var(--cartel); font-weight: 400; letter-spacing: .03em; }
-.qty-btn { background: var(--negro-3); color: var(--hueso); }
-.qty-btn:hover { color: var(--negro); }
-.order-footer { background: var(--negro-2); }
-.modal-content { background: var(--negro-2); box-shadow: 0 0 0 1px var(--linea), 0 30px 60px rgba(0, 0, 0, .6); }
-#toast { bottom: 10.5rem; background: var(--bronce); color: var(--negro); }
-.fab-order { bottom: 5.2rem; }   /* deja lugar a la píldora "Librería" */
-
-/* ---------- Pie ---------- */
-.culto-footer { border-top: 1px solid var(--linea); background: var(--negro); color: var(--hueso-2); }
-.culto-footer__inner { display: grid; gap: 2rem; width: min(1200px, calc(100vw - 2.5rem)); margin: 0 auto; padding: 4rem 0 7rem; }
-@media (min-width: 800px) { .culto-footer__inner { grid-template-columns: 1.2fr 1fr 1fr; } }
-.culto-footer__brand { display: flex; align-items: center; gap: 1rem; color: var(--hueso); }
-.culto-footer__brand .mono { width: 3.4rem; height: 3.4rem; }
-.culto-footer__brand b { display: block; font: 400 2rem/1 var(--cartel); letter-spacing: .04em; }
-.culto-footer__brand i { font: 500 italic 1.1rem/1 var(--rito); color: var(--bronce); }
-.culto-footer h3 { margin: 0 0 .8rem; color: var(--bronce); font: 500 .72rem/1 "IBM Plex Mono", monospace; letter-spacing: .3em; text-transform: uppercase; }
-.culto-footer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
-.culto-footer a { text-decoration: none; }
-.culto-footer a:hover { color: var(--bronce); }
-
-.lib-notes { border-top: 1px solid var(--linea); }
-
-/* ==========================================================================
-   Ajustes de diciembre (culto.js acompaña lo interactivo)
-   ========================================================================== */
-
-/* ---------- Mandamientos: descripción a la derecha del título y tarjeta entera clickeable ---------- */
-.cf-item.is-link { cursor: pointer; }
-.cf-item__head, .cf-item__acc { z-index: 1; }
-@media (min-width: 761px) {
-  .cf-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
-  .cf-item__head { justify-content: flex-start; gap: 1.1rem; }
-  .cf-item__num { order: -1; min-width: 1.6em; }
-  .cf-item__content { display: flex; align-items: center; gap: 1.4rem; }
-  .cf-item__content > p { flex: 1; margin: 0; }
-  .cf-item__content .cf-more { flex: 0 0 auto; margin: 0; }
-  /* Cerrada, la descripción no ocupa alto pero tampoco salta: entra desde la derecha al abrirse. */
-  .cf-item__content { opacity: 1; transform: none; transition: opacity .6s ease .1s, transform .7s cubic-bezier(.22, 1, .36, 1) .1s; }
-  .cf-js .cf-item:not(.is-open) .cf-item__content { opacity: 0; transform: translateX(1.5rem); transition-delay: 0s; }
-}
-
-/* ---------- Linterna: halo de bronce que sigue al cursor ---------- */
-[data-linterna], .linterna-fija { position: relative; }
-[data-linterna]::after, .linterna-fija::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen;
-  background: radial-gradient(circle var(--linterna-r, 15rem) at var(--lx, 50%) var(--ly, 50%), rgba(240, 201, 122, var(--linterna-a, .2)), rgba(195, 155, 95, .06) 45%, transparent 72%);
-  opacity: 0; transition: opacity .45s ease; }
-[data-linterna].is-lit::after { opacity: 1; animation: linternaOn .55s steps(1, end); }
-/* Se prende como una linterna: dos parpadeos y queda. */
-@keyframes linternaOn { 0% { opacity: .55; } 14% { opacity: .1; } 28% { opacity: .85; } 42% { opacity: .3; } 56%, 100% { opacity: 1; } }
-.cf-card[data-linterna]::after { --linterna-r: 18rem; --linterna-a: .26; border-radius: 1rem; }
-.svc-cards li[data-linterna]::after { --linterna-r: 11rem; }
-/* Navbar y pie: siempre prendida (arranca en un lugar fijo y después sigue al cursor). */
-.linterna-fija::after { opacity: 1; transition: none; }
-/* La posición inicial va en el elemento (no en el ::after) para que la que pone culto.js la pise. */
-.site-nav__inner.linterna-fija { --lx: 2.2rem; --ly: 50%; }
-.culto-footer.linterna-fija { --lx: 12%; --ly: 30%; }
-.site-nav__inner.linterna-fija::after { --linterna-r: 9rem; --linterna-a: .32; z-index: 0; opacity: 0; transition: opacity .45s ease; }
-.brand-landed .site-nav__inner.linterna-fija::after { opacity: 1; }
-.culto-footer.linterna-fija { overflow: hidden; }
-.culto-footer.linterna-fija::after { --linterna-r: 24rem; --linterna-a: .16; z-index: 0; }
-.culto-footer__inner { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: reduce) { [data-linterna].is-lit::after { animation: none; } }
-
-/* ---------- Entrá al templo: título centrado y las cuatro tarjetas en una fila, a todo el ancho ---------- */
-.cf-work__inner { width: min(1680px, calc(100vw - 2.5rem)); }
-.cf-work h2 { text-align: center; margin-inline: auto; }
+.cf-card__img img { inset: 0; height: 100%; filter: saturate(.9); }
+.cf-card__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 11, 10, .75), transparent 55%); pointer-events: none; }
+.cf-card__tag { z-index: 2; background: rgba(11, 11, 10, .72); color: var(--hueso); font: 600 .62rem/1 var(--cartel); letter-spacing: .2em; text-transform: uppercase; }
+.culto-num { position: absolute; z-index: 2; left: 1rem; bottom: .4rem; font: 500 italic clamp(3.4rem, 5vw, 5rem)/1 var(--rito); color: var(--oro); text-shadow: 0 2px 18px rgba(0, 0, 0, .5); pointer-events: none; }
 .cf-cards[data-cards="row"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.6vw, 1.75rem); }
 .cf-cards[data-cards="row"] .cf-card:nth-child(even) { margin: 0; }
-.cf-cards[data-cards="row"] .cf-card h3 { font-size: clamp(1.6rem, 2vw, 2rem); }
 @media (max-width: 1000px) { .cf-cards[data-cards="row"] { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; } }
-/* Teléfono: siguen una al lado de la otra, en un riel que se desliza. */
 @media (max-width: 600px) {
   .cf-work__inner { width: 100%; }
   .cf-work h2 { padding-inline: 1.25rem; }
@@ -300,66 +175,191 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
   .cf-cards[data-cards="row"] .cf-card { scroll-snap-align: start; }
 }
 
-/* ---------- Café: "Lo que pasa en la taza" con las tarjetas en una fila ---------- */
-.svc-cards--row { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(2rem, 5vh, 3.5rem); }
-.svc-cards--row li { overflow: hidden; }
-@media (max-width: 900px) { .svc-cards--row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; } }
-@media (max-width: 420px) { .svc-cards--row li { padding: 1rem; } .svc-cards--row b { font-size: 1.3rem; } }
+/* ---------- Momentos del día (home) ---------- */
+.momentos { width: min(1280px, calc(100vw - 2.5rem)); margin: 0 auto; padding: 0 0 clamp(4rem, 10vh, 7rem); }
+.momentos h2 { max-width: 18ch; margin: 0 auto clamp(1.8rem, 4vh, 3rem); text-align: center; font-size: clamp(1.8rem, 4vw, 3.4rem); }
+.momentos__fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.5rem); }
+.momento { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1rem; background: var(--negro-3); }
+.momento img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+.momento:hover img { scale: 1.04; }
+.momento figcaption { position: absolute; inset: auto 0 0; padding: 3rem 1.1rem 1.1rem; background: linear-gradient(to top, rgba(11, 11, 10, .9), transparent); color: var(--hueso-2); font-size: .92rem; line-height: 1.45; }
+.momento b { display: block; margin-bottom: .3rem; color: var(--oro); font: 700 1.05rem/1 var(--cartel); letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 700px) { .momentos__fila { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72vw; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+  .momentos__fila::-webkit-scrollbar { display: none; } .momento { scroll-snap-align: start; } }
 
-/* ---------- Ola de granos en pantallas táctiles: tocar para jugar ---------- */
-.culto-tap { position: absolute; z-index: 5; right: clamp(.8rem, 3vw, 1.5rem); top: clamp(.8rem, 3vw, 1.5rem); display: inline-flex; align-items: center; gap: .45rem;
-  padding: .6rem .95rem .6rem .75rem; border: 0; border-radius: 999px; background: rgba(11, 11, 10, .72); box-shadow: inset 0 0 0 1px rgba(195, 155, 95, .5);
-  color: var(--hueso); font: 500 .66rem/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); -webkit-tap-highlight-color: transparent; }
-.culto-tap .material-icons-round { font-size: 1.05rem; color: var(--bronce); }
-.cf-frame.is-playing .culto-tap { background: var(--bronce); color: var(--negro); box-shadow: none; }
-.cf-frame.is-playing .culto-tap .material-icons-round { color: var(--negro); }
-.cf-frame::after { content: ""; position: absolute; z-index: 3; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--bronce); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
-.cf-frame.is-playing::after { opacity: 1; }
+/* ---------- Todo empieza en un grano: dos títulos unidos por una línea, sobre una foto real ---------- */
+.culto-grano { position: relative; min-height: min(100svh, 52rem); display: grid; align-items: center; overflow: hidden; background: var(--negro); }
+.culto-grano__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: .5; }
+.culto-grano::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, var(--negro) 8%, rgba(11, 11, 10, .55) 60%, rgba(11, 11, 10, .2)), linear-gradient(to bottom, var(--negro), transparent 18%, transparent 82%, var(--negro)); }
+.culto-grano__txt { position: relative; z-index: 2; width: min(1080px, calc(100vw - 2.5rem)); margin: 0 auto; padding: clamp(5rem, 12vh, 8rem) 0; display: flex; flex-direction: column; align-items: flex-start; }
+.culto-grano h2 { max-width: 14ch; margin: 0; font-size: clamp(2.2rem, 5.6vw, 4.8rem); }
+.culto-grano__line { width: 1px; height: clamp(4rem, 14vh, 8rem); margin: 1.4rem 0 1.4rem .2em; transform-origin: top; background: linear-gradient(to bottom, var(--oro), rgba(201, 161, 92, .3)); }
+.culto-grano .cf-btn { margin-top: 2.2rem; }
 
-/* ---------- Sedes en el teléfono: tocar una sede despliega cómo llegar ---------- */
-@media (max-width: 900px) {
-  .service-accordion__item { align-items: flex-start; padding-right: 2.6rem; -webkit-tap-highlight-color: transparent; }
-  .service-accordion__item::after { content: "+"; position: absolute; right: .2rem; top: 1.35rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%;
-    background: none; box-shadow: inset 0 0 0 1px rgba(195, 155, 95, .5); color: var(--bronce); font: 300 1.3rem/1 "Outfit", system-ui, sans-serif; transition: transform .45s cubic-bezier(.22, 1, .36, 1), background-color .3s ease, color .3s ease; }
-  .service-accordion__item.is-open::after { transform: rotate(45deg); background: var(--bronce); color: var(--negro); }
-  .service-accordion__copy { min-width: 0; padding-top: .15rem; }
-  .service-accordion__copy .sede-num { display: block; margin-bottom: .35rem; font-size: 1rem; }
-  .service-accordion__item.is-open .service-accordion__copy p { display: block; margin: .6rem 0 0; color: var(--hueso-2); font-size: .92rem; line-height: 1.55; animation: sedeIn .4s cubic-bezier(.22, 1, .36, 1) both; }
-  .service-accordion__item.is-open .service-accordion__copy .sede-dir { margin: 0 0 .45rem; font-size: 1.35rem; }
-  .service-accordion__item.is-open .service-card__more { display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem; padding: .65rem 1rem; border-radius: 999px;
-    background: var(--bronce); color: var(--negro); font: 400 1.05rem/1 var(--cartel); letter-spacing: .08em; text-decoration: none; animation: sedeIn .4s cubic-bezier(.22, 1, .36, 1) .08s both; }
-  .service-accordion__item.is-open .service-card__more .material-icons-round { font-size: 1rem; }
+/* ---------- Linterna: halo dorado que sigue al cursor ---------- */
+[data-linterna], .linterna-fija { position: relative; }
+[data-linterna]::after, .linterna-fija::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle var(--linterna-r, 15rem) at var(--lx, 50%) var(--ly, 50%), rgba(240, 201, 122, var(--linterna-a, .2)), rgba(201, 161, 92, .06) 45%, transparent 72%);
+  opacity: 0; transition: opacity .45s ease; }
+[data-linterna].is-lit::after { opacity: 1; animation: linternaOn .55s steps(1, end); }
+@keyframes linternaOn { 0% { opacity: .55; } 14% { opacity: .1; } 28% { opacity: .85; } 42% { opacity: .3; } 56%, 100% { opacity: 1; } }
+.cf-card[data-linterna]::after { --linterna-r: 18rem; --linterna-a: .26; border-radius: 1rem; }
+.sede[data-linterna]::after { --linterna-r: 26rem; --linterna-a: .12; }
+.linterna-fija::after { opacity: 1; transition: none; }
+.site-nav__inner.linterna-fija { --lx: 2.2rem; --ly: 50%; }
+.culto-footer.linterna-fija { --lx: 12%; --ly: 30%; }
+.site-nav__inner.linterna-fija::after { --linterna-r: 9rem; --linterna-a: .32; z-index: 0; opacity: 0; transition: opacity .45s ease; }
+.brand-landed .site-nav__inner.linterna-fija::after { opacity: 1; }
+.culto-footer.linterna-fija { overflow: hidden; }
+.culto-footer.linterna-fija::after { --linterna-r: 24rem; --linterna-a: .16; z-index: 0; }
+@media (prefers-reduced-motion: reduce) { [data-linterna].is-lit::after { animation: none; } }
+
+/* ---------- Taza de la infografía (culto.js la dibuja desde data-taza) ---------- */
+.taza { display: block; width: 100%; aspect-ratio: 1; }
+.taza svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.taza__cuerpo { fill: none; stroke: var(--oro); stroke-width: 2.2; stroke-linejoin: round; }
+.taza__plato { fill: none; stroke: var(--oro); stroke-width: 2.2; stroke-linecap: round; }
+.capa-cafe { fill: #b07a4a; background: #b07a4a; }
+.capa-agua { fill: #27415f; background: #27415f; }
+.capa-leche { fill: #8f8a83; background: #8f8a83; }
+.capa-espuma { fill: #f2ede3; background: #f2ede3; }
+.capa-choco { fill: #4a2a1a; background: #4a2a1a; }
+.capa-blanco { fill: #e2d3b4; background: #e2d3b4; }
+.capa-caramelo { fill: #d39a43; background: #d39a43; }
+.capa-ddl { fill: #9a5e2c; background: #9a5e2c; }
+
+/* ---------- Página Café ---------- */
+.svc-page { padding-top: 0; }
+.cafe-top, .sedes-page .cf-top { position: relative; padding-top: clamp(8rem, 18vh, 11rem); }
+.cafe-top__sol, .menu-hero__sol { width: clamp(3.2rem, 6vw, 4.6rem); margin: 0 auto 1.4rem; }
+.svc-h2 { font: 700 clamp(2rem, 4.2vw, 3.6rem)/1.04 var(--cartel); letter-spacing: .03em; text-transform: uppercase; }
+.svc-prose p { color: var(--hueso-2); }
+.grano { width: min(1180px, calc(100vw - 2.5rem)); margin: clamp(2rem, 6vh, 4rem) auto clamp(5rem, 12vh, 8rem); display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+@media (min-width: 860px) { .grano { grid-template-columns: .85fr 1fr; } }
+.grano__foto { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1.2rem; }
+.grano__foto img { width: 100%; height: 100%; object-fit: cover; }
+.grano__txt > p { color: var(--hueso-2); line-height: 1.65; max-width: 52ch; }
+.grano__ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.8rem 0; border-top: 1px solid var(--linea); }
+.grano__ficha div { padding: .9rem 0; border-bottom: 1px solid var(--linea); }
+.grano__ficha div:nth-child(odd) { padding-right: 1rem; }
+.grano__ficha dt { color: var(--bronce); font: 600 .62rem/1.3 var(--cartel); letter-spacing: .24em; text-transform: uppercase; }
+.grano__ficha dd { margin: .35rem 0 0; color: var(--hueso); font: 500 1.25rem/1.2 var(--rito); }
+.grano__llevar b { color: var(--hueso); }
+.metodos { width: min(1280px, calc(100vw - 2.5rem)); margin: 0 auto clamp(5rem, 12vh, 8rem); }
+.metodos__fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.5rem); }
+@media (max-width: 760px) { .metodos__fila { grid-template-columns: none; } }
+.metodo { margin: 0; overflow: hidden; border-radius: 1rem; background: var(--negro-2); box-shadow: inset 0 0 0 1px var(--linea); }
+.metodo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.metodo figcaption { padding: 1.1rem 1.2rem 1.3rem; color: var(--hueso-2); font-size: .95rem; line-height: 1.55; }
+.metodo b { display: block; margin-bottom: .4rem; color: var(--hueso); font: 700 1.2rem/1.1 var(--cartel); letter-spacing: .06em; text-transform: uppercase; }
+
+/* Infografía: marco dorado sobre negro, sol arriba, como la del destacado "Café" de Instagram */
+.infografia { width: min(1180px, calc(100vw - 2.5rem)); margin: 0 auto clamp(5rem, 12vh, 8rem); }
+.infografia__marco { position: relative; padding: clamp(2.2rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem); border: 1px solid var(--bronce); border-radius: .4rem; outline: 1px solid rgba(201, 161, 92, .35); outline-offset: -.6rem; text-align: center; }
+.infografia__sol { width: clamp(3.4rem, 6vw, 4.8rem); margin: 0 auto 1rem; }
+.infografia__titulo { margin: 0 auto clamp(2rem, 5vh, 3rem); font-size: clamp(1.8rem, 4vw, 3.2rem); color: var(--oro); }
+.infografia__tazas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: clamp(1.4rem, 3vw, 2.4rem) clamp(.6rem, 2vw, 1.4rem); }
+.infografia__tazas li { display: grid; justify-items: center; gap: .6rem; }
+.infografia__tazas .taza { width: min(100%, 7.5rem); }
+.infografia__tazas b { color: var(--hueso); font: 700 .78rem/1.2 var(--cartel); letter-spacing: .12em; text-transform: uppercase; }
+.infografia__leyenda { list-style: none; margin: clamp(2rem, 5vh, 3rem) 0 0; padding: 1.4rem 0 0; border-top: 1px solid rgba(201, 161, 92, .35); display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem 1.4rem; color: var(--hueso-2); font-size: .86rem; }
+.infografia__leyenda li { display: inline-flex; align-items: center; gap: .5rem; }
+.infografia__leyenda i { width: .9rem; height: .9rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(236, 230, 218, .25); }
+@media (max-width: 520px) { .infografia__tazas { grid-template-columns: repeat(3, minmax(0, 1fr)); } .infografia__tazas b { font-size: .64rem; letter-spacing: .06em; } }
+
+.alquimistas { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; gap: .8rem; margin-top: 2rem; }
+.alquimistas img { width: 100%; height: 100%; object-fit: cover; border-radius: .9rem; }
+.alquimistas img:first-child { grid-row: span 2; aspect-ratio: 3 / 4; }
+.alquimistas img:not(:first-child) { aspect-ratio: 4 / 3; }
+
+/* ---------- Sedes: foto, personalidad y horarios de cada templo ---------- */
+.sedes { width: min(1180px, calc(100vw - 2.5rem)); margin: 0 auto; display: grid; gap: clamp(3rem, 8vh, 6rem); }
+.sede { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(1rem, 2vw, 1.6rem); border-radius: 1.4rem; background: var(--negro-2); box-shadow: inset 0 0 0 1px var(--linea); }
+@media (min-width: 860px) {
+  .sede { grid-template-columns: 1fr 1fr; }
+  .sede:nth-child(even) .sede__foto { order: 2; }
 }
-@keyframes sedeIn { from { opacity: 0; transform: translateY(.4rem); } to { opacity: 1; transform: none; } }
+.sede__foto { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1rem; background: var(--negro-3); }
+.sede__foto img { width: 100%; height: 100%; object-fit: cover; }
+.sede__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 11, 10, .6), transparent 40%); }
+.sede__txt { position: relative; z-index: 3; padding: 0 clamp(.2rem, 1.5vw, 1rem) clamp(.6rem, 1.5vw, 1rem); }
+.sede h2 { margin: .8rem 0 0; font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+.sede__dir { margin: .7rem 0 0; color: var(--oro); font: 500 italic clamp(1.3rem, 2vw, 1.7rem)/1.2 var(--rito); }
+.sede__perso { margin: 1.1rem 0 0; max-width: 46ch; color: var(--hueso-2); line-height: 1.65; }
+.sede__horas { list-style: none; margin: 1.6rem 0 1.8rem; padding: 0; border-top: 1px solid var(--linea); }
+.sede__horas li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem .2rem; border-bottom: 1px solid var(--linea); color: var(--hueso-2); }
+.sede__horas b { color: var(--hueso); font-weight: 500; }
+.sede__horas li.is-hoy { color: var(--hueso); }
+.sede__horas li.is-hoy span::after { content: "Hoy"; margin-left: .6rem; padding: .2rem .5rem; border-radius: 999px; background: var(--bronce); color: var(--negro); font: 700 .58rem/1 var(--cartel); letter-spacing: .16em; text-transform: uppercase; vertical-align: .15em; }
+.sedes__nota { width: min(1180px, calc(100vw - 2.5rem)); margin: 2.5rem auto 0; color: var(--hueso-2); text-align: center; }
+.sedes__nota a { color: var(--bronce); }
 
-/* ---------- Escena del grano en la home: quieta, dos títulos alineados y unidos por una línea ---------- */
-.cf-story--fija [data-c3] { position: relative; height: 100vh; min-height: 640px;
-  background: radial-gradient(110% 85% at 50% 45%, #1d1813 0%, #0f0d0b 55%, var(--negro) 100%); }
-.cf-story--fija .cf-story__intro { bottom: 0; display: flex; flex-direction: column; align-items: flex-start;
-  padding: clamp(5rem, 12vh, 8rem) 0; }
-.cf-story--fija .cf-story__intro h2 { max-width: 14ch; }
-.cf-story__line { flex: 1; width: 1px; min-height: 3rem; margin: 1.4rem 0 1.4rem .15em; transform-origin: top;
-  background: linear-gradient(to bottom, var(--bronce), rgba(195, 155, 95, .35)); }
+/* ---------- Menú: carta con pedido en negro ---------- */
+.menu-page { padding-top: var(--header-h); }
+.menu-hero { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.menu-hero h1 { font: 800 clamp(3.4rem, 10vw, 7.5rem)/.95 var(--cartel); letter-spacing: .06em; text-transform: uppercase; }
+.menu-kicker { color: var(--bronce); font: 600 .72rem/1 var(--cartel); letter-spacing: .32em; }
+.menu-subtitle { color: var(--hueso-2); }
+.menu-note { display: inline-block; margin-top: 1.2rem; padding: .5rem .9rem; border: 1px solid rgba(201, 161, 92, .5); border-radius: 999px; color: var(--bronce); font: 500 .8rem/1.3 "Outfit", sans-serif; }
+.filter-pill { color: var(--hueso); font: 600 .74rem/1 var(--cartel); letter-spacing: .12em; text-transform: uppercase; }
+.filter-pill.active { color: var(--negro); box-shadow: none; }
+.menu-card-rich { background: var(--negro-2); }
+.card-img-container { position: relative; overflow: hidden; height: clamp(170px, 22vw, 230px); border-bottom: 1px solid var(--linea); background: var(--negro-3); }
+.card-img--foto img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+.menu-card-rich:hover .card-img--foto img { scale: 1.05; }
+.card-img--taza { display: grid; place-items: center; background: radial-gradient(60% 70% at 50% 60%, #241f19, var(--negro-3) 75%); }
+.card-img--taza .taza { width: clamp(7rem, 12vw, 8.5rem); }
+.card-title { font: 700 1.15rem/1.2 var(--cartel); letter-spacing: .05em; text-transform: uppercase; }
+.card-price { font: 600 1rem/1.3 "Outfit", sans-serif; }
+.btn-icon-only { color: var(--bronce); font: 300 1.5rem/1 "Outfit", sans-serif; }
+.btn-icon-only:hover, .fab-order, .btn-modal-add { color: var(--negro); }
+.btn-modal-add { font: 700 .86rem/1 var(--cartel); letter-spacing: .12em; text-transform: uppercase; }
+.order-header h2, .modal-title, .order-total { font-family: var(--cartel); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.qty-btn { background: var(--negro-3); color: var(--hueso); }
+.qty-btn:hover { color: var(--negro); }
+.order-footer { background: var(--negro-2); }
+.modal-content { background: var(--negro-2); box-shadow: 0 0 0 1px var(--linea), 0 30px 60px rgba(0, 0, 0, .6); }
+/* El script de la carta pone el ícono de borrar como ligadura de Material: acá va una cruz, sin la fuente de íconos. */
+.btn-remove .material-icons-round { font-family: inherit; font-size: 0; }
+.btn-remove .material-icons-round::before { content: "×"; font: 400 1.4rem/1 "Outfit", sans-serif; }
+#toast { bottom: 5.5rem; background: var(--bronce); color: var(--negro); }
+/* Botón del pedido: píldora con la bolsa y la palabra. */
+.fab-order { right: 1.25rem; bottom: 1.25rem; width: auto; height: 3.4rem; gap: .55rem; padding: 0 1.3rem 0 1.1rem; border-radius: 999px; }
+.fab-order svg { width: 1.35rem; height: 1.35rem; }
+.fab-order__txt { font: 700 .76rem/1 var(--cartel); letter-spacing: .14em; text-transform: uppercase; }
+.fab-order:hover { background: var(--hueso); }
+.fab-badge { border-color: var(--negro); background: var(--hueso); color: var(--negro); }
+@media (max-width: 768px) {
+  /* Filtros: en dos renglones si hace falta, nunca cortados. */
+  .filter-sticky-container { justify-content: center; padding: 8px 10px; }
+  .filter-pills { width: 100%; flex-wrap: wrap; justify-content: center; overflow: visible; border-radius: 1.4rem; padding: 6px; gap: 4px; }
+  .filter-pill { padding: 8px 12px; }
+  /* El precio va debajo del nombre, a la izquierda: el botón del pedido (abajo a la derecha) ya no lo tapa. */
+  .card-header { flex-direction: column; gap: .3rem; }
+  .card-price { max-width: none; text-align: left; }
+  .masonry-grid { padding-bottom: 5rem; }
+  /* Sin nada en el pedido el botón no aparece; con algo, es una píldora chica abajo a la derecha, donde ya no hay precios. */
+  .fab-order:has(.fab-badge.hidden) { opacity: 0; pointer-events: none; transform: translateY(1rem); }
+  .fab-order { right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); height: 3rem; transition: opacity .3s ease, transform .3s ease; }
+}
 
-/* ---------- Café: el título va encima de la escena ---------- */
-.cf-story--portada .cf-story__head { position: absolute; z-index: 4; top: 0; left: 0; right: 0; pointer-events: none;
-  padding-top: clamp(6.5rem, 15vh, 9rem); }
-.cf-story--portada .cf-story__head p { color: var(--hueso-2); }
-
-/* El Rito: .next-section p (scroll-logo-al-navbar) lo dejaba en 1.05rem; queda unos 2 pt más grande */
-.next-section .cf-overview__text { font-size: 1.22rem; }
-
-/* Mandamientos: repetición sin cambiar la altura (culto.js). La tarjeta se ve cerrada pero conserva su alto. */
-.cf-item__content { transition: opacity .6s ease .1s, transform .7s cubic-bezier(.22, 1, .36, 1) .1s; }
-.cf-js .cf-item.is-replay { color: var(--hueso-2); }
-.cf-js .cf-item.is-replay .cf-item__fill { background: #121110; box-shadow: inset 0 0 0 1px var(--linea); }
-.cf-js .cf-item.is-replay .cf-item__bg { opacity: 0; }
-.cf-js .cf-item.is-replay .cf-item__content { opacity: 0; transform: translateX(1.5rem); transition: none; }
+/* ---------- Pie ---------- */
+.culto-footer { position: relative; border-top: 1px solid var(--linea); background: var(--negro); color: var(--hueso-2); }
+.culto-footer__inner { position: relative; z-index: 1; display: grid; gap: 2rem; width: min(1200px, calc(100vw - 2.5rem)); margin: 0 auto; padding: 4rem 0 5rem; }
+@media (min-width: 800px) { .culto-footer__inner { grid-template-columns: 1.2fr 1fr 1fr; } }
+.culto-footer__brand { position: relative; display: flex; align-items: center; gap: 1rem; color: var(--hueso); }
+.culto-footer__sol { position: absolute; left: -1.6rem; top: 50%; width: 7.2rem; translate: 0 -50%; opacity: .22; }
+.culto-footer__mono { position: relative; width: 3.6rem; height: 3.6rem; padding: .55rem; border-radius: 50%; background: var(--negro); box-shadow: inset 0 0 0 1px rgba(201, 161, 92, .5); }
+.culto-footer__brand b { display: block; font: 800 1.9rem/1 var(--cartel); letter-spacing: .08em; text-transform: uppercase; }
+.culto-footer__brand i { font: 500 italic 1.1rem/1 var(--rito); color: var(--bronce); }
+.culto-footer h3 { margin: 0 0 .8rem; color: var(--bronce); font: 600 .7rem/1 var(--cartel); letter-spacing: .3em; text-transform: uppercase; }
+.culto-footer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.culto-footer a { text-decoration: none; }
+.culto-footer a:hover { color: var(--bronce); }
 
 /* Panel de ?prueba=scroll (culto.js): solo aparece con ese parámetro en la URL */
 .culto-prueba { position: fixed; z-index: 99999; left: .5rem; right: .5rem; bottom: .5rem; max-height: 42vh; overflow: auto; padding: .7rem .8rem;
-  border-radius: .8rem; background: rgba(8, 8, 7, .92); box-shadow: inset 0 0 0 1px var(--bronce); color: var(--hueso);
-  font: 500 .72rem/1.35 "IBM Plex Mono", monospace; }
+  border-radius: .8rem; background: rgba(8, 8, 7, .92); box-shadow: inset 0 0 0 1px var(--bronce); color: var(--hueso); font: 500 .72rem/1.35 "Outfit", sans-serif; }
 .culto-prueba b { color: var(--bronce); margin-right: .6rem; }
 .culto-prueba ol { margin: .4rem 0; padding-left: 1.1rem; }
 .culto-prueba li.is-alerta { color: #ff8a6a; font-weight: 700; }

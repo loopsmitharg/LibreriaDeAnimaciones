@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Menú — Culto Café</title>
   <meta name="description" content="Culto Café — Oscura devoción. Café de especialidad en Barracas, Microcentro y Villa Pueyrredón." />
-  <!-- Tipografías de la marca: Bebas Neue (cartel) y Cormorant Garamond (itálica). Si no cargan, hay respaldos del sistema. -->
+  <!-- Tipografías de la marca: Cinzel (el wordmark CULTO, romano y ancho) y Cormorant Garamond (itálica). Si no cargan, hay respaldos. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" />
   <link rel="stylesheet" href="../../assets/css/fonts.css" />
-  <link rel="stylesheet" href="../../assets/css/shell.css" />
   <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
   <link rel="stylesheet" href="../../animaciones/scroll-logo-al-navbar/style.css" />
   <link rel="stylesheet" href="../../animaciones/menu-carta-pedidos/style.css" />
@@ -19,24 +18,19 @@
   <script defer src="../../assets/vendor/gsap.min.js"></script>
   <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
-  <script defer src="../../animaciones/cursor-invertido/script.js"></script>
-  <script defer src="culto.js"></script>
   <script defer src="../../animaciones/menu-carta-pedidos/script.js"></script>
+  <script defer src="culto.js"></script>
 </head>
 <body class="brand-landed">
-  <!-- Cursor invertido (animaciones/cursor-invertido): hijos directos del body para que funcione el blend. -->
-  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-
   <!-- Navbar en píldora (animaciones/scroll-logo-al-navbar) + menú móvil (cafeteria-ejemplo/shared) -->
   <header class="site-nav" id="site-header" data-nav>
     <div class="site-nav__inner">
       <a class="site-brand" href="index.html" aria-label="Culto Café, inicio">
-        <span class="brand-symbol site-brand__symbol"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20 A28 28 0 1 0 66 56" stroke="currentColor" stroke-width="10"/><path d="M74 44 A28 28 0 1 0 74 80" stroke="currentColor" stroke-width="10"/><path class="mono-cut" d="M66 20 A28 28 0 1 0 66 56" stroke-width="2.6"/><path class="mono-cut" d="M74 44 A28 28 0 1 0 74 80" stroke-width="2.6"/></svg></span>
+        <span class="brand-symbol site-brand__symbol"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path class="mono-l" d="M68 40 H30 Q18 40 18 52 V68 Q18 80 30 80 H68"/><path class="mono-c" d="M68 40 H30 Q18 40 18 52 V68 Q18 80 30 80 H68"/><path class="mono-l" d="M84 18 H46 Q34 18 34 30 V46 Q34 58 46 58 H84"/><path class="mono-c" d="M84 18 H46 Q34 18 34 30 V46 Q34 58 46 58 H84"/></svg></span>
         <span class="site-brand__name">Culto<span>café</span></span>
       </a>
       <nav class="site-nav__links" aria-label="Principal"><a href="index.html">Inicio</a><a href="menu.html" aria-current="page">Menú</a><a href="cafe.html">Café</a><a href="sedes.html">Sedes</a></nav>
-      <button class="cf-burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movil" data-cursor="MENÚ"><span></span><span></span><span></span><b class="cf-sr">Abrir menú</b></button>
+      <button class="cf-burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span><b class="cf-sr">Abrir menú</b></button>
     </div>
   </header>
   <div class="cf-drawer" id="menu-movil" data-drawer>
@@ -47,18 +41,19 @@
   <!-- Carta con filtros de dos niveles, opciones y pedido (animaciones/menu-carta-pedidos) -->
   <main class="menu-page">
     <div class="menu-hero">
+      <svg class="sol menu-hero__sol" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.00,1.00 51.83,29.08 56.95,10.61 55.44,29.72 66.76,3.96 58.87,30.97 70.00,15.36 62.05,32.80 81.50,12.46 64.85,35.15 80.64,24.29 67.20,37.95 92.44,25.50 69.03,41.13 87.59,36.32 70.28,44.56 98.26,41.49 70.92,48.17 90.00,50.00 70.92,51.83 98.26,58.51 70.28,55.44 87.59,63.68 69.03,58.87 92.44,74.50 67.20,62.05 80.64,75.71 64.85,64.85 81.50,87.54 62.05,67.20 70.00,84.64 58.87,69.03 66.76,96.04 55.44,70.28 56.95,89.39 51.83,70.92 50.00,99.00 48.17,70.92 43.05,89.39 44.56,70.28 33.24,96.04 41.13,69.03 30.00,84.64 37.95,67.20 18.50,87.54 35.15,64.85 19.36,75.71 32.80,62.05 7.56,74.50 30.97,58.87 12.41,63.68 29.72,55.44 1.74,58.51 29.08,51.83 10.00,50.00 29.08,48.17 1.74,41.49 29.72,44.56 12.41,36.32 30.97,41.13 7.56,25.50 32.80,37.95 19.36,24.29 35.15,35.15 18.50,12.46 37.95,32.80 30.00,15.36 41.13,30.97 33.24,3.96 44.56,29.72 43.05,10.61 48.17,29.08"/><circle cx="50" cy="50" r="15"/></svg>
       <span class="menu-kicker">Carta</span>
       <h1 data-words>Menú</h1>
-      <p class="menu-subtitle">Filtrá, elegí el tamaño y armá tu pedido. Cuando termines, mostráselo a un alquimista en la barra.</p>
-      <span class="menu-note">Productos y precios de ejemplo · la carta vigente está en el local</span>
+      <p class="menu-subtitle">Elegí, sumá a tu pedido y mostráselo a un alquimista en la barra. Pedí cualquier café con leche de almendras.</p>
+      <span class="menu-note">Precios de referencia · la carta vigente está en cada templo</span>
     </div>
     <div class="filter-sticky-container">
       <div class="filter-pills">
         <button class="filter-pill main-filter active" data-filter-category="all">Todo</button>
         <button class="filter-pill main-filter" data-filter-category="cafe" data-filter-is-sub="true">Café</button>
+        <button class="filter-pill main-filter" data-filter-category="frios">Fríos</button>
         <button class="filter-pill main-filter" data-filter-category="cocina" data-filter-is-sub="true">Cocina</button>
         <button class="filter-pill main-filter" data-filter-category="dulce">Dulce</button>
-        <button class="filter-pill main-filter" data-filter-category="frios">Fríos</button>
         <button class="filter-pill sub-filter sub-cafe hidden" data-filter-category="back">← Volver</button>
         <button class="filter-pill sub-filter sub-cafe hidden" data-filter-category="cafe">Todo el café</button>
         <button class="filter-pill sub-filter sub-cafe hidden" data-filter-category="cafe-espresso">Espresso</button>
@@ -66,145 +61,234 @@
         <button class="filter-pill sub-filter sub-cafe hidden" data-filter-category="cafe-filtrado">Filtrados</button>
         <button class="filter-pill sub-filter sub-cocina hidden" data-filter-category="back">← Volver</button>
         <button class="filter-pill sub-filter sub-cocina hidden" data-filter-category="cocina">Toda la cocina</button>
-        <button class="filter-pill sub-filter sub-cocina hidden" data-filter-category="cocina-wraps">Wraps</button>
+        <button class="filter-pill sub-filter sub-cocina hidden" data-filter-category="cocina-desayuno">Desayunos</button>
         <button class="filter-pill sub-filter sub-cocina hidden" data-filter-category="cocina-sandwich">Sándwiches</button>
+        <button class="filter-pill sub-filter sub-cocina hidden" data-filter-category="cocina-almuerzo">Almuerzos</button>
       </div>
     </div>
     <div class="masonry-grid">
       <div class="menu-card-rich category-cafe category-cafe-espresso">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">coffee</span></div>
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="cafe:.32"></span></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Espresso</h3><span class="card-price">$2.800 / $3.400</span></div>
-          <p class="card-desc">Corto, intenso y con crema.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Simple", "price": 2800}, {"name": "Doble", "price": 3400}]' aria-label="Añadir Espresso al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Espresso</h3><span class="card-price">$3.000 / $3.600</span></div>
+          <p class="card-desc">Corto, intenso y con crema. La base de todo.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Simple", "price": 3000}, {"name": "Doble", "price": 3600}]' aria-label="Añadir Espresso al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-cafe category-cafe-espresso">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">coffee</span></div>
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="cafe:.55"></span></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Cortado</h3><span class="card-price">$3.000 / $3.500</span></div>
-          <p class="card-desc">Espresso con un toque de leche.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Chico", "price": 3000}, {"name": "Jarrito", "price": 3500}]' aria-label="Añadir Cortado al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Lungo</h3><span class="card-price">$3.300</span></div>
+          <p class="card-desc">Espresso con más agua de extracción: más largo y suave.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 3300}]' aria-label="Añadir Lungo al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cafe category-cafe-espresso">
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="cafe:.32,espuma:.16"></span></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Macchiato</h3><span class="card-price">$3.400</span></div>
+          <p class="card-desc">Espresso “manchado” con un poco de espuma.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 3400}]' aria-label="Añadir Macchiato al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cafe category-cafe-espresso">
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="cafe:.3,agua:.5"></span></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Americano</h3><span class="card-price">$3.500</span></div>
+          <p class="card-desc">Espresso sobre agua caliente.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 3500}]' aria-label="Añadir Americano al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-cafe category-cafe-leche">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">local_cafe</span></div>
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="cafe:.28,leche:.28,espuma:.3"></span></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Flat white</h3><span class="card-price">$4.200</span></div>
-          <p class="card-desc">Doble espresso y leche texturizada.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 4200}]' aria-label="Añadir Flat white al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Cappuccino</h3><span class="card-price">$4.400 / $5.000</span></div>
+          <p class="card-desc">Espresso, leche y mucha espuma. Con cacao si lo pedís.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Mediano", "price": 4400}, {"name": "Grande", "price": 5000}]' aria-label="Añadir Cappuccino al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-cafe category-cafe-leche">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">local_cafe</span></div>
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="cafe:.34,leche:.48,espuma:.06"></span></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Latte</h3><span class="card-price">$4.000 / $4.600</span></div>
-          <p class="card-desc">Suave, con mucha leche.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Mediano", "price": 4000}, {"name": "Grande", "price": 4600}]' aria-label="Añadir Latte al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Flat white</h3><span class="card-price">$4.600</span></div>
+          <p class="card-desc">Doble espresso y leche texturizada, con poca espuma.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 4600}]' aria-label="Añadir Flat white al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-cafe category-cafe-leche">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">local_cafe</span></div>
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="cafe:.24,leche:.54,espuma:.1"></span></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Capuccino</h3><span class="card-price">$4.100 / $4.700</span></div>
-          <p class="card-desc">Con espuma y cacao amargo.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Mediano", "price": 4100}, {"name": "Grande", "price": 4700}]' aria-label="Añadir Capuccino al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Latte</h3><span class="card-price">$4.400 / $5.000</span></div>
+          <p class="card-desc">Suave, con mucha leche y una capa fina de espuma.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Mediano", "price": 4400}, {"name": "Grande", "price": 5000}]' aria-label="Añadir Latte al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cafe category-cafe-leche">
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="choco:.18,cafe:.24,leche:.36,espuma:.1"></span></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Mocha negro</h3><span class="card-price">$5.200</span></div>
+          <p class="card-desc">Chocolate amargo, espresso, leche y espuma.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 5200}]' aria-label="Añadir Mocha negro al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cafe category-cafe-leche">
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="blanco:.18,cafe:.24,leche:.36,espuma:.1"></span></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Mocha blanco</h3><span class="card-price">$5.200</span></div>
+          <p class="card-desc">Chocolate blanco, espresso, leche y espuma.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 5200}]' aria-label="Añadir Mocha blanco al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cafe category-cafe-leche">
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="caramelo:.14,cafe:.24,leche:.44,espuma:.1"></span></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Latte caramelo</h3><span class="card-price">$5.000</span></div>
+          <p class="card-desc">Latte con caramelo en el fondo de la taza.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 5000}]' aria-label="Añadir Latte caramelo al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cafe category-cafe-leche">
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="ddl:.14,cafe:.24,leche:.44,espuma:.1"></span></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Latte dulce de leche</h3><span class="card-price">$5.000</span></div>
+          <p class="card-desc">Latte con dulce de leche. Bien argentino.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 5000}]' aria-label="Añadir Latte dulce de leche al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-cafe category-cafe-filtrado">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">coffee_maker</span></div>
+        <div class="card-img-container card-img--foto"><img src="img/chemex.jpg" alt="" loading="lazy" /></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">V60</h3><span class="card-price">$4.800</span></div>
-          <p class="card-desc">Filtrado del origen de la semana.</p>
-          <button class="btn-icon-only" data-options='[{"name": "300 ml", "price": 4800}]' aria-label="Añadir V60 al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Chemex para dos</h3><span class="card-price">$8.800</span></div>
+          <p class="card-desc">Filtrado limpio y brillante, para compartir.</p>
+          <button class="btn-icon-only" data-options='[{"name": "600 ml", "price": 8800}]' aria-label="Añadir Chemex para dos al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-cafe category-cafe-filtrado">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">coffee_maker</span></div>
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="cafe:.66"></span></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Chemex para dos</h3><span class="card-price">$8.200</span></div>
-          <p class="card-desc">Para compartir en la mesa larga.</p>
-          <button class="btn-icon-only" data-options='[{"name": "600 ml", "price": 8200}]' aria-label="Añadir Chemex para dos al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">V60</h3><span class="card-price">$5.400</span></div>
+          <p class="card-desc">Filtrado de una taza con el café de la casa.</p>
+          <button class="btn-icon-only" data-options='[{"name": "300 ml", "price": 5400}]' aria-label="Añadir V60 al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cafe category-cafe-filtrado">
+        <div class="card-img-container card-img--foto"><img src="img/prensa-francesa.jpg" alt="" loading="lazy" /></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Prensa francesa</h3><span class="card-price">$6.200</span></div>
+          <p class="card-desc">Más cuerpo, para la sobremesa.</p>
+          <button class="btn-icon-only" data-options='[{"name": "500 ml", "price": 6200}]' aria-label="Añadir Prensa francesa al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-frios">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">local_drink</span></div>
+        <div class="card-img-container card-img--foto"><img src="img/iced-latte.jpg" alt="" loading="lazy" /></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Cold brew</h3><span class="card-price">$4.300 / $4.900</span></div>
-          <p class="card-desc">Extracción en frío, 18 horas.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Solo", "price": 4300}, {"name": "Con tónica", "price": 4900}]' aria-label="Añadir Cold brew al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Iced latte</h3><span class="card-price">$5.000</span></div>
+          <p class="card-desc">Espresso doble sobre leche fría y hielo.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 5000}]' aria-label="Añadir Iced latte al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-frios">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">local_drink</span></div>
+        <div class="card-img-container card-img--taza" aria-hidden="true"><span class="taza" data-taza="cafe:.3,agua:.42"></span></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Iced latte</h3><span class="card-price">$4.500</span></div>
-          <p class="card-desc">Espresso doble sobre leche fría.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 4500}]' aria-label="Añadir Iced latte al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Iced black</h3><span class="card-price">$4.300</span></div>
+          <p class="card-desc">Espresso doble, agua fría y hielo.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 4300}]' aria-label="Añadir Iced black al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
-      <div class="menu-card-rich category-cocina category-cocina-wraps">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">takeout_dining</span></div>
+      <div class="menu-card-rich category-cocina category-cocina-desayuno">
+        <div class="card-img-container card-img--foto"><img src="img/avocado-toast.jpg" alt="" loading="lazy" /></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Wrap de pollo</h3><span class="card-price">$9.800</span></div>
-          <p class="card-desc">Pollo grillado, vegetales y salsa de la casa. Con papas.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Con papas", "price": 9800}]' aria-label="Añadir Wrap de pollo al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Avocado toast</h3><span class="card-price">$9.800</span></div>
+          <p class="card-desc">Palta, tomates y brotes sobre pan de masa madre.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 9800}]' aria-label="Añadir Avocado toast al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
-      <div class="menu-card-rich category-cocina category-cocina-wraps">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">takeout_dining</span></div>
+      <div class="menu-card-rich category-cocina category-cocina-desayuno">
+        <div class="card-img-container card-img--foto"><img src="img/huevos-tostadas.jpg" alt="" loading="lazy" /></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Wrap veggie</h3><span class="card-price">$9.200</span></div>
-          <p class="card-desc">Vegetales asados y hummus. Con papas.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Con papas", "price": 9200}]' aria-label="Añadir Wrap veggie al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
-        </div>
-      </div>
-      <div class="menu-card-rich category-cocina category-cocina-sandwich">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">lunch_dining</span></div>
-        <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Sándwich de bondiola</h3><span class="card-price">$9.500 / $11.200</span></div>
-          <p class="card-desc">Pan de masa madre, bondiola braseada y pickles.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Solo", "price": 9500}, {"name": "Con papas", "price": 11200}]' aria-label="Añadir Sándwich de bondiola al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Huevos revueltos</h3><span class="card-price">$8.900</span></div>
+          <p class="card-desc">Con pan de masa madre tostado.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 8900}]' aria-label="Añadir Huevos revueltos al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-cocina category-cocina-sandwich">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">breakfast_dining</span></div>
+        <div class="card-img-container card-img--foto"><img src="img/bagel.jpg" alt="" loading="lazy" /></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Tostado clásico</h3><span class="card-price">$5.200 / $7.400</span></div>
-          <p class="card-desc">Jamón cocido y queso en pan de miga.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Simple", "price": 5200}, {"name": "Doble", "price": 7400}]' aria-label="Añadir Tostado clásico al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Bagel “El elegido”</h3><span class="card-price">$11.500</span></div>
+          <p class="card-desc">Bagel de lomito y cheddar.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 11500}]' aria-label="Añadir Bagel “El elegido” al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
-      <div class="menu-card-rich category-cocina">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">fastfood</span></div>
+      <div class="menu-card-rich category-cocina category-cocina-sandwich">
+        <div class="card-img-container card-img--foto"><img src="img/tostado.jpg" alt="" loading="lazy" /></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Papas rústicas</h3><span class="card-price">$5.600</span></div>
-          <p class="card-desc">Con piel, especias y alioli.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Porción", "price": 5600}]' aria-label="Añadir Papas rústicas al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Tostado de jamón y queso</h3><span class="card-price">$6.400</span></div>
+          <p class="card-desc">El que no falla. Acompaña un café o un jugo.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Simple", "price": 6400}, {"name": "Doble", "price": 8600}]' aria-label="Añadir Tostado de jamón y queso al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cocina category-cocina-sandwich">
+        <div class="card-img-container card-img--foto"><img src="img/hamburguesa.jpg" alt="" loading="lazy" /></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Hamburguesa Culto</h3><span class="card-price">$12.800</span></div>
+          <p class="card-desc">En pan de papa, para comer acá o llevar.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 12800}]' aria-label="Añadir Hamburguesa Culto al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cocina category-cocina-almuerzo">
+        <div class="card-img-container card-img--foto"><img src="img/wrap-papas.jpg" alt="" loading="lazy" /></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Wrap con papas</h3><span class="card-price">$10.500</span></div>
+          <p class="card-desc">Wrap relleno y papas rústicas.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 10500}]' aria-label="Añadir Wrap con papas al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-cocina category-cocina-almuerzo">
+        <div class="card-img-container card-img--foto"><img src="img/ensalada.jpg" alt="" loading="lazy" /></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Ensalada de estación</h3><span class="card-price">$9.900</span></div>
+          <p class="card-desc">Hojas verdes, tomates y lo que trae la temporada.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Único", "price": 9900}]' aria-label="Añadir Ensalada de estación al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-dulce">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">bakery_dining</span></div>
+        <div class="card-img-container card-img--foto"><img src="img/medialunas.jpg" alt="" loading="lazy" /></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Medialunas</h3><span class="card-price">$1.200 / $6.600</span></div>
-          <p class="card-desc">De manteca, horneadas en el día.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Unidad", "price": 1200}, {"name": "Media docena", "price": 6600}]' aria-label="Añadir Medialunas al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <div class="card-header"><h3 class="card-title">Medialunas de manteca</h3><span class="card-price">$1.200 c/u · $6.600 x 6</span></div>
+          <p class="card-desc">La unidad sale $1.200; la media docena, $6.600.</p>
+          <button class="btn-icon-only" data-options='[{"name": "1 medialuna", "price": 1200}, {"name": "Media docena (6)", "price": 6600}]' aria-label="Añadir Medialunas de manteca al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
       <div class="menu-card-rich category-dulce">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">cake</span></div>
+        <div class="card-img-container card-img--foto"><img src="img/pan-chocolate.jpg" alt="" loading="lazy" /></div>
         <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Torta del día</h3><span class="card-price">$5.400</span></div>
+          <div class="card-header"><h3 class="card-title">Pan de chocolate</h3><span class="card-price">$3.200</span></div>
+          <p class="card-desc">Hojaldre de manteca con chocolate adentro.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Unidad", "price": 3200}]' aria-label="Añadir Pan de chocolate al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-dulce">
+        <div class="card-img-container card-img--foto"><img src="img/cookie.jpg" alt="" loading="lazy" /></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Cookie doble chocolate</h3><span class="card-price">$3.400</span></div>
+          <p class="card-desc">Cacao y chips de chocolate blanco.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Unidad", "price": 3400}]' aria-label="Añadir Cookie doble chocolate al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-dulce">
+        <div class="card-img-container card-img--foto"><img src="img/cheesecake.jpg" alt="" loading="lazy" /></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Cheesecake</h3><span class="card-price">$5.800</span></div>
+          <p class="card-desc">Con frutos rojos.</p>
+          <button class="btn-icon-only" data-options='[{"name": "Porción", "price": 5800}]' aria-label="Añadir Cheesecake al pedido"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <div class="menu-card-rich category-dulce">
+        <div class="card-img-container card-img--foto"><img src="img/torta.jpg" alt="" loading="lazy" /></div>
+        <div class="card-content">
+          <div class="card-header"><h3 class="card-title">Torta del día</h3><span class="card-price">$5.600</span></div>
           <p class="card-desc">Preguntá en la barra cuál salió hoy.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Porción", "price": 5400}]' aria-label="Añadir Torta del día al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
-        </div>
-      </div>
-      <div class="menu-card-rich category-dulce">
-        <div class="card-img-container placeholder-img" aria-hidden="true"><span class="material-icons-round">cookie</span></div>
-        <div class="card-content">
-          <div class="card-header"><h3 class="card-title">Cookie negra</h3><span class="card-price">$2.900</span></div>
-          <p class="card-desc">Cacao, chocolate amargo y sal.</p>
-          <button class="btn-icon-only" data-options='[{"name": "Unidad", "price": 2900}]' aria-label="Añadir Cookie negra al pedido" data-cursor="SUMAR"><span class="material-icons-round" aria-hidden="true">add</span></button>
+          <button class="btn-icon-only" data-options='[{"name": "Porción", "price": 5600}]' aria-label="Añadir Torta del día al pedido"><span aria-hidden="true">+</span></button>
         </div>
       </div>
     </div>
@@ -218,8 +302,8 @@
       <button class="btn-modal-add" data-action="confirm-options">Añadir al pedido</button>
     </div>
   </div>
-  <button class="fab-order" data-action="toggle-order" aria-label="Ver pedido" aria-expanded="false" aria-controls="orderPanel" data-cursor="PEDIDO">
-    <span class="material-icons-round">shopping_bag</span>
+  <button class="fab-order" data-action="toggle-order" aria-label="Ver pedido" aria-expanded="false" aria-controls="orderPanel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="fab-order__txt">Tu pedido</span>
     <span class="fab-badge hidden" id="orderBadge">0</span>
   </button>
   <section class="order-panel" id="orderPanel" aria-label="Panel de pedido">
@@ -237,7 +321,7 @@
 
   <footer class="culto-footer">
     <div class="culto-footer__inner">
-      <div class="culto-footer__brand"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20 A28 28 0 1 0 66 56" stroke="currentColor" stroke-width="10"/><path d="M74 44 A28 28 0 1 0 74 80" stroke="currentColor" stroke-width="10"/><path class="mono-cut" d="M66 20 A28 28 0 1 0 66 56" stroke-width="2.6"/><path class="mono-cut" d="M74 44 A28 28 0 1 0 74 80" stroke-width="2.6"/></svg><div><b>Culto café</b><i>Oscura devoción · desde MMXIX</i></div></div>
+      <div class="culto-footer__brand"><svg class="sol culto-footer__sol" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.00,1.00 51.83,29.08 56.95,10.61 55.44,29.72 66.76,3.96 58.87,30.97 70.00,15.36 62.05,32.80 81.50,12.46 64.85,35.15 80.64,24.29 67.20,37.95 92.44,25.50 69.03,41.13 87.59,36.32 70.28,44.56 98.26,41.49 70.92,48.17 90.00,50.00 70.92,51.83 98.26,58.51 70.28,55.44 87.59,63.68 69.03,58.87 92.44,74.50 67.20,62.05 80.64,75.71 64.85,64.85 81.50,87.54 62.05,67.20 70.00,84.64 58.87,69.03 66.76,96.04 55.44,70.28 56.95,89.39 51.83,70.92 50.00,99.00 48.17,70.92 43.05,89.39 44.56,70.28 33.24,96.04 41.13,69.03 30.00,84.64 37.95,67.20 18.50,87.54 35.15,64.85 19.36,75.71 32.80,62.05 7.56,74.50 30.97,58.87 12.41,63.68 29.72,55.44 1.74,58.51 29.08,51.83 10.00,50.00 29.08,48.17 1.74,41.49 29.72,44.56 12.41,36.32 30.97,41.13 7.56,25.50 32.80,37.95 19.36,24.29 35.15,35.15 18.50,12.46 37.95,32.80 30.00,15.36 41.13,30.97 33.24,3.96 44.56,29.72 43.05,10.61 48.17,29.08"/><circle cx="50" cy="50" r="15"/></svg><span class="culto-footer__mono"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path class="mono-l" d="M68 40 H30 Q18 40 18 52 V68 Q18 80 30 80 H68"/><path class="mono-c" d="M68 40 H30 Q18 40 18 52 V68 Q18 80 30 80 H68"/><path class="mono-l" d="M84 18 H46 Q34 18 34 30 V46 Q34 58 46 58 H84"/><path class="mono-c" d="M84 18 H46 Q34 18 34 30 V46 Q34 58 46 58 H84"/></svg></span><div><b>Culto</b><i>Oscura devoción · desde MMXIX</i></div></div>
       <div>
         <h3>Templos</h3>
         <ul><li><a href="https://www.google.com/maps/search/?api=1&query=Regimiento+de+Patricios+76,+CABA" target="_blank" rel="noopener">Regimiento de Patricios 76 · Barracas</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Esmeralda+699,+CABA" target="_blank" rel="noopener">Esmeralda 699 · Microcentro</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Av.+Mosconi+2202,+CABA" target="_blank" rel="noopener">Av. Mosconi 2202 · Villa Pueyrredón</a></li></ul>

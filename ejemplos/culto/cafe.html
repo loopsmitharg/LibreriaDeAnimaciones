@@ -5,13 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>El café — Culto Café</title>
   <meta name="description" content="Culto Café — Oscura devoción. Café de especialidad en Barracas, Microcentro y Villa Pueyrredón." />
-  <!-- Tipografías de la marca: Bebas Neue (cartel) y Cormorant Garamond (itálica). Si no cargan, hay respaldos del sistema. -->
+  <!-- Tipografías de la marca: Cinzel (el wordmark CULTO, romano y ancho) y Cormorant Garamond (itálica). Si no cargan, hay respaldos. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" />
   <link rel="stylesheet" href="../../assets/css/fonts.css" />
-  <link rel="stylesheet" href="../../assets/css/shell.css" />
-  <link rel="stylesheet" href="../../animaciones/coffee-3d/styles/scene.css" />
   <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
   <link rel="stylesheet" href="../../animaciones/scroll-logo-al-navbar/style.css" />
   <link rel="stylesheet" href="../../animaciones/titulos-sticky/style.css" />
@@ -20,26 +18,18 @@
   <script defer src="../../assets/vendor/gsap.min.js"></script>
   <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
-  <script defer src="../../animaciones/cursor-invertido/script.js"></script>
   <script defer src="culto.js"></script>
-
-  <script type="importmap">{"imports":{"three":"../../assets/vendor/three/build/three.module.js","three/addons/":"../../assets/vendor/three/jsm/","cannon-es":"../../assets/vendor/cannon-es/cannon-es.js"}}</script>
-  <script type="module" src="../../animaciones/cafeteria-ejemplo/shared/scenes.js"></script>
 </head>
 <body class="brand-landed">
-  <!-- Cursor invertido (animaciones/cursor-invertido): hijos directos del body para que funcione el blend. -->
-  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-
   <!-- Navbar en píldora (animaciones/scroll-logo-al-navbar) + menú móvil (cafeteria-ejemplo/shared) -->
   <header class="site-nav" id="site-header" data-nav>
     <div class="site-nav__inner">
       <a class="site-brand" href="index.html" aria-label="Culto Café, inicio">
-        <span class="brand-symbol site-brand__symbol"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20 A28 28 0 1 0 66 56" stroke="currentColor" stroke-width="10"/><path d="M74 44 A28 28 0 1 0 74 80" stroke="currentColor" stroke-width="10"/><path class="mono-cut" d="M66 20 A28 28 0 1 0 66 56" stroke-width="2.6"/><path class="mono-cut" d="M74 44 A28 28 0 1 0 74 80" stroke-width="2.6"/></svg></span>
+        <span class="brand-symbol site-brand__symbol"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path class="mono-l" d="M68 40 H30 Q18 40 18 52 V68 Q18 80 30 80 H68"/><path class="mono-c" d="M68 40 H30 Q18 40 18 52 V68 Q18 80 30 80 H68"/><path class="mono-l" d="M84 18 H46 Q34 18 34 30 V46 Q34 58 46 58 H84"/><path class="mono-c" d="M84 18 H46 Q34 18 34 30 V46 Q34 58 46 58 H84"/></svg></span>
         <span class="site-brand__name">Culto<span>café</span></span>
       </a>
       <nav class="site-nav__links" aria-label="Principal"><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="cafe.html" aria-current="page">Café</a><a href="sedes.html">Sedes</a></nav>
-      <button class="cf-burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movil" data-cursor="MENÚ"><span></span><span></span><span></span><b class="cf-sr">Abrir menú</b></button>
+      <button class="cf-burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span><b class="cf-sr">Abrir menú</b></button>
     </div>
   </header>
   <div class="cf-drawer" id="menu-movil" data-drawer>
@@ -47,50 +37,78 @@
     <p>Barracas · Microcentro · Villa Pueyrredón</p>
   </div>
 
-  <main class="svc-page">
-    <!-- Escena de scroll (coffee-3d · 11 Macro Journey) con textos de la marca: 2,5 pantallas y reacción a la velocidad del scroll.
-         El título de la página va encima de la escena y se va hacia arriba con el primer scroll (culto.js). -->
-    <section class="cf-story cf-story--dark cf-story--portada" aria-label="Un grano, de cerca">
-      <div class="cf-top cf-story__head" data-story-head>
-        <span class="cf-kicker cf-fade">El café</span>
-        <h1 data-words>Oscura devoción</h1>
-        <p class="cf-fade"><span class="rito">Una sola obsesión:</span> que cada taza salga igual de buena que la anterior.</p>
+  <main class="svc-page cafe-page">
+    <header class="cf-top cafe-top">
+      <svg class="sol cafe-top__sol" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.00,1.00 51.83,29.08 56.95,10.61 55.44,29.72 66.76,3.96 58.87,30.97 70.00,15.36 62.05,32.80 81.50,12.46 64.85,35.15 80.64,24.29 67.20,37.95 92.44,25.50 69.03,41.13 87.59,36.32 70.28,44.56 98.26,41.49 70.92,48.17 90.00,50.00 70.92,51.83 98.26,58.51 70.28,55.44 87.59,63.68 69.03,58.87 92.44,74.50 67.20,62.05 80.64,75.71 64.85,64.85 81.50,87.54 62.05,67.20 70.00,84.64 58.87,69.03 66.76,96.04 55.44,70.28 56.95,89.39 51.83,70.92 50.00,99.00 48.17,70.92 43.05,89.39 44.56,70.28 33.24,96.04 41.13,69.03 30.00,84.64 37.95,67.20 18.50,87.54 35.15,64.85 19.36,75.71 32.80,62.05 7.56,74.50 30.97,58.87 12.41,63.68 29.72,55.44 1.74,58.51 29.08,51.83 10.00,50.00 29.08,48.17 1.74,41.49 29.72,44.56 12.41,36.32 30.97,41.13 7.56,25.50 32.80,37.95 19.36,24.29 35.15,35.15 18.50,12.46 37.95,32.80 30.00,15.36 41.13,30.97 33.24,3.96 44.56,29.72 43.05,10.61 48.17,29.08"/><circle cx="50" cy="50" r="15"/></svg>
+      <span class="cf-kicker cf-fade">El café</span>
+      <h1 data-words>Oscura devoción</h1>
+      <p class="cf-fade"><span class="rito">Una sola obsesión:</span> que cada taza salga igual de buena que la anterior.</p>
+    </header>
+
+    <!-- El grano: origen, tostador y método -->
+    <section class="grano" aria-labelledby="t-grano">
+      <figure class="grano__foto cf-fade"><img src="img/bolsa-santander.jpg" alt="Bolsa de café Culto, origen Santander" loading="lazy" /></figure>
+      <div class="grano__txt">
+        <span class="cf-kicker">Nuestro café</span>
+        <h2 id="t-grano" class="svc-h2" data-words>Santander, Colombia</h2>
+        <p class="cf-fade">El café de la casa viene de Santander, en el nororiente de Colombia, y lo tuesta para nosotros Indigo Roasters, en Buenos Aires. Es el mismo grano en los tres templos, en la barra y en la bolsa que te llevás.</p>
+        <dl class="grano__ficha cf-fade">
+          <div><dt>Origen</dt><dd>Santander, Colombia</dd></div>
+          <div><dt>Tostador</dt><dd>Indigo Roasters</dd></div>
+          <div><dt>Proceso</dt><dd>Lavado</dd></div>
+          <div><dt>Altura</dt><dd>1.600 – 1.900 m</dd></div>
+          <div><dt>Tueste</dt><dd>Medio, para espresso y filtro</dd></div>
+          <div><dt>En la taza</dt><dd>Cacao, panela y naranja</dd></div>
+        </dl>
+        <p class="grano__llevar cf-fade"><b>Para llevar:</b> en bolsas de 250 g y 1 kg, en grano o molido para tu método. Pedilo en cualquier templo.</p>
       </div>
-      <div data-c3="journey" data-c3-scroll data-screens="2.5" data-velocity data-roast="espresso" data-captions="textos-grano"></div>
-      <script type="application/json" id="textos-grano">[
-        { "at": 0.14, "to": 0.3, "kicker": "I · El lote", "title": "Todos distintos", "text": "Ningún grano es igual a otro. Por eso probamos cada lote antes de servirlo." },
-        { "at": 0.34, "to": 0.48, "kicker": "II · La elección", "title": "Elegimos uno", "text": "Y lo seguimos de cerca hasta la taza." },
-        { "at": 0.52, "to": 0.66, "kicker": "III · El tueste", "title": "Oscuro, sin quemar", "text": "Poros abiertos, aceites a la vista, dulzor intacto.", "side": "right" },
-        { "at": 0.7, "to": 0.84, "kicker": "IV · La hendidura", "title": "Donde vive el sabor", "text": "Molienda pareja para que el agua lo encuentre todo.", "side": "right" },
-        { "at": 0.86, "to": 1.1, "kicker": "V · La taza", "title": "Oscura devoción", "text": "", "side": "center" }
-      ]</script>
     </section>
 
-    <!-- Títulos sticky en dos columnas (animaciones/titulos-sticky) -->
-    <section class="svc-section svc-section--split" aria-labelledby="t-taza">
-      <h2 id="t-taza" class="svc-h2">Lo que pasa en la taza</h2>
-      <div class="svc-prose">
-        <p class="cf-fade">Trabajamos con café de especialidad y una carta corta a propósito: pocas cosas, bien hechas. El espresso es la base de casi todo, así que lo calibramos cada mañana y lo volvemos a probar a la tarde.</p>
-        <p class="cf-fade">Si te gusta intenso, pedí un espresso o un cortado. Si preferís algo más suave, un filtrado del origen de la semana. Y si no sabés, preguntá: para eso estamos.</p>
+    <section class="metodos" aria-labelledby="t-metodo">
+      <h2 id="t-metodo" class="svc-h2" data-words>El método</h2>
+      <div class="metodos__fila">
+        <figure class="metodo cf-fade" data-linterna><img src="img/extraccion.jpg" alt="" loading="lazy" /><figcaption><b>Espresso</b>Molemos al momento y calibramos la receta cada mañana. Es la base de casi toda la carta.</figcaption></figure>
+        <figure class="metodo cf-fade" data-linterna><img src="img/chemex.jpg" alt="" loading="lazy" /><figcaption><b>Filtrados</b>Chemex y V60 en la barra de filtrados de Microcentro: tazas limpias, que dejan ver el origen.</figcaption></figure>
+        <figure class="metodo cf-fade" data-linterna><img src="img/prensa-francesa.jpg" alt="" loading="lazy" /><figcaption><b>Prensa francesa</b>Inmersión de cuatro minutos. Más cuerpo, para la sobremesa.</figcaption></figure>
       </div>
-      <ul class="svc-cards svc-cards--row">
-        <li data-linterna><span class="material-icons-round" aria-hidden="true">coffee</span><b>Espresso</b><small>La base del rito. Corto, con crema.</small></li>
-        <li data-linterna><span class="material-icons-round" aria-hidden="true">coffee_maker</span><b>Filtrados</b><small>V60 y Chemex con el origen de la semana.</small></li>
-        <li data-linterna><span class="material-icons-round" aria-hidden="true">local_cafe</span><b>Con leche</b><small>Flat white, latte y capuccino.</small></li>
-        <li data-linterna><span class="material-icons-round" aria-hidden="true">ac_unit</span><b>Fríos</b><small>Cold brew de 18 horas y iced latte.</small></li>
-      </ul>
+    </section>
+
+    <!-- La infografía de tazas de Instagram (destacado "Café"), redibujada: cada capa en su proporción -->
+    <section class="infografia" aria-labelledby="t-taza">
+      <div class="infografia__marco">
+        <svg class="sol infografia__sol" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.00,1.00 51.83,29.08 56.95,10.61 55.44,29.72 66.76,3.96 58.87,30.97 70.00,15.36 62.05,32.80 81.50,12.46 64.85,35.15 80.64,24.29 67.20,37.95 92.44,25.50 69.03,41.13 87.59,36.32 70.28,44.56 98.26,41.49 70.92,48.17 90.00,50.00 70.92,51.83 98.26,58.51 70.28,55.44 87.59,63.68 69.03,58.87 92.44,74.50 67.20,62.05 80.64,75.71 64.85,64.85 81.50,87.54 62.05,67.20 70.00,84.64 58.87,69.03 66.76,96.04 55.44,70.28 56.95,89.39 51.83,70.92 50.00,99.00 48.17,70.92 43.05,89.39 44.56,70.28 33.24,96.04 41.13,69.03 30.00,84.64 37.95,67.20 18.50,87.54 35.15,64.85 19.36,75.71 32.80,62.05 7.56,74.50 30.97,58.87 12.41,63.68 29.72,55.44 1.74,58.51 29.08,51.83 10.00,50.00 29.08,48.17 1.74,41.49 29.72,44.56 12.41,36.32 30.97,41.13 7.56,25.50 32.80,37.95 19.36,24.29 35.15,35.15 18.50,12.46 37.95,32.80 30.00,15.36 41.13,30.97 33.24,3.96 44.56,29.72 43.05,10.61 48.17,29.08"/><circle cx="50" cy="50" r="15"/></svg>
+        <h2 id="t-taza" class="infografia__titulo" data-words>Lo que pasa en la taza</h2>
+        <ul class="infografia__tazas">
+          <li class="cf-fade"><span class="taza" data-taza="cafe:.32" aria-hidden="true"></span><b>Espresso</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="cafe:.55" aria-hidden="true"></span><b>Lungo</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="cafe:.32,espuma:.16" aria-hidden="true"></span><b>Macchiato</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="cafe:.3,agua:.5" aria-hidden="true"></span><b>Americano</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="cafe:.28,leche:.28,espuma:.3" aria-hidden="true"></span><b>Cappuccino</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="cafe:.34,leche:.48,espuma:.06" aria-hidden="true"></span><b>Flat white</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="cafe:.24,leche:.54,espuma:.1" aria-hidden="true"></span><b>Latte</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="choco:.18,cafe:.24,leche:.36,espuma:.1" aria-hidden="true"></span><b>Mocha negro</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="blanco:.18,cafe:.24,leche:.36,espuma:.1" aria-hidden="true"></span><b>Mocha blanco</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="caramelo:.14,cafe:.24,leche:.44,espuma:.1" aria-hidden="true"></span><b>Latte caramelo</b></li>
+          <li class="cf-fade"><span class="taza" data-taza="ddl:.14,cafe:.24,leche:.44,espuma:.1" aria-hidden="true"></span><b>Dulce de leche</b></li>
+        </ul>
+        <ul class="infografia__leyenda"><li><i class="capa-cafe"></i>Café</li><li><i class="capa-agua"></i>Agua</li><li><i class="capa-leche"></i>Leche</li><li><i class="capa-espuma"></i>Espuma de leche</li><li><i class="capa-choco"></i>Chocolate</li><li><i class="capa-blanco"></i>Chocolate blanco</li><li><i class="capa-caramelo"></i>Caramelo</li><li><i class="capa-ddl"></i>Dulce de leche</li></ul>
+      </div>
     </section>
 
     <section class="svc-section svc-section--split" id="alquimistas" aria-labelledby="t-alq">
       <h2 id="t-alq" class="svc-h2">Los alquimistas</h2>
       <div class="svc-prose">
         <p class="cf-fade">Así llamamos a nuestros baristas. Ajustan la molienda según el clima, conocen cada receta de memoria y te van a recomendar algo distinto si se lo pedís.</p>
-        <p class="cf-fade">En Instagram, el destacado <em>Alquimistas</em> muestra quiénes están detrás de la barra en cada templo.</p>
-        <p class="cf-fade"><a class="cf-more" href="https://www.instagram.com/culto.arg/" target="_blank" rel="noopener">Ver en Instagram <span aria-hidden="true">→</span></a></p>
+        <p class="cf-fade">Nada está puesto porque sí. Cada cosa en su lugar. Como nuestro café.</p>
+        <div class="alquimistas cf-fade">
+          <img src="img/alquimistas-barra.jpg" alt="Alquimista detrás de la barra" loading="lazy" />
+          <img src="img/alquimista-cc.jpg" alt="Alquimista de espaldas con la insignia de Culto en la remera" loading="lazy" />
+          <img src="img/alquimista-tablet.jpg" alt="Alquimista tomando un pedido" loading="lazy" />
+        </div>
       </div>
     </section>
 
-    <section class="cf-outro" style="margin-top:clamp(5rem,12vh,8rem)">
+    <section class="cf-outro" style="margin-top:clamp(4rem,10vh,7rem)">
       <h2 data-words>El rito sigue en la carta</h2>
       <a class="cf-btn cf-fade" href="menu.html">Ver el menú <span aria-hidden="true">→</span></a>
     </section>
@@ -98,7 +116,7 @@
 
   <footer class="culto-footer">
     <div class="culto-footer__inner">
-      <div class="culto-footer__brand"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20 A28 28 0 1 0 66 56" stroke="currentColor" stroke-width="10"/><path d="M74 44 A28 28 0 1 0 74 80" stroke="currentColor" stroke-width="10"/><path class="mono-cut" d="M66 20 A28 28 0 1 0 66 56" stroke-width="2.6"/><path class="mono-cut" d="M74 44 A28 28 0 1 0 74 80" stroke-width="2.6"/></svg><div><b>Culto café</b><i>Oscura devoción · desde MMXIX</i></div></div>
+      <div class="culto-footer__brand"><svg class="sol culto-footer__sol" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.00,1.00 51.83,29.08 56.95,10.61 55.44,29.72 66.76,3.96 58.87,30.97 70.00,15.36 62.05,32.80 81.50,12.46 64.85,35.15 80.64,24.29 67.20,37.95 92.44,25.50 69.03,41.13 87.59,36.32 70.28,44.56 98.26,41.49 70.92,48.17 90.00,50.00 70.92,51.83 98.26,58.51 70.28,55.44 87.59,63.68 69.03,58.87 92.44,74.50 67.20,62.05 80.64,75.71 64.85,64.85 81.50,87.54 62.05,67.20 70.00,84.64 58.87,69.03 66.76,96.04 55.44,70.28 56.95,89.39 51.83,70.92 50.00,99.00 48.17,70.92 43.05,89.39 44.56,70.28 33.24,96.04 41.13,69.03 30.00,84.64 37.95,67.20 18.50,87.54 35.15,64.85 19.36,75.71 32.80,62.05 7.56,74.50 30.97,58.87 12.41,63.68 29.72,55.44 1.74,58.51 29.08,51.83 10.00,50.00 29.08,48.17 1.74,41.49 29.72,44.56 12.41,36.32 30.97,41.13 7.56,25.50 32.80,37.95 19.36,24.29 35.15,35.15 18.50,12.46 37.95,32.80 30.00,15.36 41.13,30.97 33.24,3.96 44.56,29.72 43.05,10.61 48.17,29.08"/><circle cx="50" cy="50" r="15"/></svg><span class="culto-footer__mono"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path class="mono-l" d="M68 40 H30 Q18 40 18 52 V68 Q18 80 30 80 H68"/><path class="mono-c" d="M68 40 H30 Q18 40 18 52 V68 Q18 80 30 80 H68"/><path class="mono-l" d="M84 18 H46 Q34 18 34 30 V46 Q34 58 46 58 H84"/><path class="mono-c" d="M84 18 H46 Q34 18 34 30 V46 Q34 58 46 58 H84"/></svg></span><div><b>Culto</b><i>Oscura devoción · desde MMXIX</i></div></div>
       <div>
         <h3>Templos</h3>
         <ul><li><a href="https://www.google.com/maps/search/?api=1&query=Regimiento+de+Patricios+76,+CABA" target="_blank" rel="noopener">Regimiento de Patricios 76 · Barracas</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Esmeralda+699,+CABA" target="_blank" rel="noopener">Esmeralda 699 · Microcentro</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Av.+Mosconi+2202,+CABA" target="_blank" rel="noopener">Av. Mosconi 2202 · Villa Pueyrredón</a></li></ul>
