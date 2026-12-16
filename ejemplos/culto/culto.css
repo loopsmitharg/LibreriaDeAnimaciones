@@ -6,7 +6,7 @@
      - animaciones/titulos-sticky/style.css             (página Café)
      - animaciones/menu-carta-pedidos/style.css         (carta con pedido)
    La identidad sale del local (Instagram @culto.arg): negro, hueso y dorado; el wordmark CULTO en una romana
-   ancha (Cinzel), el monograma CC con trazo interior, la insignia redonda, el sol dorado y la infografía de tazas.
+   ancha (Cinzel), el monograma CC con trazo interior, la insignia redonda, la pirámide del ojo, el sol dorado y la infografía de tazas.
    Sin 3D, sin cursor propio, sin letra mono, sin cuadrícula y sin íconos de Google.
    ========================================================================== */
 :root {
@@ -119,12 +119,12 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 .cf-drawer.is-open p { opacity: 1; transform: none; transition: opacity .6s ease .55s, transform .6s cubic-bezier(.22, 1, .36, 1) .55s; }
 @media (prefers-reduced-motion: reduce) { .site-nav .cf-burger span, .site-nav .cf-burger::after { transition: none; } }
 
-/* ---------- Intro: la insignia sobre el sol dorado viaja al navbar ---------- */
+/* ---------- Intro: la insignia sobre la pirámide del ojo viaja al navbar ---------- */
 /* Más corta que la del componente (160svh): el logo aterriza enseguida y no quedan pantallas vacías. */
 .brand-stage { min-height: 135svh; }
 .brand-stage__pin::before { background: radial-gradient(circle at 50% 50%, rgba(201, 161, 92, .16), transparent 55%); }
-.brand-stage__sol { position: absolute; z-index: 1; left: 50%; top: 50%; width: min(92vmin, 52rem); aspect-ratio: 1; translate: -50% -50%; opacity: .16; animation: solGira 140s linear infinite; }
-@keyframes solGira { to { rotate: 360deg; } }
+.brand-stage__pira { position: absolute; z-index: 1; left: 50%; top: 50%; width: min(82vmin, 44rem); aspect-ratio: 1; translate: -50% -52%; color: var(--oro); opacity: .14; animation: piraLatido 7s ease-in-out infinite; }
+@keyframes piraLatido { 50% { opacity: .2; scale: 1.02; } }
 .brand-lockup { --lockup-symbol: clamp(5rem, 15vw, 14rem); }
 .brand-stage__handoff p { font-family: var(--rito); font-style: italic; font-weight: 500; letter-spacing: 0; }
 .brand-stage__handoff strong { font: 700 .82em/1 var(--cartel); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--bronce); }
@@ -132,7 +132,7 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 .brand-stage__scroll { font-size: 1.15rem; }
 .brand-stage__scroll span { animation: scrollCueDrop 2s ease-in-out infinite; }
 .next-section { min-height: 0; padding: 0; background: var(--negro); display: block; }
-@media (prefers-reduced-motion: reduce) { .brand-stage__sol { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .brand-stage__pira { animation: none; } }
 
 /* ---------- Tipografía de los componentes ---------- */
 .cf-kicker, .kicker { color: var(--bronce); font: 600 .72rem/1.3 var(--cartel); letter-spacing: .3em; text-transform: uppercase; }
@@ -144,7 +144,10 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 .cf-overview { padding: clamp(3.5rem, 9vh, 6rem) 0; }
 .cf-overview__text { font-family: var(--rito); font-weight: 500; line-height: 1.22; letter-spacing: 0; }
 /* .next-section p (scroll-logo-al-navbar) lo dejaba en 1.05rem */
-.next-section .cf-overview__text { font-size: clamp(1.5rem, 2.6vw, 2.3rem); }
+.next-section .cf-overview__text { font-size: clamp(1.2rem, 1.8vw, 1.65rem); color: #faf7f1; }
+/* El título queda centrado en alto respecto del párrafo de la derecha: el título más grande, la descripción más chica */
+.next-section .cf-overview { align-items: center; }
+.next-section .cf-overview .cf-kicker { margin: 0; color: var(--oro); font: 700 clamp(1.8rem, 3.2vw, 2.9rem)/1 var(--cartel); letter-spacing: .08em; }
 .cf-btn { background: var(--bronce); color: var(--negro); font: 700 .86rem/1 var(--cartel); letter-spacing: .14em; text-transform: uppercase; }
 .cf-frame { background: var(--negro-3); box-shadow: inset 0 0 0 1px var(--linea); }
 .cf-frame__media > img { object-position: 50% 22%; }
@@ -154,10 +157,12 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 
 /* ---------- Entrá al templo: centrado, cuatro tarjetas con foto en una fila (carrusel en el teléfono) ---------- */
 .cf-work { background: var(--negro-2); border-top: 1px solid var(--linea); }
-.cf-work__inner { width: min(1680px, calc(100vw - 2.5rem)); padding-bottom: clamp(5rem, 12vh, 8rem); }
-.cf-work h2 { text-align: center; margin-inline: auto; font-size: clamp(2.2rem, 5.4vw, 4.6rem); }
-.cf-card h3 { font: 700 clamp(1.25rem, 1.7vw, 1.6rem)/1.1 var(--cartel); letter-spacing: .04em; text-transform: uppercase; }
-.cf-card p { color: var(--hueso-2); }
+.cf-work__inner { width: min(1180px, calc(100vw - 6rem)); padding-bottom: clamp(5rem, 12vh, 8rem); }
+.cf-work__pira { width: clamp(4.2rem, 7vw, 6rem); margin: 0 auto 1.2rem; }
+.cf-work h2 { text-align: center; margin-inline: auto; font-size: clamp(1.8rem, 3.6vw, 3rem); }
+.cf-card h3 { font: 700 clamp(1rem, 1.3vw, 1.2rem)/1.1 var(--cartel); letter-spacing: .04em; text-transform: uppercase; }
+.cf-card p { color: var(--hueso-2); font-size: .86rem; }
+.cf-cards[data-cards="row"] .cf-card__img { aspect-ratio: 1; }
 .cf-card__img { background: var(--negro-3); box-shadow: inset 0 0 0 1px var(--linea); }
 .cf-card__img img { inset: 0; height: 100%; filter: saturate(.9); }
 .cf-card__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 11, 10, .75), transparent 55%); pointer-events: none; }
@@ -168,6 +173,7 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 @media (max-width: 1000px) { .cf-cards[data-cards="row"] { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; } }
 @media (max-width: 600px) {
   .cf-work__inner { width: 100%; }
+  .cf-cards[data-cards="row"] .cf-card__img { aspect-ratio: 4 / 5; }
   .cf-work h2 { padding-inline: 1.25rem; }
   .cf-cards[data-cards="row"] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78vw; gap: 1rem; padding: 0 1.25rem 1rem;
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
@@ -177,7 +183,7 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 
 /* ---------- Momentos del día (home) ---------- */
 .momentos { width: min(1280px, calc(100vw - 2.5rem)); margin: 0 auto; padding: 0 0 clamp(4rem, 10vh, 7rem); }
-.momentos h2 { max-width: 18ch; margin: 0 auto clamp(1.8rem, 4vh, 3rem); text-align: center; font-size: clamp(1.8rem, 4vw, 3.4rem); }
+.momentos h2 { max-width: 16em; margin: 0 auto clamp(1.8rem, 4vh, 3rem); text-align: center; font-size: clamp(1.25rem, 3vw, 2.4rem); text-wrap: balance; }
 .momentos__fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.5rem); }
 .momento { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1rem; background: var(--negro-3); }
 .momento img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
@@ -192,8 +198,8 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 .culto-grano__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: .5; }
 .culto-grano::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, var(--negro) 8%, rgba(11, 11, 10, .55) 60%, rgba(11, 11, 10, .2)), linear-gradient(to bottom, var(--negro), transparent 18%, transparent 82%, var(--negro)); }
 .culto-grano__txt { position: relative; z-index: 2; width: min(1080px, calc(100vw - 2.5rem)); margin: 0 auto; padding: clamp(5rem, 12vh, 8rem) 0; display: flex; flex-direction: column; align-items: flex-start; }
-.culto-grano h2 { max-width: 14ch; margin: 0; font-size: clamp(2.2rem, 5.6vw, 4.8rem); }
-.culto-grano__line { width: 1px; height: clamp(4rem, 14vh, 8rem); margin: 1.4rem 0 1.4rem .2em; transform-origin: top; background: linear-gradient(to bottom, var(--oro), rgba(201, 161, 92, .3)); }
+.culto-grano h2 { max-width: 14ch; margin: 0; font-size: clamp(1.7rem, 3.8vw, 3.2rem); }
+.culto-grano__line { width: 1px; height: clamp(8rem, 26vh, 15rem); margin: 1.4rem 0 1.4rem .2em; transform-origin: top; background: linear-gradient(to bottom, var(--oro), rgba(201, 161, 92, .3)); }
 .culto-grano .cf-btn { margin-top: 2.2rem; }
 
 /* ---------- Linterna: halo dorado que sigue al cursor ---------- */
@@ -231,7 +237,8 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 /* ---------- Página Café ---------- */
 .svc-page { padding-top: 0; }
 .cafe-top, .sedes-page .cf-top { position: relative; padding-top: clamp(8rem, 18vh, 11rem); }
-.cafe-top__sol, .menu-hero__sol { width: clamp(3.2rem, 6vw, 4.6rem); margin: 0 auto 1.4rem; }
+.pira-sol { display: block; color: var(--oro); overflow: visible; }
+.cafe-top__sol, .menu-hero__sol { width: clamp(4rem, 7vw, 5.6rem); margin: 0 auto 1.4rem; }
 .svc-h2 { font: 700 clamp(2rem, 4.2vw, 3.6rem)/1.04 var(--cartel); letter-spacing: .03em; text-transform: uppercase; }
 .svc-prose p { color: var(--hueso-2); }
 .grano { width: min(1180px, calc(100vw - 2.5rem)); margin: clamp(2rem, 6vh, 4rem) auto clamp(5rem, 12vh, 8rem); display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
@@ -258,14 +265,15 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 .infografia__marco { position: relative; padding: clamp(2.2rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem); border: 1px solid var(--bronce); border-radius: .4rem; outline: 1px solid rgba(201, 161, 92, .35); outline-offset: -.6rem; text-align: center; }
 .infografia__sol { width: clamp(3.4rem, 6vw, 4.8rem); margin: 0 auto 1rem; }
 .infografia__titulo { margin: 0 auto clamp(2rem, 5vh, 3rem); font-size: clamp(1.8rem, 4vw, 3.2rem); color: var(--oro); }
-.infografia__tazas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: clamp(1.4rem, 3vw, 2.4rem) clamp(.6rem, 2vw, 1.4rem); }
-.infografia__tazas li { display: grid; justify-items: center; gap: .6rem; }
+.infografia__tazas { --cols: 6; --gap: clamp(.6rem, 2vw, 1.4rem); list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.4rem, 3vw, 2.4rem) var(--gap); }
+.infografia__tazas li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); display: grid; justify-items: center; gap: .6rem; }
+@media (max-width: 900px) { .infografia__tazas { --cols: 4; } }
 .infografia__tazas .taza { width: min(100%, 7.5rem); }
 .infografia__tazas b { color: var(--hueso); font: 700 .78rem/1.2 var(--cartel); letter-spacing: .12em; text-transform: uppercase; }
 .infografia__leyenda { list-style: none; margin: clamp(2rem, 5vh, 3rem) 0 0; padding: 1.4rem 0 0; border-top: 1px solid rgba(201, 161, 92, .35); display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem 1.4rem; color: var(--hueso-2); font-size: .86rem; }
 .infografia__leyenda li { display: inline-flex; align-items: center; gap: .5rem; }
 .infografia__leyenda i { width: .9rem; height: .9rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(236, 230, 218, .25); }
-@media (max-width: 520px) { .infografia__tazas { grid-template-columns: repeat(3, minmax(0, 1fr)); } .infografia__tazas b { font-size: .64rem; letter-spacing: .06em; } }
+@media (max-width: 520px) { .infografia__tazas { --cols: 3; } .infografia__tazas b { font-size: .64rem; letter-spacing: .06em; } }
 
 .alquimistas { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; gap: .8rem; margin-top: 2rem; }
 .alquimistas img { width: 100%; height: 100%; object-fit: cover; border-radius: .9rem; }
@@ -273,21 +281,23 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 .alquimistas img:not(:first-child) { aspect-ratio: 4 / 3; }
 
 /* ---------- Sedes: foto, personalidad y horarios de cada templo ---------- */
-.sedes { width: min(1180px, calc(100vw - 2.5rem)); margin: 0 auto; display: grid; gap: clamp(3rem, 8vh, 6rem); }
-.sede { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(1rem, 2vw, 1.6rem); border-radius: 1.4rem; background: var(--negro-2); box-shadow: inset 0 0 0 1px var(--linea); }
+.sedes { width: min(1040px, calc(100vw - 2.5rem)); margin: 0 auto; display: grid; gap: clamp(2rem, 5vh, 3.5rem); }
+.sede { display: grid; gap: clamp(1.2rem, 3vw, 2.8rem); align-items: center; padding: clamp(.9rem, 1.6vw, 1.2rem); border-radius: 1.4rem; background: var(--negro-2); box-shadow: inset 0 0 0 1px var(--linea); }
+.sede__foto { position: relative; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 1rem; background: var(--negro-3); }
+/* En la compu: misma altura para las tres, y entera dentro de la pantalla (menos el navbar) */
 @media (min-width: 860px) {
-  .sede { grid-template-columns: 1fr 1fr; }
+  .sede { grid-template-columns: 1fr 1fr; height: clamp(26rem, calc(100svh - 8rem), 32rem); }
   .sede:nth-child(even) .sede__foto { order: 2; }
+  .sede__foto { aspect-ratio: auto; height: 100%; }
 }
-.sede__foto { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1rem; background: var(--negro-3); }
 .sede__foto img { width: 100%; height: 100%; object-fit: cover; }
 .sede__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 11, 10, .6), transparent 40%); }
 .sede__txt { position: relative; z-index: 3; padding: 0 clamp(.2rem, 1.5vw, 1rem) clamp(.6rem, 1.5vw, 1rem); }
-.sede h2 { margin: .8rem 0 0; font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
-.sede__dir { margin: .7rem 0 0; color: var(--oro); font: 500 italic clamp(1.3rem, 2vw, 1.7rem)/1.2 var(--rito); }
-.sede__perso { margin: 1.1rem 0 0; max-width: 46ch; color: var(--hueso-2); line-height: 1.65; }
-.sede__horas { list-style: none; margin: 1.6rem 0 1.8rem; padding: 0; border-top: 1px solid var(--linea); }
-.sede__horas li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem .2rem; border-bottom: 1px solid var(--linea); color: var(--hueso-2); }
+.sede h2 { margin: .6rem 0 0; font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+.sede__dir { margin: .5rem 0 0; color: var(--oro); font: 500 italic clamp(1.15rem, 1.6vw, 1.4rem)/1.2 var(--rito); }
+.sede__perso { margin: .8rem 0 0; max-width: 46ch; color: var(--hueso-2); font-size: .92rem; line-height: 1.55; }
+.sede__horas { list-style: none; margin: 1.1rem 0 1.3rem; padding: 0; border-top: 1px solid var(--linea); font-size: .92rem; }
+.sede__horas li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem .2rem; border-bottom: 1px solid var(--linea); color: var(--hueso-2); }
 .sede__horas b { color: var(--hueso); font-weight: 500; }
 .sede__horas li.is-hoy { color: var(--hueso); }
 .sede__horas li.is-hoy span::after { content: "Hoy"; margin-left: .6rem; padding: .2rem .5rem; border-radius: 999px; background: var(--bronce); color: var(--negro); font: 700 .58rem/1 var(--cartel); letter-spacing: .16em; text-transform: uppercase; vertical-align: .15em; }
