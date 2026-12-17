@@ -155,10 +155,34 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 .cf-outro { background: var(--negro); }
 .cf-outro h2 { font-size: clamp(2rem, 5vw, 4rem); }
 
-/* ---------- Entrá al templo: centrado, cuatro tarjetas con foto en una fila (carrusel en el teléfono) ---------- */
-.cf-work { background: var(--negro-2); border-top: 1px solid var(--linea); }
-.cf-work__inner { width: min(1180px, calc(100vw - 6rem)); padding-bottom: clamp(5rem, 12vh, 8rem); }
-.cf-work__pira { width: clamp(4.2rem, 7vw, 6rem); margin: 0 auto 1.2rem; }
+/* ---------- Entrá al templo: un templo dibujado (frontón con la pirámide del sol, cornisa, columnas y gradas)
+   con cuatro tarjetas con foto en una fila (carrusel en el teléfono) ---------- */
+.cf-work.templo { --t-relleno: #241e13; --t-relleno-2: #1b170f; --t-trazo: rgba(224, 185, 106, .55); --t-ancho: min(1320px, calc(100vw - 1.5rem));
+  --t-col: clamp(1.6rem, 3.4vw, 3.2rem); background: transparent; border-radius: 0; padding: clamp(1.5rem, 5vh, 3.5rem) 0 clamp(4rem, 10vh, 6rem); }
+.templo__fronton { position: relative; width: var(--t-ancho); height: clamp(6.5rem, 15vw, 14rem); margin: 0 auto; }
+.templo__techo { display: block; width: 100%; height: 100%; overflow: visible; }
+.templo__relleno { fill: var(--t-relleno); }
+.templo__trazo { fill: none; stroke: var(--t-trazo); stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.templo__logo { position: absolute; left: 50%; bottom: 10%; height: 56%; width: auto; aspect-ratio: 1; translate: -50% 0; }
+/* Cornisa con dentículos */
+.templo__cornisa { width: var(--t-ancho); height: clamp(1.1rem, 2vw, 1.7rem); margin: 0 auto; border-block: 1px solid var(--t-trazo);
+  background: repeating-linear-gradient(90deg, var(--t-trazo) 0 .55rem, transparent .55rem 1.3rem) 0 100% / 100% 32% no-repeat, var(--t-relleno); }
+.templo__cuerpo { position: relative; width: calc(var(--t-ancho) - 2 * clamp(.6rem, 2vw, 1.6rem)); margin: 0 auto; padding: 0 calc(var(--t-col) + clamp(1rem, 3vw, 2.6rem));
+  background: linear-gradient(var(--t-relleno), var(--t-relleno-2)); }
+/* Columnas estriadas con capitel y basa */
+.templo__col { position: absolute; top: clamp(.6rem, 1.4vw, 1rem); bottom: clamp(.6rem, 1.4vw, 1rem); width: var(--t-col); border-inline: 1px solid var(--t-trazo);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(224, 185, 106, .32) calc(25% - 1px) 25%), linear-gradient(90deg, #2c2517, #3b3222 50%, #2c2517); }
+.templo__col--izq { left: clamp(.8rem, 2vw, 1.6rem); }
+.templo__col--der { right: clamp(.8rem, 2vw, 1.6rem); }
+.templo__col::before, .templo__col::after { content: ""; position: absolute; left: -22%; right: -22%; height: clamp(.6rem, 1.2vw, .95rem); border: 1px solid var(--t-trazo); background: var(--t-relleno); }
+.templo__col::before { top: -1px; border-radius: 0 0 .3rem .3rem; }
+.templo__col::after { bottom: -1px; border-radius: .3rem .3rem 0 0; }
+/* Gradas: tres escalones, cada uno más ancho */
+.templo__gradas span { display: block; height: clamp(.55rem, 1vw, .8rem); margin: 0 auto; border-top: 1px solid var(--t-trazo); background: var(--t-relleno-2); }
+.templo__gradas span:nth-child(1) { width: var(--t-ancho); }
+.templo__gradas span:nth-child(2) { width: calc(var(--t-ancho) + 1.2rem); max-width: 100vw; }
+.templo__gradas span:nth-child(3) { width: calc(var(--t-ancho) + 2.4rem); max-width: 100vw; border-bottom: 1px solid var(--t-trazo); }
+.cf-work__inner { width: auto; padding: clamp(2.5rem, 6vh, 4rem) 0 clamp(3rem, 8vh, 5rem); }
 .cf-work h2 { text-align: center; margin-inline: auto; font-size: clamp(1.8rem, 3.6vw, 3rem); }
 .cf-card h3 { font: 700 clamp(1rem, 1.3vw, 1.2rem)/1.1 var(--cartel); letter-spacing: .04em; text-transform: uppercase; }
 .cf-card p { color: var(--hueso-2); font-size: .86rem; }
@@ -172,7 +196,11 @@ html:has(.cf-drawer.is-open) { overflow: hidden; }
 .cf-cards[data-cards="row"] .cf-card:nth-child(even) { margin: 0; }
 @media (max-width: 1000px) { .cf-cards[data-cards="row"] { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; } }
 @media (max-width: 600px) {
-  .cf-work__inner { width: 100%; }
+  .cf-work.templo { --t-ancho: calc(100vw - 1rem); --t-col: .85rem; }
+  .templo__cuerpo { padding-inline: 2.4rem; }
+  .templo__cornisa { background-size: 100% 30%; }
+  .cf-work__inner { width: auto; }
+  .cf-work .cf-cards[data-cards="row"] { padding-inline: 0; scroll-padding-inline: 0; grid-auto-columns: 58vw; }
   .cf-cards[data-cards="row"] .cf-card__img { aspect-ratio: 4 / 5; }
   .cf-work h2 { padding-inline: 1.25rem; }
   .cf-cards[data-cards="row"] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78vw; gap: 1rem; padding: 0 1.25rem 1rem;

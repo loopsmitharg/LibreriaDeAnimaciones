@@ -60,12 +60,20 @@
       </section>
     </div>
 
-    <!-- Tarjetas del Scroll de agencia (cafeteria-ejemplo/shared) con fotos del local: en el teléfono, un carrusel -->
-    <section class="cf-work">
-      <div class="cf-work__inner">
-        <svg class="pira-sol cf-work__pira" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="ps-templo-c"><path d="M50 7 L95 87 H5 Z"/></clipPath></defs><path d="M50 7 L95 87 H5 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><g clip-path="url(#ps-templo-c)"><g stroke="currentColor" stroke-width="1.23" stroke-linecap="round"><line x1="50.00" y1="52.21" x2="50.00" y2="20.64"/><line x1="52.98" y1="52.80" x2="59.73" y2="36.51"/><line x1="55.51" y1="54.49" x2="73.77" y2="36.23"/><line x1="57.20" y1="57.02" x2="73.49" y2="50.27"/><line x1="57.79" y1="60.00" x2="89.36" y2="60.00"/><line x1="57.20" y1="62.98" x2="73.49" y2="69.73"/><line x1="55.51" y1="65.51" x2="73.77" y2="83.77"/><line x1="52.98" y1="67.20" x2="59.73" y2="83.49"/><line x1="50.00" y1="67.79" x2="50.00" y2="99.36"/><line x1="47.02" y1="67.20" x2="40.27" y2="83.49"/><line x1="44.49" y1="65.51" x2="26.23" y2="83.77"/><line x1="42.80" y1="62.98" x2="26.51" y2="69.73"/><line x1="42.21" y1="60.00" x2="10.64" y2="60.00"/><line x1="42.80" y1="57.02" x2="26.51" y2="50.27"/><line x1="44.49" y1="54.49" x2="26.23" y2="36.23"/><line x1="47.02" y1="52.80" x2="40.27" y2="36.51"/></g><circle cx="50" cy="60" r="6.07" fill="#0b0b0a" stroke="currentColor" stroke-width="1.31"/><ellipse cx="50" cy="60" rx="4.10" ry="3.03" fill="#ece6da"/><path d="M46.23 60.49 C48.36 58.36 51.64 61.64 53.77 59.51" fill="none" stroke="#0b0b0a" stroke-width="0.74" stroke-linecap="round"/></g></svg>
-        <h2 data-words>Entrá al templo</h2>
-        <div class="cf-cards" data-cards="row">
+    <!-- Tarjetas del Scroll de agencia (cafeteria-ejemplo/shared) dentro de un templo dibujado:
+         frontón con la pirámide del sol, cornisa, columnas a los lados y gradas. En el teléfono, las tarjetas son un carrusel -->
+    <section class="cf-work templo">
+      <div class="templo__fronton" aria-hidden="true">
+        <svg class="templo__techo" viewBox="0 0 1000 200" preserveAspectRatio="none"><polygon class="templo__relleno" points="0,200 500,0 1000,200"/><polyline class="templo__trazo" points="46,190 500,14 954,190 46,190"/></svg>
+        <svg class="pira-sol templo__logo" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="ps-templo-c"><path d="M50 7 L95 87 H5 Z"/></clipPath></defs><path d="M50 7 L95 87 H5 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><g clip-path="url(#ps-templo-c)"><g stroke="currentColor" stroke-width="1.23" stroke-linecap="round"><line x1="50.00" y1="52.21" x2="50.00" y2="20.64"/><line x1="52.98" y1="52.80" x2="59.73" y2="36.51"/><line x1="55.51" y1="54.49" x2="73.77" y2="36.23"/><line x1="57.20" y1="57.02" x2="73.49" y2="50.27"/><line x1="57.79" y1="60.00" x2="89.36" y2="60.00"/><line x1="57.20" y1="62.98" x2="73.49" y2="69.73"/><line x1="55.51" y1="65.51" x2="73.77" y2="83.77"/><line x1="52.98" y1="67.20" x2="59.73" y2="83.49"/><line x1="50.00" y1="67.79" x2="50.00" y2="99.36"/><line x1="47.02" y1="67.20" x2="40.27" y2="83.49"/><line x1="44.49" y1="65.51" x2="26.23" y2="83.77"/><line x1="42.80" y1="62.98" x2="26.51" y2="69.73"/><line x1="42.21" y1="60.00" x2="10.64" y2="60.00"/><line x1="42.80" y1="57.02" x2="26.51" y2="50.27"/><line x1="44.49" y1="54.49" x2="26.23" y2="36.23"/><line x1="47.02" y1="52.80" x2="40.27" y2="36.51"/></g><circle cx="50" cy="60" r="6.07" fill="#0b0b0a" stroke="currentColor" stroke-width="1.31"/><ellipse cx="50" cy="60" rx="4.10" ry="3.03" fill="#ece6da"/><path d="M46.23 60.49 C48.36 58.36 51.64 61.64 53.77 59.51" fill="none" stroke="#0b0b0a" stroke-width="0.74" stroke-linecap="round"/></g></svg>
+      </div>
+      <div class="templo__cornisa" aria-hidden="true"></div>
+      <div class="templo__cuerpo">
+        <span class="templo__col templo__col--izq" aria-hidden="true"></span>
+        <span class="templo__col templo__col--der" aria-hidden="true"></span>
+        <div class="cf-work__inner">
+          <h2 data-words>Entrá al templo</h2>
+          <div class="cf-cards" data-cards="row">
           <a class="cf-card" href="menu.html" data-card data-linterna>
             <div class="cf-card__img"><img src="img/avocado-toast.jpg" alt="" loading="lazy" /><span class="cf-card__tag">Menú</span><b class="culto-num" aria-hidden="true">I</b></div>
             <h3>La carta</h3><p>Café, cocina todo el día y algo dulce. Armá tu pedido y mostralo en la barra.</p>
@@ -82,8 +90,10 @@
             <div class="cf-card__img"><img src="img/alquimista-molino.jpg" alt="" loading="lazy" /><span class="cf-card__tag">Equipo</span><b class="culto-num" aria-hidden="true">IV</b></div>
             <h3>Alquimistas</h3><p>Las manos detrás de cada taza.</p>
           </a>
+          </div>
         </div>
       </div>
+      <div class="templo__gradas" aria-hidden="true"><span></span><span></span><span></span></div>
     </section>
 
     <!-- Portada con clip-path (Scroll de agencia): la fachada real -->
