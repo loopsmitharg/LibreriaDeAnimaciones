@@ -14,12 +14,13 @@
   <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
   <link rel="stylesheet" href="../../animaciones/titulos-sticky/style.css" />
   <link rel="stylesheet" href="delicious.css" />
+  <script defer src="delicious.js"></script>
   <script>document.documentElement.classList.add('cf-js');</script>
   <script defer src="../../assets/vendor/gsap.min.js"></script>
   <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
 </head>
-<body class="dl">
+<body class="dl" id="top">
   <!-- Ilustraciones (fuente: arte.svg), embebidas para que <use href="#…"> pinte siempre en cualquier navegador -->
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
   
@@ -193,7 +194,7 @@
       <h2 id="t-brunch" class="svc-h2">Brunch<small>Todo el día</small></h2>
       <div class="svc-prose">
         <p class="cf-fade">Para arrancar tarde y sin culpa: pan tostado, huevos, palta y algo dulce para terminar.</p>
-        <div class="svc-dish cf-fade"><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#avocado"/></svg></div>
+        <figure class="svc-dish dl-foto cf-fade"><img src="img/avocado-toast.jpg" alt="Avocado toast con huevos pochados y tomates, con un café con leche" loading="lazy" /><figcaption>Avocado toast</figcaption></figure>
         <ul class="svc-cards"><li><b>Avocado toast</b><small>Palta, huevo, tomates y semillas.</small></li><li><b>Tostadas y huevos</b><small>Revueltos o pochados, sobre pan de masa madre.</small></li><li><b>Yogur con granola</b><small>Granola de la casa y frutas de estación.</small></li><li><b>Jugo exprimido</b><small>Naranja, o la combinación del día.</small></li></ul>
       </div>
     </section>
@@ -201,15 +202,15 @@
       <h2 id="t-almuerzos" class="svc-h2">Almuerzos<small>Al mediodía</small></h2>
       <div class="svc-prose">
         <p class="cf-fade">Cocina de olla y de horno: lo que pide la estación, servido sin vueltas.</p>
-        <div class="svc-dish cf-fade"><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#almuerzo"/></svg></div>
-        <ul class="svc-cards"><li><b>Plato del día</b><small>Cambia todos los días: preguntá en la barra.</small></li><li><b>Ensalada de estación</b><small>Verdes, granos y algo crocante.</small></li><li><b>Sándwich de la casa</b><small>En pan de masa madre, con papas.</small></li><li><b>Postre</b><small>Cualquier porción de la vitrina.</small></li></ul>
+        <figure class="svc-dish dl-foto cf-fade"><img src="img/plato-bondiola.jpg" alt="Carne braseada con salsa, puré de calabaza y hojas verdes" loading="lazy" /><figcaption>Plato del día</figcaption></figure>
+        <ul class="svc-cards"><li><b>Plato del día</b><small>Cambia todos los días: preguntá en la barra.</small></li><li><b>Ensalada de estación</b><small>Verdes, granos y algo crocante.</small></li><li><b>Tuna melt</b><small>Atún, cebolla morada y queso fundido en pan brioche, con papas.</small></li><li><b>Postre</b><small>Cualquier porción de la vitrina.</small></li></ul>
       </div>
     </section>
     <section class="svc-section svc-section--split" id="cafe" aria-labelledby="t-cafe">
       <h2 id="t-cafe" class="svc-h2">Café<small>De 8 a 20 h</small></h2>
       <div class="svc-prose">
         <p class="cf-fade">El café acompaña todo lo demás: corto, con leche o para llevar.</p>
-        <div class="svc-dish cf-fade"><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#latte"/></svg></div>
+        <figure class="svc-dish dl-foto cf-fade"><img src="img/cafe-taza.jpg" alt="Café con leche con latte art en una taza verde" loading="lazy" /><figcaption>En taza verde</figcaption></figure>
         <ul class="svc-cards"><li><b>Espresso</b><small>Corto e intenso.</small></li><li><b>Cortado</b><small>Con un toque de leche.</small></li><li><b>Café con leche</b><small>En taza grande y con corazón.</small></li><li><b>Capuccino</b><small>Con espuma y cacao.</small></li></ul>
       </div>
     </section>
@@ -221,11 +222,35 @@
   </main>
 
   <div class="dl-guarda" aria-hidden="true"></div>
-  <footer class="cf-footer">
-    <div class="cf-footer__inner">
-      <a class="dl-logo" href="index.html" aria-label="Delicious, inicio">Delicious</a>
-      <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="pasteleria.html">Pastelería</a><a href="cocina.html">Cocina</a><a href="visitanos.html">Visitanos</a><a href="https://www.instagram.com/delicious.bsas/" target="_blank" rel="noopener">Instagram</a></nav>
-      <span>Laprida 2015, Recoleta · Lun a Sáb 8–20 h</span>
+  <!-- Pie: la pared verde del local, con platos colgados, datos, mini galería de Instagram y la marca grande -->
+  <footer class="dl-footer">
+    <div class="dl-footer__platos" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg></div>
+    <div class="dl-footer__inner">
+      <div class="dl-footer__marca">
+        <a class="dl-logo" href="index.html" aria-label="Delicious, inicio">Delicious</a>
+        <p>Arte en la cocina ✷<br /><span>Pastelería artesanal, almuerzos y brunch en Recoleta.</span></p>
+      </div>
+      <div class="dl-footer__col">
+        <h3>Visitanos</h3>
+        <p>Laprida 2015<br />Recoleta, CABA</p>
+        <a class="dl-footer__link" href="https://www.google.com/maps/search/?api=1&amp;query=Laprida+2015,+Recoleta,+CABA" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="dl-footer__col">
+        <h3>Horarios</h3>
+        <ul><li><span>Lun a Sáb</span><b>8 a 20 h</b></li><li><span>Domingos</span><b>Cerrado</b></li></ul>
+        <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="pasteleria.html">Pastelería</a><a href="cocina.html">Cocina</a><a href="visitanos.html">Visitanos</a></nav>
+      </div>
+      <div class="dl-footer__col dl-footer__ig">
+        <h3>En Instagram</h3>
+        <a class="dl-footer__fotos" href="https://www.instagram.com/delicious.bsas/" target="_blank" rel="noopener" aria-label="Ver más fotos en el Instagram de Delicious">
+          <img src="img/tortas.jpg" alt="" loading="lazy" /><img src="img/cafe-taza.jpg" alt="" loading="lazy" /><img src="img/sandwich.jpg" alt="" loading="lazy" /><img src="img/pared-platos.jpg" alt="" loading="lazy" />
+        </a>
+        <a class="dl-footer__link" href="https://www.instagram.com/delicious.bsas/" target="_blank" rel="noopener">@delicious.bsas <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="dl-footer__base">
+      <span>© 2026 Delicious · Laprida 2015, Recoleta</span>
+      <a href="#top" data-arriba>Volver arriba <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 </body>

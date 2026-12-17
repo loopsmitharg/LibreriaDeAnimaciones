@@ -105,6 +105,8 @@ html, body { background: var(--crema); color: var(--tinta); }
 .dl-plates svg { width: clamp(3.4rem, 7vw, 6rem); height: clamp(3.4rem, 7vw, 6rem); filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
 .dl-plates svg:nth-child(2n) { width: clamp(2.6rem, 5vw, 4.4rem); height: clamp(2.6rem, 5vw, 4.4rem); margin-top: 2.2rem; }
 @media (max-width: 640px) { .dl-plates svg:nth-child(n+5) { display: none; } }
+/* El plato del medio quedaría detrás del anillo del logo: se deja el hueco. */
+.dl-plates svg:nth-child(4) { visibility: hidden; }
 /* Guarda de azulejos al pie del hero, como un zócalo. */
 .dl-zocalo { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: clamp(2.6rem, 5vw, 3.6rem); background: var(--azulejo); background-size: auto 100%; box-shadow: 0 -6px 14px rgba(0, 0, 0, .25); }
 .dl .c3-hero { gap: 1.1rem; }
@@ -114,15 +116,39 @@ html, body { background: var(--crema); color: var(--tinta); }
 .dl .cf-scroll-cue { bottom: 4.4rem; }
 /* Platos dentro del bloque del hero: solo en móvil (arriba de la escena van los de .dl-plates). */
 .dl-plates-m { display: none; }
+/* Sello del hero: el logo con un anillo de texto que gira despacio. */
+.dl-sello { position: relative; display: grid; place-items: center; margin-block: clamp(.6rem, 2vh, 1.4rem); }
+.dl-anillo { position: absolute; left: 50%; top: 50%; width: 121%; height: 121%; translate: -50% -50%; overflow: visible; pointer-events: none; animation: dl-gira 46s linear infinite; }
+.dl-anillo text { font: 600 10.5px var(--cartel); letter-spacing: .1em; fill: var(--mostaza); }
+@keyframes dl-gira { to { rotate: 360deg; } }
+/* Platos que se balancean, como colgados de un clavo (hero móvil y pie). */
+@keyframes dl-colgado { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+/* Teléfono: los platos de la pared se cuelgan alrededor del logo (en la compu van en fila arriba, .dl-plates). */
 @media (max-width: 640px) {
   .dl-plates { display: none; }
-  .dl-plates-m { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-bottom: -.2rem; }
-  .dl-plates-m svg { width: 2.5rem; height: 2.5rem; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); }
-  .dl-plates-m svg:nth-child(2) { width: 3.3rem; height: 3.3rem; margin-top: -1rem; }
-  .dl .dl-logo--big { width: 9.5rem; height: 9.5rem; }
-  .dl .c3-hero h1.dl-logo, .dl .cf-hero__fallback h1.dl-logo { font-size: 1.9rem; }
-  .dl .c3-hero { gap: .9rem; }
+  .dl-plates-m { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .dl-plates-m svg { position: absolute; width: 2.6rem; height: 2.6rem; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); transform-origin: 50% -35%; animation: dl-colgado 6.5s ease-in-out infinite; }
+  .dl-plates-m svg:nth-child(1) { left: -40%; top: -16%; width: 3.3rem; height: 3.3rem; animation-delay: -1.2s; }
+  .dl-plates-m svg:nth-child(2) { right: -36%; top: -24%; width: 2.5rem; height: 2.5rem; animation-duration: 7.4s; }
+  .dl-plates-m svg:nth-child(3) { left: -45%; top: 50%; width: 2.2rem; height: 2.2rem; animation-duration: 5.8s; animation-delay: -3s; }
+  .dl-plates-m svg:nth-child(4) { right: -47%; top: 34%; width: 3.5rem; height: 3.5rem; animation-duration: 8s; animation-delay: -2s; }
+  .dl-plates-m svg:nth-child(5) { left: 50%; top: -46%; margin-left: -1.05rem; width: 2.1rem; height: 2.1rem; animation-duration: 6.9s; animation-delay: -4s; }
+  .dl .dl-logo--big { width: 10.5rem; height: 10.5rem; }
+  .dl .c3-hero h1.dl-logo, .dl .cf-hero__fallback h1.dl-logo { font-size: 2rem; }
+  .dl .c3-hero { gap: .85rem; }
+  .dl .dl-sello { margin: 4.2rem 0 1.4rem; }
+  /* La escena termina arriba del zócalo: ningún grano queda cortado por los azulejos. */
+  .dl .cf-hero .dl-hero-scene { bottom: 2.6rem; }
 }
+@media (max-width: 640px) and (max-height: 700px) {
+  .dl .dl-logo--big { width: 8.8rem; height: 8.8rem; }
+  .dl .dl-sello { margin: 3rem 0 1rem; }
+  .dl .c3-hero p { font-size: .9rem; }
+  /* Con el logo más chico, el plato grande de la derecha pisaba el anillo. */
+  .dl-plates-m svg:nth-child(4) { right: -66%; width: 3rem; height: 3rem; }
+  .dl-plates-m svg:nth-child(3) { left: -56%; }
+}
+@media (prefers-reduced-motion: reduce) { .dl-anillo, .dl-plates-m svg, .dl-footer__platos svg { animation: none; } }
 /* Móvil: los granos se reparten arriba y abajo del texto (data-fit="frame"); el "Bajá" se pisaba con el botón y los granos. */
 @media (max-width: 760px) { .dl .cf-scroll-cue { display: none; } }
 
@@ -133,6 +159,10 @@ html, body { background: var(--crema); color: var(--tinta); }
 .dl .cf-top h1 b, .dl .cf-features__title b, .dl .cf-work h2 b, .dl .cf-outro h2 b { font: 600 .82em/1 var(--cartel); font-style: normal; letter-spacing: .02em; text-transform: uppercase; color: var(--frambuesa); }
 .dl .cf-work h2 b, .dl .cf-outro h2 b { color: var(--mostaza); }
 .dl .cf-overview__text { font: 400 italic clamp(1.6rem, 3vw, 2.5rem)/1.22 var(--italica); letter-spacing: -.01em; }
+/* Presentación (como en Culto): el kicker pasa a ser un título grande, centrado en alto respecto del párrafo, que se achica. */
+.dl .cf-overview { align-items: center; padding-block: clamp(3.5rem, 9vh, 6rem); }
+.dl .cf-overview .cf-kicker { margin: 0; color: var(--frambuesa); font: 600 clamp(2rem, 3.6vw, 3.1rem)/1 var(--cartel); letter-spacing: .04em; text-transform: uppercase; }
+.dl .cf-overview .cf-overview__text { font-size: clamp(1.2rem, 1.8vw, 1.65rem); line-height: 1.38; color: var(--tinta); }
 .dl .cf-overview__text em { font-style: normal; color: var(--frambuesa); }
 
 /* Acordeón: cada tarjeta toma un color de sus destacados (mostaza, verde, azul, frambuesa) */
@@ -213,7 +243,106 @@ html, body { background: var(--crema); color: var(--tinta); }
 .dl .cf-outro { background: var(--frambuesa); }
 .dl .cf-outro p { color: rgba(251, 246, 236, .8); }
 .dl .cf-btn { background: var(--mostaza); color: var(--tinta); }
-.dl .cf-footer { background: var(--tinta); }
-.dl .cf-footer .dl-logo { width: 3rem; height: 3rem; font-size: .55rem; }
 /* El logo como h1 dentro del hero 3D (pisa el estilo de título de .c3-hero h1). */
 .dl .c3-hero h1.dl-logo, .dl .cf-hero__fallback h1.dl-logo { max-width: none; margin: 0; font: 600 clamp(2rem, 4.6vw, 3.1rem)/1 var(--cartel); letter-spacing: .04em; color: #fbf6ec; text-shadow: none; }
+
+/* ---------- Portada con foto del local ---------- */
+.dl-frame-foto .cf-frame__media picture { display: block; width: 100%; height: 100%; }
+.dl-frame-foto .cf-frame__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dl-frame-foto .cf-frame__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 32, 23, .6), transparent 38%); pointer-events: none; }
+.dl .dl-frame-foto .cf-frame__label { font-family: var(--cartel); font-weight: 600; font-style: normal; font-size: clamp(1rem, 1.6vw, 1.25rem); letter-spacing: .08em; text-transform: uppercase; }
+.dl .dl-frame-foto .cf-frame__label i { font: 500 italic 1.15em/1 var(--italica); letter-spacing: 0; text-transform: none; color: var(--mostaza); }
+
+/* ---------- Tarjetas con foto ---------- */
+.dl .cf-card__img img { filter: saturate(1.05); }
+.dl .cf-card__img:has(img)::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(251, 246, 236, .12); border-radius: inherit; pointer-events: none; }
+
+/* ---------- Carruseles del teléfono (delicious.js pone los puntos) ---------- */
+.dl-dots { display: none; }
+@media (max-width: 719px) {
+  .dl .dl-rail { display: grid; grid-template-columns: none; grid-template-rows: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: 1rem; margin-inline: -1.25rem; padding: 0 1.25rem .4rem;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+  .dl .dl-rail::-webkit-scrollbar { display: none; }
+  .dl .dl-rail > * { scroll-snap-align: start; }
+  .dl .dl-rail .cf-card:nth-child(even) { margin: 0; }
+  .dl .cf-work h2 { margin-bottom: 2rem; }
+  .dl .cf-work__inner { padding-bottom: clamp(5rem, 12vh, 7rem); }
+  .dl-dots { display: flex; justify-content: center; gap: .45rem; margin-top: 1.4rem; }
+  .dl-dots.is-off { display: none; }
+  .dl-dots i { width: .5rem; height: .5rem; border-radius: 999px; background: rgba(251, 246, 236, .3); cursor: pointer; transition: width .35s cubic-bezier(.22, 1, .36, 1), background-color .3s ease; }
+  .dl-dots i.is-on { width: 1.6rem; background: var(--mostaza); }
+  .dl-dots--tinta i { background: rgba(42, 29, 26, .2); }
+  .dl-dots--tinta i.is-on { background: var(--frambuesa); }
+}
+
+/* ---------- Rincones de la casa (fotos del local) ---------- */
+.dl-rincones { width: min(1200px, calc(100vw - 2.5rem)); margin: 0 auto; padding: clamp(5rem, 12vh, 8rem) 0; }
+.dl-rincones__head { display: grid; gap: .9rem; max-width: 40rem; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
+.dl-rincones__head .cf-kicker { margin: 0; }
+.dl-rincones h2 { margin: 0; font: 500 italic clamp(2.6rem, 6vw, 5rem)/1 var(--italica); letter-spacing: -.02em; }
+.dl-rincones h2 b { font: 600 .82em/1 var(--cartel); font-style: normal; letter-spacing: .02em; text-transform: uppercase; color: var(--frambuesa); }
+.dl-rincones__head p { margin: 0; max-width: 36ch; color: var(--muted); font: 400 1.05rem/1.55 var(--sans); }
+.dl-rincones__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(11rem, 19vw, 17rem); gap: clamp(.6rem, 1.2vw, 1rem); }
+.dl-rincon { position: relative; margin: 0; overflow: hidden; border-radius: 1.2rem; background: var(--verde); }
+.dl-rincon--alto { grid-row: span 2; }
+.dl-rincon--alto:last-child { grid-column: 4; grid-row: 1 / span 2; }
+.dl-rincon img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 1s cubic-bezier(.22, 1, .36, 1); }
+.dl-rincon:hover img { scale: 1.05; }
+.dl-rincon figcaption { position: absolute; left: .8rem; bottom: .8rem; padding: .45rem .85rem .5rem; border-radius: 999px; background: rgba(251, 246, 236, .92); color: var(--tinta); font: 500 italic .98rem/1 var(--italica); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+@media (max-width: 719px) {
+  .dl-rincones__grid.dl-rail { grid-auto-columns: 70%; grid-auto-rows: auto; }
+  .dl-rincones__grid .dl-rincon { grid-row: auto; grid-column: auto; aspect-ratio: 4 / 5; }
+}
+
+/* ---------- Fotos en Cocina y Visitanos ---------- */
+.dl .svc-dish.dl-foto { position: relative; overflow: hidden; border-radius: 1.4rem; box-shadow: 0 22px 40px rgba(42, 29, 26, .18); }
+.dl .svc-dish.dl-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dl .svc-dish.dl-foto img[src*="cafe-taza"] { object-position: 72% 50%; }
+.dl .svc-dish.dl-foto figcaption { position: absolute; left: .9rem; bottom: .9rem; padding: .45rem .85rem .5rem; border-radius: 999px; background: rgba(251, 246, 236, .92); color: var(--tinta); font: 500 italic .95rem/1 var(--italica); }
+/* Marco dorado, como los espejos de la pared del local. */
+.dl-marco { justify-self: center; width: min(100%, 24rem); aspect-ratio: 4 / 5; margin: 0; padding: clamp(.8rem, 2vw, 1.2rem); border-radius: .35rem; rotate: -2deg;
+  background: linear-gradient(135deg, #7c5a1c, #e6c56b 20%, #9b7426 38%, #f3dc8c 52%, #8a6420 70%, #d9b45a 88%, #7c5a1c);
+  box-shadow: inset 0 0 0 2px rgba(60, 40, 10, .55), inset 0 0 0 6px rgba(255, 240, 190, .28), inset 0 0 0 9px rgba(60, 40, 10, .35), 0 26px 44px rgba(42, 29, 26, .3); }
+.dl-marco img { display: block; width: 100%; height: 100%; object-fit: cover; border: 3px solid #4d3711; }
+
+/* ---------- Pie: la pared verde del local ---------- */
+.dl-footer { position: relative; overflow: hidden; color: rgba(251, 246, 236, .72);
+  /* Como la pared del salón: verde con guarda de rombos muy tenue arriba; abajo, moldura de madera y la franja azul del banco. */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z' fill='none' stroke='%23fbf6ec' stroke-opacity='.05' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='28' r='2.2' fill='%23d9a43a' fill-opacity='.12'/%3E%3C/svg%3E") 0 0 / 56px 56px,
+    radial-gradient(90% 70% at 50% 0%, rgba(255, 230, 170, .1), transparent 70%),
+    var(--pared) 0 0 / 100% 100%, var(--verde-2); }
+.dl-footer__platos { display: flex; justify-content: space-around; align-items: flex-start; padding: 1.4rem clamp(1rem, 8vw, 7rem) 0; }
+.dl-footer__platos svg { width: clamp(2.4rem, 4.4vw, 3.6rem); height: auto; aspect-ratio: 1; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); transform-origin: 50% -40%; animation: dl-colgado 6.5s ease-in-out infinite; }
+.dl-footer__platos svg:nth-child(2n) { width: clamp(1.9rem, 3.2vw, 2.7rem); margin-top: 1.3rem; animation-duration: 7.6s; animation-delay: -2.4s; }
+.dl-footer__platos svg:nth-child(3n) { animation-duration: 5.9s; animation-delay: -4s; }
+.dl-footer__inner { display: grid; gap: 2.6rem; width: var(--wrap); margin: 0 auto; padding: clamp(2rem, 5vh, 3rem) 0 clamp(2rem, 5vh, 3rem); }
+@media (min-width: 600px) { .dl-footer__inner { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .dl-footer__inner { grid-template-columns: 1.35fr 1fr 1fr 1.25fr; gap: 3rem; } }
+.dl-footer__marca { display: flex; align-items: center; gap: 1.1rem; align-self: start; }
+.dl-footer__marca .dl-logo { flex: none; width: 4.8rem; height: 4.8rem; font-size: .82rem; transition: rotate .6s cubic-bezier(.34, 1.56, .64, 1); }
+.dl-footer__marca .dl-logo:hover { rotate: -12deg; }
+.dl-footer__marca p { margin: 0; color: #fbf6ec; font: 500 italic 1.55rem/1.15 var(--italica); }
+.dl-footer__marca p span { display: block; max-width: 24ch; margin-top: .45rem; color: rgba(251, 246, 236, .62); font: 400 .9rem/1.5 var(--sans); }
+.dl-footer h3 { margin: 0 0 1rem; color: var(--mostaza); font: 600 .82rem/1 var(--cartel); letter-spacing: .2em; text-transform: uppercase; }
+.dl-footer__col > p { margin: 0; color: #fbf6ec; font: 400 1.02rem/1.6 var(--sans); }
+.dl-footer ul { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.dl-footer li { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .55rem; border-bottom: 1px dashed rgba(251, 246, 236, .22); font: 400 .95rem/1.3 var(--sans); }
+.dl-footer li b { color: #fbf6ec; font-weight: 600; }
+.dl-footer nav { display: flex; flex-wrap: wrap; gap: .55rem 1.1rem; margin-top: 1.3rem; }
+.dl-footer nav a { color: inherit; text-decoration: none; font: 500 .9rem/1 var(--cartel); letter-spacing: .1em; text-transform: uppercase; transition: color .25s ease; }
+.dl-footer nav a:hover, .dl-footer__base a:hover { color: var(--mostaza); }
+.dl-footer__link { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; color: var(--mostaza); text-decoration: none; font: 600 .95rem/1 var(--sans); }
+.dl-footer__link span { transition: translate .3s ease; }
+.dl-footer__link:hover span { translate: .3rem 0; }
+.dl-footer__fotos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; max-width: 22rem; }
+.dl-footer__fotos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .55rem; box-shadow: 0 0 0 2px rgba(251, 246, 236, .1); transition: rotate .4s ease, scale .4s ease; }
+.dl-footer__fotos img:nth-child(odd) { rotate: -3deg; }
+.dl-footer__fotos img:nth-child(even) { rotate: 3deg; }
+.dl-footer__fotos:hover img { rotate: 0deg; scale: 1.04; }
+/* La marca enorme al pie, en frambuesa, asomando cortada. */
+.dl-footer__base { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; padding: 1rem max(1.25rem, calc((100vw - 1080px) / 2)) 5.5rem;
+  border-top: 10px solid #8a5a2b; box-shadow: inset 0 3px 0 #b07a42, 0 -6px 14px rgba(0, 0, 0, .25);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 46px), linear-gradient(#24345f, #1a2647); color: rgba(251, 246, 236, .7); font: 400 .82rem/1.4 var(--sans); }
+.dl-footer__base a { color: inherit; text-decoration: none; }
+@media (min-width: 761px) { .dl-footer__base { padding-bottom: 1.1rem; } }

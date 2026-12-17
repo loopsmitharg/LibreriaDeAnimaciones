@@ -13,12 +13,13 @@
   <link rel="stylesheet" href="../../assets/css/shell.css" />
   <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
   <link rel="stylesheet" href="delicious.css" />
+  <script defer src="delicious.js"></script>
   <script>document.documentElement.classList.add('cf-js');</script>
   <script defer src="../../assets/vendor/gsap.min.js"></script>
   <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
 </head>
-<body class="dl">
+<body class="dl" id="top">
   <!-- Ilustraciones (fuente: arte.svg), embebidas para que <use href="#…"> pinte siempre en cualquier navegador -->
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
   
@@ -188,7 +189,7 @@
     </section>
 
     <section class="dl-reg">
-      <svg viewBox="0 0 400 400" aria-hidden="true"><use href="#registradora"/></svg>
+      <figure class="dl-marco"><img src="img/entrada.jpg" alt="La caja registradora antigua junto a la entrada de Delicious, con el salón verde al fondo" loading="lazy" /></figure>
       <div>
         <p class="cf-fade">Te recibe una caja registradora antigua, paredes verdes y platos de porcelana.</p>
         <p class="cf-fade">Lo lindo de venir es que vas a encontrar arte en todas partes: en la pared, en la vitrina y en el plato.</p>
@@ -221,11 +222,35 @@
   </main>
 
   <div class="dl-guarda" aria-hidden="true"></div>
-  <footer class="cf-footer">
-    <div class="cf-footer__inner">
-      <a class="dl-logo" href="index.html" aria-label="Delicious, inicio">Delicious</a>
-      <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="pasteleria.html">Pastelería</a><a href="cocina.html">Cocina</a><a href="visitanos.html">Visitanos</a><a href="https://www.instagram.com/delicious.bsas/" target="_blank" rel="noopener">Instagram</a></nav>
-      <span>Laprida 2015, Recoleta · Lun a Sáb 8–20 h</span>
+  <!-- Pie: la pared verde del local, con platos colgados, datos, mini galería de Instagram y la marca grande -->
+  <footer class="dl-footer">
+    <div class="dl-footer__platos" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg></div>
+    <div class="dl-footer__inner">
+      <div class="dl-footer__marca">
+        <a class="dl-logo" href="index.html" aria-label="Delicious, inicio">Delicious</a>
+        <p>Arte en la cocina ✷<br /><span>Pastelería artesanal, almuerzos y brunch en Recoleta.</span></p>
+      </div>
+      <div class="dl-footer__col">
+        <h3>Visitanos</h3>
+        <p>Laprida 2015<br />Recoleta, CABA</p>
+        <a class="dl-footer__link" href="https://www.google.com/maps/search/?api=1&amp;query=Laprida+2015,+Recoleta,+CABA" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="dl-footer__col">
+        <h3>Horarios</h3>
+        <ul><li><span>Lun a Sáb</span><b>8 a 20 h</b></li><li><span>Domingos</span><b>Cerrado</b></li></ul>
+        <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="pasteleria.html">Pastelería</a><a href="cocina.html">Cocina</a><a href="visitanos.html">Visitanos</a></nav>
+      </div>
+      <div class="dl-footer__col dl-footer__ig">
+        <h3>En Instagram</h3>
+        <a class="dl-footer__fotos" href="https://www.instagram.com/delicious.bsas/" target="_blank" rel="noopener" aria-label="Ver más fotos en el Instagram de Delicious">
+          <img src="img/tortas.jpg" alt="" loading="lazy" /><img src="img/cafe-taza.jpg" alt="" loading="lazy" /><img src="img/sandwich.jpg" alt="" loading="lazy" /><img src="img/pared-platos.jpg" alt="" loading="lazy" />
+        </a>
+        <a class="dl-footer__link" href="https://www.instagram.com/delicious.bsas/" target="_blank" rel="noopener">@delicious.bsas <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="dl-footer__base">
+      <span>© 2026 Delicious · Laprida 2015, Recoleta</span>
+      <a href="#top" data-arriba>Volver arriba <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 </body>
