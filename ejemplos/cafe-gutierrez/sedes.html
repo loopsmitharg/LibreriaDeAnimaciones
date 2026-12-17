@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sedes · Café Gutiérrez</title>
+  <meta name="description" content="Las dos sedes de Café Gutiérrez en Recoleta: Juan María Gutiérrez 2637 y Uruguay 917." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../../assets/css/fonts.css" />
+  <link rel="stylesheet" href="../../assets/css/shell.css" />
+  <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
+  <link rel="stylesheet" href="gutierrez.css" />
+  <script>document.documentElement.classList.add('cf-js', 'gz-js');</script>
+  <script defer src="../../assets/vendor/gsap.min.js"></script>
+  <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
+  <script defer src="gutierrez.js"></script>
+</head>
+<body class="gz gz--oscuro">
+  <header class="cf-nav" data-nav data-solid-after="top">
+    <a class="gz-logo" href="index.html"><svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg>Gutiérrez</a>
+    <nav class="cf-nav__links" aria-label="Principal">
+      <a href="index.html#cafe">Café</a>
+      <a href="menu.html">Menú</a>
+      <a href="index.html#eventos">Eventos</a>
+      <a href="sedes.html" aria-current="page">Sedes</a>
+    </nav>
+    <a class="cf-nav__cta" href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Instagram</a>
+    <button class="cf-burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span><b class="cf-sr">Abrir menú</b></button>
+  </header>
+  <div class="cf-drawer" id="menu-movil" data-drawer>
+    <nav aria-label="Principal (móvil)"><ul>
+      <li><a href="index.html"><span>Inicio</span><small>Café, la casa y eventos</small></a></li>
+      <li><a href="menu.html"><span>Menú</span><small>Platitos, vinos y cócteles</small></a></li>
+      <li><a href="sedes.html" aria-current="page"><span>Sedes</span><small>Dos barras en Recoleta</small></a></li>
+    </ul></nav>
+    <div class="gz-drawer__pie">
+      <p>J. M. Gutiérrez 2637<br />Uruguay 917 · Recoleta</p>
+      <a href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <main>
+    <header class="gz-pagehead gz-brick">
+      <span class="gz-lamp" aria-hidden="true"><i></i></span>
+      <span class="cf-kicker">Sedes</span>
+      <h1 data-words>Dos barras en Recoleta</h1>
+      <p>Misma barra larga de madera, mismo café de la semana. Elegí la esquina que te quede más cerca.</p>
+    </header>
+
+    <section class="gz-sedes" aria-label="Direcciones">
+      <div class="gz-sedes__inner">
+        <div class="gz-sedes__grid">
+          <a class="gz-sede cf-fade" href="https://www.google.com/maps/search/?api=1&amp;query=Juan+Mar%C3%ADa+Guti%C3%A9rrez+2637,+Recoleta,+CABA" target="_blank" rel="noopener">
+            <small>Sede I · Recoleta</small>
+            <h2>Juan María Gutiérrez 2637</h2>
+            <p>La casa que le dio el nombre.</p>
+            <span class="cf-more">Cómo llegar <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="gz-sede gz-sede--b cf-fade" href="https://www.google.com/maps/search/?api=1&amp;query=Uruguay+917,+Recoleta,+CABA" target="_blank" rel="noopener">
+            <small>Sede II · Recoleta</small>
+            <h2>Uruguay 917</h2>
+            <p>Misma barra, otra esquina.</p>
+            <span class="cf-more">Cómo llegar <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+
+        <!-- Adentro: mosaico con fotos de su Instagram -->
+        <div class="gz-adentro">
+          <h2 class="gz-adentro__t" data-words>Adentro</h2>
+          <figure class="gz-adentro__a cf-fade"><img src="img/salon-bici.jpg" alt="Salón con pared de ladrillo, lámparas negras colgantes, mesas redondas de madera y una bicicleta bajo el entrepiso" loading="lazy" width="512" height="640" /></figure>
+          <figure class="gz-adentro__b cf-fade"><img src="img/vitrina-salon.jpg" alt="Barra larga con la vitrina de pastelería y el salón hacia la vereda" loading="lazy" width="512" height="640" /></figure>
+          <figure class="gz-adentro__c cf-fade"><img src="img/barra-filtrados.jpg" alt="Barra de madera clara con molino, Chemex y pava; atrás, una barista y la pared de azulejos negros" loading="lazy" width="512" height="640" /></figure>
+          <p class="gz-adentro__p cf-fade">Ladrillo a la vista, lámparas negras, mesas redondas de madera y la vitrina siempre llena. Fotos de <a href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">@cafe_gutierrez</a>.</p>
+        </div>
+
+        <div class="gz-sedes__info">
+          <p><b>Horarios:</b> en el destacado <em>Horarios</em> de <a href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Instagram</a>.</p>
+          <p><b>Links:</b> <a href="https://linktr.ee/cafe_gutierrez" target="_blank" rel="noopener">linktr.ee/cafe_gutierrez</a></p>
+          <p><b>Seguinos:</b> <a href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">@cafe_gutierrez</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cf-footer">
+    <div class="cf-footer__inner">
+      <span class="gz-logo"><svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg>Café Gutiérrez</span>
+      <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="index.html#eventos">Eventos</a><a href="sedes.html">Sedes</a></nav>
+      <span>© 2026 Café Gutiérrez</span>
+    </div>
+  </footer>
+</body>
+</html>

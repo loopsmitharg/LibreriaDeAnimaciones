@@ -37,3 +37,20 @@
   }), { rootMargin: "0px 0px -15% 0px" });
   svgs.forEach((svg) => io.observe(svg));
 })();
+
+/* La casa en fotos: cada foto entra con un leve desfase al aparecer. */
+(() => {
+  const figs = document.querySelectorAll("[data-fotos] figure");
+  if (!figs.length) return;
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    figs.forEach((f) => f.classList.add("is-in"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.style.transitionDelay = `${(+e.target.dataset.i % 3) * 0.12}s`;
+    e.target.classList.add("is-in");
+    io.unobserve(e.target);
+  }), { rootMargin: "0px 0px -10% 0px" });
+  figs.forEach((f, i) => { f.dataset.i = i; io.observe(f); });
+})();

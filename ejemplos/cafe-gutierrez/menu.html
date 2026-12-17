@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menú · Café Gutiérrez</title>
+  <meta name="description" content="Menú de eventos de Café Gutiérrez, desde las 19 h: platitos, pizzas, vinos por copa y cócteles. Recoleta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../../assets/css/fonts.css" />
+  <link rel="stylesheet" href="../../assets/css/shell.css" />
+  <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
+  <link rel="stylesheet" href="gutierrez.css" />
+  <script>document.documentElement.classList.add('cf-js', 'gz-js');</script>
+  <script defer src="../../assets/vendor/gsap.min.js"></script>
+  <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
+  <script defer src="gutierrez.js"></script>
+</head>
+<body class="gz">
+  <header class="cf-nav" data-nav data-solid-after="top">
+    <a class="gz-logo" href="index.html"><svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg>Gutiérrez</a>
+    <nav class="cf-nav__links" aria-label="Principal">
+      <a href="index.html#cafe">Café</a>
+      <a href="menu.html" aria-current="page">Menú</a>
+      <a href="index.html#eventos">Eventos</a>
+      <a href="sedes.html">Sedes</a>
+    </nav>
+    <a class="cf-nav__cta" href="sedes.html">Cómo llegar</a>
+    <button class="cf-burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span><b class="cf-sr">Abrir menú</b></button>
+  </header>
+  <div class="cf-drawer" id="menu-movil" data-drawer>
+    <nav aria-label="Principal (móvil)"><ul>
+      <li><a href="index.html"><span>Inicio</span><small>Café, la casa y eventos</small></a></li>
+      <li><a href="menu.html" aria-current="page"><span>Menú</span><small>Platitos, vinos y cócteles</small></a></li>
+      <li><a href="sedes.html"><span>Sedes</span><small>Dos barras en Recoleta</small></a></li>
+    </ul></nav>
+    <div class="gz-drawer__pie">
+      <p>J. M. Gutiérrez 2637<br />Uruguay 917 · Recoleta</p>
+      <a href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Cabecera de página: ladrillo visto + la lámpara encendida -->
+    <header class="gz-pagehead gz-brick">
+      <span class="gz-lamp" aria-hidden="true"><i></i></span>
+      <span class="cf-kicker">Desde las 19 h</span>
+      <h1 data-words>Menú de eventos</h1>
+      <p>Cuando cae el sol, la barra de café se vuelve barra de vinos: platitos para compartir, pizzas, copas y cócteles.</p>
+    </header>
+
+    <!-- Carta de eventos: papel crema, bordó y dibujos de línea (como la carta impresa) -->
+    <section class="gz-menu" id="carta" aria-label="La carta">
+      <div class="gz-menu__inner">
+        <!-- Fotos de su Instagram, como polaroids sobre la carta -->
+        <div class="gz-menu__fotos">
+          <figure class="cf-fade"><img src="img/coctel-tostado.jpg" alt="Cóctel rojo con hielo y rodaja de lima; detrás, un tostado con huevo frito" loading="lazy" width="512" height="640" /><figcaption>Cóctel de la casa</figcaption></figure>
+          <figure class="cf-fade"><img src="img/revuelto-palta.jpg" alt="Huevos revueltos con tomates, palta y pan tostado, con un latte al costado" loading="lazy" width="512" height="640" /><figcaption>De la cocina</figcaption></figure>
+          <figure class="cf-fade"><img src="img/crumble-helado.jpg" alt="Porción de crumble con helado y caramelo, con un cortado detrás" loading="lazy" width="512" height="640" /><figcaption>Algo dulce</figcaption></figure>
+        </div>
+        <div class="gz-menu__cols">
+          <div class="gz-group cf-fade">
+            <header>
+              <h2>Platitos</h2>
+              <svg viewBox="0 0 64 64" data-draw aria-hidden="true"><path class="ln" pathLength="1" d="M8 30H56Q54 50 32 52Q10 50 8 30Z"/><path class="ln" pathLength="1" d="M24 24c-4 -5 4 -8 0 -14M32 24c-4 -5 4 -8 0 -14M40 24c-4 -5 4 -8 0 -14"/><path class="ln" pathLength="1" d="M22 56H42"/></svg>
+            </header>
+            <ul class="gz-items">
+              <li><b>Estofado</b><span>Berenjenas con papines, provenzal &amp; pan tostado</span><em>$5900</em></li>
+              <li><b>Empanadas</b><span>Brisket, cebollas caramelizadas &amp; mojo de tomate</span><em>$6000</em></li>
+              <li><b>Omelette</b><span>Con jamón crudo, alioli, papas pai &amp; ciboulette</span><em>$6800</em></li>
+              <li><b>Sopa</b><span>Calabaza, croutons &amp; verdeo</span><em>$6500</em></li>
+            </ul>
+          </div>
+          <div class="gz-group cf-fade">
+            <header>
+              <h2>Vinos por copa<small>En promo, todos los días, desde las 19 h</small></h2>
+              <svg viewBox="0 0 64 64" data-draw aria-hidden="true"><path class="ln" pathLength="1" d="M22 6H42Q45 28 32 33Q19 28 22 6Z"/><path class="ln" pathLength="1" d="M23 17H41"/><path class="ln" pathLength="1" d="M32 33V54M22 57H42"/></svg>
+            </header>
+            <ul class="gz-items gz-items--compact">
+              <li><b>Casa del Herrero · blanco</b><em>$4500</em></li>
+              <li><b>Casa del Herrero · rosé</b><em>$4500</em></li>
+              <li><b>Animal · malbec</b><em>$4500</em></li>
+              <li><b>Ojo de Buen Cubero · malbec</b><em>$4500</em></li>
+              <li><b>Vinos por botella</b><span>Todos los disponibles en nuestra cava</span><em>Consultá</em></li>
+            </ul>
+          </div>
+          <div class="gz-group cf-fade">
+            <header>
+              <h2>Pizzas</h2>
+              <svg viewBox="0 0 64 64" data-draw aria-hidden="true"><path class="ln" pathLength="1" d="M8 14Q32 2 56 14L32 60Z"/><path class="ln" pathLength="1" d="M12 21Q32 11 52 21"/><circle class="ln" pathLength="1" cx="27" cy="27" r="4"/><circle class="ln" pathLength="1" cx="38" cy="33" r="3.5"/><circle class="ln" pathLength="1" cx="31" cy="42" r="3"/></svg>
+            </header>
+            <ul class="gz-items">
+              <li><b>Pizza de lomito</b><span>Salsa de tomates, queso mozzarella, pistachos, cebolla morada &amp; ciboulette</span><em>$9000</em></li>
+              <li><b>Pizza de hongos</b><span>Queso mozzarella, queso azul, queso crema, hongos salteados, cebolla caramelizada &amp; ciboulette</span><em>$9000</em></li>
+            </ul>
+          </div>
+          <div class="gz-group cf-fade">
+            <header>
+              <h2>Cócteles</h2>
+              <svg viewBox="0 0 64 64" data-draw aria-hidden="true"><path class="ln" pathLength="1" d="M17 16L47 16L43 57L21 57Z"/><path class="ln" pathLength="1" d="M23 30h10v10h-10zM33 38h9v9h-9z"/><path class="ln" pathLength="1" d="M40 4L36 30"/><circle class="ln" pathLength="1" cx="48" cy="17" r="7"/></svg>
+            </header>
+            <ul class="gz-items gz-items--compact">
+              <li><b>Gin tonic</b><em>$6500</em></li>
+              <li><b>Campari tonic</b><em>$6500</em></li>
+              <li><b>Fernet</b><em>$6500</em></li>
+              <li><b>Aperol spritz</b><em>$6500</em></li>
+              <li><b>Vermú</b><em>$6500</em></li>
+              <li><b>Negroni</b><em>$6000</em></li>
+            </ul>
+          </div>
+        </div>
+        <p class="gz-menu__note">Carta de eventos con precios tomada de su menú en PDF. Los precios pueden cambiar: la carta vigente está en el local. De día, la barra de café: <a href="index.html#cafe">filtrados y espresso</a>.</p>
+      </div>
+    </section>
+
+    <!-- Paso siguiente: a las sedes -->
+    <a class="gz-next" href="sedes.html">
+      <small>Siguiente</small>
+      <span>Dos barras en Recoleta <i aria-hidden="true">→</i></span>
+    </a>
+  </main>
+
+  <footer class="cf-footer">
+    <div class="cf-footer__inner">
+      <span class="gz-logo"><svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg>Café Gutiérrez</span>
+      <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="index.html#eventos">Eventos</a><a href="sedes.html">Sedes</a></nav>
+      <span>© 2026 Café Gutiérrez</span>
+    </div>
+  </footer>
+</body>
+</html>
