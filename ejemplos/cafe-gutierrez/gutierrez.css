@@ -138,9 +138,11 @@ body { background: var(--papel) var(--grano); }
 }
 .gz-method .ln { fill: none; stroke: var(--madera); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- La barra (portada con clip-path): ilustración SVG ---------- */
+/* ---------- Portada con clip-path: foto del salón ---------- */
 .gz .cf-frame { background: #151311; }
-.gz-bar { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Encuadre: el ladrillo, las lámparas y la bici (la foto es vertical; en el cuadro 16:9 se recorta al medio-alto). */
+.gz .cf-frame__media > img { object-position: 50% 42%; }
+.gz .cf-frame::after { content: ""; position: absolute; z-index: 3; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10, 8, 7, .55)); pointer-events: none; }
 .gz .cf-frame__label { color: var(--madera); }
 @media (max-width: 640px) {
   .gz .cf-frame__label { left: 50%; bottom: 1.1rem; transform: translateX(-50%); padding: .5rem .95rem; border-radius: 999px; white-space: nowrap;
@@ -153,10 +155,6 @@ body { background: var(--papel) var(--grano); }
 .gz-js [data-draw].is-drawn .ln { stroke-dashoffset: 0; }
 .gz-js [data-draw] .fill-in { opacity: 0; transition: opacity .8s ease .9s; }
 .gz-js [data-draw].is-drawn .fill-in { opacity: 1; }
-.gz-steam { animation: gz-steam 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.gz-steam:nth-of-type(2) { animation-delay: -1.7s; }
-@keyframes gz-steam { 0% { opacity: 0; transform: translateY(10px); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-18px) skewX(-8deg); } }
-@media (prefers-reduced-motion: reduce) { .gz-steam { animation: none; opacity: .5; } }
 
 /* ---------- Carta de eventos: papel crema con bordó ---------- */
 .gz-menu { position: relative; padding: clamp(5rem, 12vh, 8rem) 0; background: var(--papel) var(--grano); color: var(--vino); overflow: clip; }
@@ -239,8 +237,8 @@ body { background: var(--papel) var(--grano); }
 .gz--oscuro { background: var(--negro); }
 .gz-sedes[aria-label] { padding-top: clamp(3rem, 7vh, 5rem); }
 
-/* Fotos de Instagram sobre la carta: polaroids un poco torcidas */
-.gz-menu__fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.5vw, 2rem); margin: 0 0 clamp(3rem, 7vh, 5rem); }
+/* Fotos de Instagram debajo de la carta: polaroids un poco torcidas */
+.gz-menu__fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.5vw, 2rem); margin: clamp(3.5rem, 8vh, 5.5rem) 0 0; }
 .gz-menu__fotos figure { margin: 0; padding: .6rem .6rem 0; background: #fbf7f0; box-shadow: 0 14px 30px rgba(60, 20, 15, .16), 0 0 0 1px rgba(123, 30, 34, .08); }
 .gz-menu__fotos figure:nth-child(1) { rotate: -2.2deg; }
 .gz-menu__fotos figure:nth-child(2) { rotate: 1.4deg; translate: 0 1.4rem; }
