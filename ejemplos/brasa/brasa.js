@@ -1,12 +1,11 @@
 /* ==========================================================================
    Brasa · animaciones propias (las de base vienen de cafeteria-ejemplo/shared/cafe.js)
      .bz-papel       papel de envoltorio a cuadros entre páginas
-     [data-imantado] botones que se acercan al puntero
-     [data-cinta]    cinta que se inclina y acelera con la velocidad del scroll
+     [data-cinta]    cinta que acompaña apenas la velocidad del scroll
      [data-explota]  hero: la hamburguesa se despliega en capas cuando el mouse se acerca
-     [data-salsa]    hero: el puntero deja un trazo de salsa que gotea (clic: cambia de salsa)
-     [data-armador]  escena sticky: caen los ingredientes y se completa el ticket
-     [data-calor]    tarjetas: un halo de calor sigue al puntero
+     [data-salsa]    hero: un hilo fino de ketchup sigue al puntero, por detrás de la hamburguesa
+     [data-armador]  escena sticky: caen los ingredientes y se marcan en la comanda
+     [data-barra]    acompañamientos: llegan deslizándose por la barra; el cartel del fondo nombra al elegido
      [data-parrilla] locales: fichas de ingredientes con física (arrastrar y tirar)
    Con prefers-reduced-motion o sin GSAP todo queda quieto y completo.
    ========================================================================== */
@@ -17,7 +16,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const plata = (n) => '$' + n.toLocaleString('es-AR');
   if (reduce) root.classList.remove('bz-llegando');
 
   // Corre fn(dt) en cada frame solo mientras el elemento está en pantalla.
@@ -55,27 +53,7 @@
     addEventListener('pageshow', (e) => { if (e.persisted) papel.classList.remove('is-entrando'); });
   }
 
-  /* ---------- Botones imantados ---------- */
-  if (mouse && !reduce) $$('[data-imantado]').forEach((el) => {
-    el.style.transition = 'translate .45s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, background-color .25s ease';
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.translate = `${((e.clientX - r.left - r.width / 2) * .3).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .45).toFixed(1)}px`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.translate = ''; });
-  });
-
-  /* ---------- Calor que sigue al puntero ---------- */
-  if (mouse) $$('[data-calor]').forEach((card) => {
-    const img = $('.cf-card__img', card) || card;
-    card.addEventListener('pointermove', (e) => {
-      const r = img.getBoundingClientRect();
-      img.style.setProperty('--cx', `${e.clientX - r.left}px`);
-      img.style.setProperty('--cy', `${e.clientY - r.top}px`);
-    });
-  });
-
-  /* ---------- Cinta: velocidad e inclinación según el scroll ---------- */
+  /* ---------- Cinta: paso tranquilo, el scroll apenas la empuja ---------- */
   const cinta = $('[data-cinta]');
   if (cinta && !reduce) {
     const riel = $('.bz-cinta__riel', cinta);
@@ -86,9 +64,9 @@
       vel += (clamp(dy / Math.max(dt, .001) / 1000, -6, 6) - vel) * .12;   // suavizado
       // Período = distancia real entre la primera pieza y su copia (incluye el gap).
       const hijos = riel.children, mitad = hijos[hijos.length / 2].offsetLeft - hijos[0].offsetLeft;
-      x -= (70 + Math.abs(vel) * 420) * dt * (vel < -0.05 ? -1 : 1);
+      x -= (36 + Math.abs(vel) * 90) * dt * (vel < -0.05 ? -1 : 1);
       if (x <= -mitad) x += mitad; if (x > 0) x -= mitad;
-      riel.style.transform = `translateX(${x.toFixed(1)}px) skewX(${(-vel * 4).toFixed(2)}deg)`;
+      riel.style.transform = `translateX(${x.toFixed(1)}px) skewX(${(-vel * .8).toFixed(2)}deg)`;
     });
   }
 
@@ -109,6 +87,7 @@
       lista.appendChild(li);
       return li;
     });
+    const sombras = $$('.bz-sombra', svg);   // la sombra de la capa de arriba se va al abrirse
     const c = (capas.length - 1) / 2;
     // Pantalla angosta: no hay lugar a los dos costados. Al abrirse, la hamburguesa se achica hacia
     // la izquierda y todas las etiquetas van en columna a la derecha, con más aire entre capas.
@@ -117,9 +96,10 @@
     let abre = 0, meta = 0, px = 0, py = 0, tx = 0, ty = 0, tocado = false, lateralAntes = null, anchoAntes = 0;
     let escAbierta = 1, aireLateral = 36;
     if (document.fonts) document.fonts.ready.then(() => { anchoAntes = 0; });   // re-medir etiquetas con la fuente cargada
-    const pintar = (t) => {
+    const pintar = () => {
+      // Quieta y ya dibujada: no hay nada que hacer en este frame.
+      if (Math.abs(meta - abre) + Math.abs(tx - px) + Math.abs(ty - py) < .002 && anchoAntes === caja.clientWidth) return;
       abre += (meta - abre) * .09; px += (tx - px) * .08; py += (ty - py) * .08;
-      const flota = reduce ? 0 : Math.sin(t / 900) * 3;
       const lateral = angosta.matches;
       const W = caja.clientWidth, H = svg.clientHeight || W * VB.height / VB.width;
       if (lateral !== lateralAntes || W !== anchoAntes) {
@@ -136,13 +116,13 @@
       }
       const esc = lateral ? 1 - (1 - escAbierta) * abre : 1;          // escala del dibujo
       const izq = lateral ? (-caja.offsetLeft + 6 - W * (1 - esc) / 2) * abre : 0;  // corrimiento a la izquierda
-      const aire = lateral ? aireLateral : 20;                         // separación entre capas abiertas
-      svg.style.transform = `translateX(${(izq).toFixed(1)}px) scale(${esc.toFixed(3)}) rotateY(${(px * 14).toFixed(2)}deg) rotateX(${(-py * 10).toFixed(2)}deg)`;
+      const aire = lateral ? aireLateral : 27;                         // separación entre capas abiertas
+      svg.style.transform = `translateX(${(izq).toFixed(1)}px) scale(${esc.toFixed(3)}) rotateY(${(px * 5).toFixed(2)}deg) rotateX(${(-py * 4).toFixed(2)}deg)`;
       capas.forEach((g, i) => {
         const k = i - c;
-        const y = -k * aire * abre + flota * (i / capas.length);
-        const x = px * k * 5 * abre;
-        const rot = px * k * 1.1 * abre;
+        const y = -k * aire * abre ;
+        const x = px * k * 3 * abre;
+        const rot = px * k * .35 * abre;
         g.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`;
         const li = etiquetas[i];
         if (li) {
@@ -170,11 +150,12 @@
         const corre = (antes - ls.reduce((s, e) => s + e.y, 0)) / ls.length;
         ls.forEach((e) => { e.li.style.top = `${(e.y + corre).toFixed(1)}px`; });
       }
+      sombras.forEach((s) => { s.style.opacity = (1 - abre).toFixed(3); });
       hero.classList.toggle('is-abierta', abre > .3);
     };
-    if (reduce) { pintar(0); }
+    if (reduce) { pintar(); }
     else {
-      enPantalla(hero, (dt, t) => pintar(t));
+      enPantalla(hero, pintar);
       if (mouse) {
         hero.addEventListener('pointermove', (e) => {
           const r = caja.getBoundingClientRect();
@@ -192,82 +173,45 @@
     }
   }
 
-  /* ---------- Hero: trazo de salsa ---------- */
+  /* ---------- Hero: hilo de ketchup ---------- */
+  // Un trazo fino y translúcido que pasa por detrás de la hamburguesa y se borra enseguida.
   const lienzo = $('[data-salsa]');
   if (lienzo && mouse && !reduce) {
     const ctx = lienzo.getContext('2d');
     const sec = lienzo.parentElement;
-    const nombre = $('[data-salsa-nombre]');
-    const SALSAS = [
-      { n: 'Ketchup', c: '#d7261e', b: '#ff6a52' },
-      { n: 'Mostaza', c: '#f2a900', b: '#ffe07a' },
-      { n: 'Barbacoa', c: '#5a2410', b: '#a65430' },
-    ];
-    let salsa = 0, dpr = 1, puntos = [], gotas = [], trazo = 0, ant = null, raf = 0;
+    const VIDA = 650, ANCHO = 3.2;
+    let dpr = 1, puntos = [], raf = 0;
     const medir = () => {
       dpr = Math.min(2, devicePixelRatio || 1);
       lienzo.width = sec.clientWidth * dpr; lienzo.height = sec.clientHeight * dpr;
     };
     medir(); addEventListener('resize', medir);
-    const VIDA = 1500;
-    sec.addEventListener('pointermove', (e) => {
-      const r = lienzo.getBoundingClientRect();
-      const p = { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now(), s: trazo, c: salsa };
-      if (ant && ant.s === trazo) {
-        const v = Math.hypot(p.x - ant.x, p.y - ant.y);
-        p.w = clamp(22 - v * .35, 7, 20);          // rápido = trazo fino, lento = grueso
-        // Donde el trazo es grueso, a veces se forma una gota que chorrea.
-        if (p.w > 13 && Math.random() < .07) gotas.push({ x: p.x, y: p.y, l: 0, v: 8 + Math.random() * 18, w: p.w * .45, t: p.t, c: salsa });
-      } else p.w = 12;
-      puntos.push(p); ant = p;
-      if (!raf) raf = requestAnimationFrame(dibujar);
-    });
-    sec.addEventListener('pointerleave', () => { trazo++; ant = null; });
-    sec.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) return;
-      salsa = (salsa + 1) % SALSAS.length; trazo++; ant = null;
-      if (nombre) nombre.textContent = SALSAS[salsa].n;
-    });
-    function dibujar() {
+    const dibujar = () => {
       const ahora = performance.now();
       puntos = puntos.filter((p) => ahora - p.t < VIDA);
-      gotas = gotas.filter((g) => ahora - g.t < VIDA + 600);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-      ctx.lineCap = ctx.lineJoin = 'round';
-      // Dos pasadas: la salsa y su brillo, más fino y corrido hacia arriba.
-      [0, 1].forEach((brillo) => {
-        for (let i = 1; i < puntos.length; i++) {
-          const a = puntos[i - 1], b = puntos[i];
-          if (a.s !== b.s) continue;
-          const vida = 1 - (ahora - b.t) / VIDA;
-          const S = SALSAS[b.c];
-          ctx.strokeStyle = brillo ? S.b : S.c;
-          ctx.globalAlpha = brillo ? vida * .6 : Math.min(1, vida * 1.6);
-          ctx.lineWidth = brillo ? b.w * .22 * vida : b.w * (.35 + vida * .65);
-          ctx.beginPath();
-          const o = brillo ? -b.w * .22 : 0;
-          ctx.moveTo(a.x - o * .3, a.y + o); ctx.lineTo(b.x - o * .3, b.y + o); ctx.stroke();
-        }
-      });
-      // Gotas: caen frenándose y se secan.
-      gotas.forEach((g) => {
-        const edad = (ahora - g.t) / 1000;
-        g.l = g.v * edad * (2.2 - Math.min(1.6, edad));
-        const vida = 1 - (ahora - g.t) / (VIDA + 600);
-        ctx.globalAlpha = Math.min(1, vida * 1.5);
-        ctx.strokeStyle = ctx.fillStyle = SALSAS[g.c].c;
-        ctx.lineWidth = g.w;
-        ctx.beginPath(); ctx.moveTo(g.x, g.y); ctx.lineTo(g.x, g.y + g.l); ctx.stroke();
-        ctx.beginPath(); ctx.arc(g.x, g.y + g.l, g.w * .75, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-      raf = puntos.length || gotas.length ? requestAnimationFrame(dibujar) : 0;
-      if (!raf) ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-    }
+      ctx.lineCap = 'round'; ctx.strokeStyle = '#e0301e'; ctx.globalAlpha = .38;
+      // Curva por los puntos medios: sin quiebres aunque el mouse vaya rápido.
+      for (let i = 2; i < puntos.length; i++) {
+        const [a, b, c] = [puntos[i - 2], puntos[i - 1], puntos[i]];
+        ctx.lineWidth = ANCHO * (1 - (ahora - b.t) / VIDA);
+        ctx.beginPath(); ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+        ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2); ctx.stroke();
+      }
+      raf = puntos.length ? requestAnimationFrame(dibujar) : 0;
+    };
+    sec.addEventListener('pointermove', (e) => {
+      const r = lienzo.getBoundingClientRect();
+      puntos.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+      if (!raf) raf = requestAnimationFrame(dibujar);
+    });
+    sec.addEventListener('pointerleave', () => { puntos = []; });
   }
 
   /* ---------- El armador ---------- */
+  // El scroll decide cuántas capas van puestas; cada una cae en tiempo real, con aceleración de
+  // gravedad, y frena en seco al apoyar. Nada rebota ni se estira.
   const armador = $('[data-armador]');
   const iniciarArmador = () => {
     if (!armador) return;
@@ -275,77 +219,90 @@
     gsap.registerPlugin(ScrollTrigger);
     // En el celular la barra del navegador aparece y desaparece al scrollear: que eso no re-mida la escena (saltos).
     ScrollTrigger.config({ ignoreMobileResize: true });
-    const pila = $('.bz-armador__escena .bz-pila', armador);
-    const cae = $$('.bz-cae', armador);
+    const capas = $$('.bz-cae', armador);
     const lineas = $$('[data-linea]', armador);
-    const datos = lineas.map((li) => ({
-      nombre: $('span', li).textContent,
-      precio: Number($('b', li).textContent.replace(/\D/g, '')),
-      kcal: Number($('small', li).textContent.replace(/\D/g, '')),
-    }));
-    const estado = $('[data-estado]', armador), total = $('[data-total]', armador);
-    const kcal = $('[data-kcal]', armador), cuenta = $('[data-cuenta]', armador), barra = $('[data-barra]', armador);
-    const ATERRIZA = .78;   // momento (dentro de cada paso de 1 s) en que la capa toca la pila
+    const cuenta = $('[data-cuenta]', armador);
+    const ALTURA = 820;     // desde dónde caen, en unidades del dibujo
+    const ENTRE = .12;      // segundos entre una capa y la siguiente si se scrollea rápido
+    let quiero = 0, puestas = 0, espera = false;
 
-    gsap.set(pila, { transformOrigin: '50% 100%' });
-    // Caída y giro en el <g>; el estirado (queso, salsa) y el temblor del palillo en su <use>,
-    // así cada uno tiene su propio origen y no se pisan.
-    gsap.set(cae, { transformOrigin: '50% 100%' });
-    const tl = gsap.timeline({ defaults: { ease: 'none' } });
-    cae.forEach((g, i) => {
-      const pesado = g.hasAttribute('data-peso');
-      const giro = (i % 2 ? 1 : -1) * (8 + (i * 7) % 18);
-      const hijo = g.firstElementChild;
-      if (g.hasAttribute('data-clava')) {
-        gsap.set(hijo, { transformOrigin: '50% 100%' });
-        tl.fromTo(g, { y: -700 }, { y: 0, duration: ATERRIZA, ease: 'power3.in' }, i)
-          .fromTo(hijo, { rotation: 9 }, { rotation: 0, duration: .5, ease: 'elastic.out(1.2, .35)' }, i + ATERRIZA);
-      } else {
-        tl.fromTo(g, { y: -900, x: giro * 3, rotation: giro }, { y: 0, x: 0, rotation: 0, duration: ATERRIZA, ease: pesado ? 'bounce.out' : 'back.out(1.5)' }, i);
-      }
-      // El cheddar se estira al derretirse sobre la carne.
-      if (g.hasAttribute('data-derrite') || g.hasAttribute('data-chorrea')) {
-        gsap.set(hijo, { transformOrigin: '50% 0%' });
-        tl.fromTo(hijo, { scaleY: g.hasAttribute('data-chorrea') ? .3 : .55 }, { scaleY: 1, duration: .35, ease: 'power2.out' }, i + ATERRIZA - .1);
-      }
-      // Lo pesado aplasta la pila un instante.
-      if (pesado) tl.to(pila, { scaleY: .955, scaleX: 1.02, duration: .07 }, i + ATERRIZA - .12).to(pila, { scaleY: 1, scaleX: 1, duration: .25, ease: 'back.out(3)' }, i + ATERRIZA - .05);
-    });
-    tl.to({}, { duration: .7 });   // la hamburguesa lista se queda un rato en pantalla
+    gsap.set(capas, { y: -ALTURA, autoAlpha: 0, transformOrigin: '50% 100%' });
 
-    let anterior = -1;
-    const actualizar = () => {
-      const t = tl.time();
-      let n = 0;
-      while (n < lineas.length && t >= n + ATERRIZA) n++;
-      const lista = t >= cae.length - 1 + ATERRIZA;
-      const paso = Math.min(cae.length - 1, Math.floor(t));
-      if (n !== anterior) {
-        lineas.forEach((li, i) => {
-          li.classList.toggle('is-on', i < n);
-          li.classList.toggle('is-nueva', i === n - 1 && !lista);
-          li.classList.toggle('is-ultima', i === Math.max(0, n - 1));
-        });
-        const suma = datos.slice(0, n).reduce((a, d) => ({ p: a.p + d.precio, k: a.k + d.kcal }), { p: 0, k: 0 });
-        total.textContent = plata(suma.p);
-        kcal.textContent = suma.k.toLocaleString('es-AR');
-        cuenta.textContent = n;
-        barra.style.transform = `scaleX(${n / lineas.length})`;
-        anterior = n;
-      }
-      armador.classList.toggle('is-lista', lista);
-      if (lista) estado.textContent = '¡Lista para salir!';
-      else if (t <= 0.02) estado.textContent = 'Esperando el pan…';
-      else estado.textContent = `${t - paso < ATERRIZA ? 'Cae' : 'Listo'}: ${paso < datos.length ? datos[paso].nombre.toLowerCase() : 'palillo'}`;
+    const sombra = (i, op) => { const s = capas[i] && $('.bz-sombra', capas[i]); if (s) gsap.to(s, { opacity: op, duration: .16, overwrite: 'auto' }); };
+    gsap.set($$('.bz-sombra', armador), { opacity: 0 });
+
+    const marcar = (n) => {
+      lineas.forEach((li, i) => { li.classList.toggle('is-on', i < n); li.classList.toggle('is-nueva', i === n - 1 && n < lineas.length); });
+      cuenta.textContent = Math.min(n, lineas.length);
+      armador.classList.toggle('is-lista', n >= capas.length);
     };
-    ScrollTrigger.create({ trigger: armador, start: 'top top', end: 'bottom bottom', scrub: .5, animation: tl, onUpdate: actualizar, onRefresh: actualizar });
-    tl.eventCallback('onUpdate', actualizar);
-    actualizar();
+    const soltar = (i) => {
+      const g = capas[i], pesada = g.hasAttribute('data-peso'), palillo = g.hasAttribute('data-clava');
+      const giro = palillo ? 0 : (i % 2 ? 1 : -1) * (pesada ? 1.2 : 2.4);
+      gsap.killTweensOf(g);
+      gsap.timeline()
+        .set(g, { autoAlpha: 1 })
+        .fromTo(g, { y: -ALTURA, rotation: giro }, { y: -3, rotation: giro * .35, duration: pesada ? .5 : .56, ease: 'power2.in' })
+        .add(() => { if (puestas > i) { marcar(i + 1); sombra(i - 1, 1); } })
+        // Asienta: el borde que quedó en el aire termina de apoyar.
+        .to(g, { y: 0, rotation: 0, duration: pesada ? .14 : .22, ease: 'power2.out' });
+      if (g.hasAttribute('data-derrite')) {   // el cheddar se afloja despacio sobre la carne caliente
+        gsap.fromTo(g.children, { scaleY: .9, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 1.4, delay: .56, ease: 'sine.out' });
+      }
+    };
+    const levantar = (i) => {
+      gsap.killTweensOf(capas[i]);
+      gsap.to(capas[i], { y: -140, autoAlpha: 0, duration: .24, ease: 'power1.in' });
+      sombra(i - 1, 0); marcar(i);
+    };
+    const avanzar = () => {
+      if (espera || puestas === quiero) return;
+      const baja = puestas < quiero;
+      if (baja) soltar(puestas++); else levantar(--puestas);
+      espera = true;
+      gsap.delayedCall(baja ? ENTRE : .05, () => { espera = false; avanzar(); });
+    };
+    const actualizar = (st) => { quiero = Math.min(capas.length, Math.ceil(st.progress * (capas.length + 1.5))); avanzar(); };
+    marcar(0);
+    // Empieza un poco antes de quedar fija: cuando la escena llena la pantalla el pan ya está apoyado.
+    ScrollTrigger.create({ trigger: armador, start: 'top 45%', end: 'bottom bottom', onUpdate: actualizar, onRefresh: actualizar });
     // Las medidas cambian cuando cargan las fuentes (Anton) y se parten los párrafos: se vuelve a medir.
     setTimeout(() => ScrollTrigger.refresh(), 120);
     if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
   };
   if (document.readyState === 'complete') iniciarArmador(); else addEventListener('load', iniciarArmador);
+
+  /* ---------- La barra de acompañamientos ---------- */
+  const barra = $('[data-barra]');
+  if (barra) {
+    const riel = $('.bz-barra__riel', barra), platos = $$('.bz-plato', riel), carteles = $$('.bz-barra__cartel span', barra);
+    const elegir = (i) => {
+      platos.forEach((p, j) => p.classList.toggle('is-elegido', j === i));
+      carteles.forEach((c, j) => { c.classList.toggle('is-on', j === i); c.classList.toggle('is-antes', j < i); });
+    };
+    elegir(0);
+    platos.forEach((p, i) => {
+      if (mouse) p.addEventListener('pointerenter', () => elegir(i));
+      p.addEventListener('focusin', () => elegir(i));
+    });
+    // Celular: la barra se recorre con el dedo y manda el plato que queda al centro.
+    let pide = 0;
+    riel.addEventListener('scroll', () => {
+      if (pide) return;
+      pide = requestAnimationFrame(() => {
+        pide = 0;
+        const c = riel.scrollLeft + riel.clientWidth / 2;
+        const d = platos.map((p) => Math.abs(p.offsetLeft + p.offsetWidth / 2 - c));
+        elegir(d.indexOf(Math.min(...d)));
+      });
+    }, { passive: true });
+    // Escritorio: llegan empujados por la barra, uno atrás del otro, y frenan en su lugar.
+    if (window.gsap && window.ScrollTrigger && !reduce && matchMedia('(min-width: 861px)').matches) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from($$('img', riel), { x: () => innerWidth, duration: 1.15, ease: 'power3.out', stagger: .13, clearProps: 'transform',
+        scrollTrigger: { trigger: riel, start: 'top 72%', once: true } });
+    }
+  }
 
   /* ---------- Parrilla: fichas con física ---------- */
   const parrilla = $('[data-parrilla]');
