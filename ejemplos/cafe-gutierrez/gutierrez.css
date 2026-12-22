@@ -166,7 +166,7 @@ body { background: var(--papel) var(--grano); }
 .gz-menu__head p { margin: 0; font: 500 .8rem/1.4 var(--sans); letter-spacing: .5em; text-transform: uppercase; }
 .gz-menu__cols { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
 @media (min-width: 860px) { .gz-menu__cols { grid-template-columns: 1fr 1fr; } }
-.gz-group { display: grid; gap: 1.1rem; }
+.gz-group { display: grid; gap: 1.1rem; align-content: start; scroll-margin-top: 6rem; }
 .gz-group > header { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-bottom: .7rem; border-bottom: 2px solid var(--vino); }
 .gz-group h2, .gz-group h3 { margin: 0; font: 700 clamp(1.7rem, 3vw, 2.3rem)/1 var(--slab); text-transform: uppercase; }
 .gz-group h2 small, .gz-group h3 small { display: block; margin-top: .35rem; font: 500 italic .9rem/1.2 var(--sans); text-transform: none; opacity: .8; }

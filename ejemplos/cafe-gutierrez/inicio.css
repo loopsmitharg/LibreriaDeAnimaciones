@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Café Gutiérrez · Inicio
+   Orden de cafetería grande: aviso, menú, barra fina fija, promo ancha, cuatro
+   tarjetas de a dos (con foto / ilustradas), tira de fotos y pie con columnas.
+   Piezas propias: pared de ladrillo y lámpara (gutierrez.js), barra de madera con
+   la G, métodos dibujados y el revoque roto que abre el pie.
+   ========================================================================== */
+.gz-inicio { --sub: 3.2rem; }
+.gz-inicio [id] { scroll-margin-top: calc(var(--sub) + 1.5rem); }
+.ini-boton { display: inline-block; padding: .95rem 1.7rem; border-radius: 999px; background: var(--vino); color: #f6efe4; font: 700 1.05rem/1 var(--slab); text-decoration: none; transition: background-color .25s ease, color .25s ease; }
+.ini-boton:hover { background: var(--vino-2); }
+.ini-boton--papel { padding: .6rem 1.2rem; background: var(--papel); color: var(--negro); font-size: 1rem; }
+.ini-boton--papel:hover { background: var(--madera); }
+
+/* ---------- Aviso ---------- */
+.ini-aviso { position: relative; display: flex; justify-content: center; padding: .8rem 3.4rem; background: var(--vino); color: #f6efe4; }
+.ini-aviso[hidden] { display: none; }
+.ini-aviso p { margin: 0; font: 400 1rem/1.35 var(--sans); text-align: center; }
+.ini-aviso a { font-weight: 600; text-underline-offset: .2em; }
+.ini-aviso button { position: absolute; right: .5rem; top: 50%; width: 2.75rem; height: 2.75rem; translate: 0 -50%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.ini-aviso svg { width: 1.3rem; margin: auto; display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- Menú: parte de la página, no flota ---------- */
+.gz-inicio .cf-nav, .gz-inicio .cf-nav.is-solid { position: relative; padding-block: 1.15rem; background: var(--papel); color: var(--ink); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.gz-inicio .cf-nav.is-hidden { transform: none; }
+.gz-inicio .cf-nav::before { display: none; }
+.gz-inicio .cf-nav .gz-logo { font-size: 1.75rem; text-shadow: none; }
+.gz-inicio .cf-nav .gz-logo .gz-g { width: 2.6rem; height: 2.6rem; color: var(--vino); }
+.gz-inicio .cf-nav__links { gap: 2.2rem; font: 700 1.15rem/1 var(--slab); }
+
+/* ---------- Barra fina ---------- */
+.ini-sub { position: sticky; z-index: 50; top: 0; display: flex; align-items: center; gap: 1.6rem; min-height: var(--sub); padding: .4rem clamp(1rem, 3vw, 2.5rem); background: var(--negro); color: #f3ece2; font: 400 1rem/1.35 var(--sans); }
+.ini-sub p { margin: 0 auto 0 0; }
+.ini-sub p a, .ini-sub__ig { text-underline-offset: .25em; text-decoration-color: var(--madera); }
+
+/* ---------- Promo ---------- */
+.ini-promo { position: relative; height: clamp(31rem, 70vh, 40rem); overflow: clip; overflow-clip-margin: 4rem; }
+.ini-promo__foto { position: absolute; z-index: 1; right: 0; top: 0; width: 64%; height: 100%; object-fit: cover; object-position: 50% 47%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+.gz-inicio .ini-promo .gz-lamp { left: 24%; height: 3.4rem; }
+.gz-inicio .ini-promo .gz-lamp i::after { height: 26rem; }
+.ini-promo__texto { position: absolute; z-index: 3; left: 24%; top: calc(50% + 2.4rem); width: min(38vw, 33rem); translate: -50% -50%; display: grid; justify-items: center; color: #f6efe4; text-align: center; }
+.ini-arco { display: block; width: 88%; overflow: visible; }
+.ini-arco text { fill: var(--madera); font: 700 37px var(--slab); letter-spacing: .05em; }
+.ini-promo h1 { margin: -.12em 0 .3em; font: 700 clamp(3.6rem, 8.2vw, 7.2rem)/.95 var(--slab); letter-spacing: -.03em; text-shadow: 0 3px 22px rgba(10, 6, 4, .6); }
+/* La barra: canto de madera clara con la G en el medio. */
+.ini-barra { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 1.25rem; box-shadow: 0 -8px 18px rgba(0, 0, 0, .35);
+  background: linear-gradient(rgba(255, 255, 255, .35) 0 2px, transparent 2px 80%, rgba(90, 55, 20, .35)), repeating-linear-gradient(90deg, #dcb47d 0 13rem, #cfa269 13rem 13.15rem, #e2bd89 13.15rem 21rem, #c99a60 21rem 21.1rem, #d8ae76 21.1rem 34rem); }
+.ini-barra span { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 5.2rem; height: 5.2rem; translate: -50% -50%; border-radius: 50%; background: var(--negro); color: #f3ece2; }
+.ini-barra .gz-g { width: 3rem; height: 3rem; }
+
+/* ---------- Tarjetas ---------- */
+.ini-tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3.5rem, 8vh, 5rem) clamp(1.5rem, 3vw, 2.4rem); width: min(74rem, 100% - 2.5rem); margin: 0 auto; padding: clamp(5rem, 11vh, 6.5rem) 0 clamp(4rem, 10vh, 6rem); }
+.ini-tarjeta { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ini-tarjeta__img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 1.4rem; object-fit: cover; object-position: 50% 62%; }
+.ini-tarjeta__img--bajo { object-position: 50% 66%; }
+.ini-tarjeta h2 { margin: 1.5rem 0 .7rem; color: var(--vino); font: 700 clamp(1.7rem, 2.6vw, 2.2rem)/1.1 var(--slab); letter-spacing: -.015em; text-wrap: balance; }
+.ini-tarjeta > p { max-width: 29rem; margin: 0 0 1.4rem; font: 400 1.1rem/1.6 var(--sans); text-wrap: pretty; }
+.ini-tarjeta > .ini-boton { margin-top: auto; }
+
+/* Filtrados: cartel de madera con los métodos dibujados y el precio en un círculo. */
+.ini-filtrados { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1rem, 2.2vw, 1.8rem); background: var(--madera); color: var(--negro); }
+.ini-filtrados__t { margin: 0; font: 700 clamp(2.4rem, 5.4vw, 4.5rem)/.9 var(--slab); letter-spacing: -.01em; text-transform: uppercase; color: var(--vino); }
+.ini-filtrados ul { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+.ini-filtrados li { position: relative; padding-right: 24%; display: grid; justify-items: center; font: 700 clamp(1rem, 1.7vw, 1.35rem)/1.2 var(--slab); }
+.ini-filtrados small { font: 400 .95rem/1.3 var(--sans); }
+.ini-filtrados .gz-method { width: 138%; margin: -14% 0 -2%; height: auto; aspect-ratio: 1; padding: 0; opacity: 1; }
+.ini-filtrados .ln { stroke: var(--negro); stroke-width: 3.6; }
+.ini-precio { position: absolute; right: 0; top: -12%; display: grid; place-items: center; width: clamp(3rem, 4.6vw, 3.9rem); aspect-ratio: 1; border-radius: 50%; background: var(--vino); color: #f6efe4; font: 700 clamp(.92rem, 1.3vw, 1.1rem)/1 var(--slab); }
+
+/* Sin puntitos sueltos antes de que el dibujo empiece a trazarse. */
+.gz-inicio [data-draw]:not(.is-drawn) .ln { stroke-linecap: butt; }
+
+/* Eventos: letras grandes y las dos copas. */
+.ini-eventos { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 1rem; padding: clamp(1rem, 2.4vw, 2rem); background: var(--vino); color: #f6efe4; text-align: left; }
+.ini-eventos p { margin: 0; font: 700 clamp(1.7rem, 3.3vw, 2.7rem)/1.02 var(--slab); }
+.ini-eventos strong { display: block; margin-left: -.04em; color: var(--madera); font-size: 2.05em; line-height: .92; letter-spacing: -.03em; }
+.ini-eventos svg { width: 100%; }
+.ini-eventos .ln { fill: none; stroke: #f6efe4; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Tira de fotos ---------- */
+/* Pisa 2px del pie para que no asome una línea oscura en la unión. */
+.ini-tira { position: relative; z-index: 1; background: var(--papel) var(--grano); padding-bottom: clamp(3rem, 7vh, 5rem); }
+.ini-tira h2 { width: min(74rem, 100% - 2.5rem); margin: 0 auto 1.4rem; color: var(--vino); font: 700 clamp(2.2rem, 4.4vw, 3.4rem)/1 var(--slab); letter-spacing: -.02em; }
+.ini-tira__riel { display: flex; gap: .8rem; overflow-x: auto; overscroll-behavior-x: contain; padding-inline: max(1.25rem, calc((100% - 74rem) / 2)); scrollbar-width: none; cursor: grab; }
+.ini-tira__riel::-webkit-scrollbar { display: none; }
+.ini-tira__riel.is-arrastre { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.ini-tira__riel img { flex: none; width: auto; max-width: none; height: clamp(20rem, 52vh, 27rem); }
+
+/* ---------- Pie: ladrillo detrás del revoque ---------- */
+.gz .ini-pie { position: relative; margin-top: -2px; border: 0; padding-top: 12.5rem; overflow: hidden; color: #f6efe4; }
+.ini-pie::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgba(18, 12, 9, .5); }
+.ini-revoque { position: absolute; z-index: 2; left: 50%; top: -1px; width: max(100%, 1440px); translate: -50% 0; }
+.ini-revoque--papel { aspect-ratio: 1440 / 140; background: var(--papel) var(--grano); clip-path: url(#corte); }
+.ini-pie__cols { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2.5rem; width: min(66rem, 100% - 2.5rem); margin: 0 auto; }
+.ini-pie__cols > * { display: grid; align-content: start; justify-items: start; gap: .15rem; }
+.ini-pie h2 { margin: 0 0 .6rem; color: var(--madera); font: 700 1.6rem/1.1 var(--slab); }
+.ini-pie__cols a { padding: .4rem 0; font: 500 1.08rem/1.35 var(--sans); text-decoration: none; }
+.ini-pie a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.ini-pie__ig { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: .8rem; width: fit-content; margin: 4rem auto; font: 700 clamp(1.7rem, 3.4vw, 2.6rem)/1 var(--slab); text-decoration: none; }
+.ini-pie__ig svg { width: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ini-pie__base { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; padding: 1.3rem max(1.25rem, calc((100% - 74rem) / 2)); background: var(--negro); font: 400 .98rem/1.4 var(--sans); }
+
+/* ---------- Tableta y teléfono ---------- */
+@media (max-width: 900px) { .ini-sub__ig { display: none; } }
+@media (max-width: 760px) {
+  .gz-inicio { --sub: 4rem; }
+  /* En el teléfono lo que queda fijo es el menú; la barra fina pasa a ser la línea de direcciones. */
+  .gz-inicio .cf-nav, .gz-inicio .cf-nav.is-solid { position: sticky; top: 0; padding: .7rem 1rem; }
+  .gz-inicio .cf-nav.is-open, .gz-inicio .cf-nav.is-open.is-solid { background: transparent; color: #f3ece2; }
+  .gz-inicio .cf-nav .gz-logo { font-size: 1.45rem; }
+  .gz-inicio .cf-nav .gz-logo .gz-g { width: 2.1rem; height: 2.1rem; }
+  .gz-inicio .cf-nav.is-open .gz-logo .gz-g { color: inherit; }
+  .ini-sub { position: static; justify-content: center; padding: .75rem 1.25rem; text-align: center; }
+  .ini-sub p { margin: 0; }
+  .ini-sub .ini-boton { display: none; }
+  .ini-promo { display: flex; flex-direction: column; height: auto; }
+  .ini-promo__texto { position: relative; left: auto; top: auto; translate: none; width: min(22rem, 100% - 2.5rem); margin: 8rem auto 1.2rem; }
+  .gz-inicio .ini-promo .gz-lamp { left: 50%; }
+  .ini-promo h1 { font-size: clamp(3.8rem, 20.5vw, 5.2rem); }
+  .ini-promo__foto { position: relative; order: 2; width: 100%; height: auto; aspect-ratio: 1 / 1; object-position: 50% 55%;
+    -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
+  .ini-barra span { width: 4.4rem; height: 4.4rem; } .ini-barra .gz-g { width: 2.5rem; height: 2.5rem; }
+  .ini-tarjetas { grid-template-columns: minmax(0, 1fr); }
+  .ini-filtrados, .ini-eventos { aspect-ratio: auto; min-height: 15.5rem; }
+  .ini-filtrados__t { font-size: 3rem; margin-bottom: 1.4rem; }
+  .ini-filtrados .gz-method { margin-bottom: 0; }
+  .ini-tira__riel img { height: 21rem; }
+  .ini-revoque { width: 900px; }
+  .gz .ini-pie { padding-top: 8.5rem; }
+  .ini-pie__cols { grid-template-columns: 1fr 1fr; gap: 2.4rem 1.5rem; }
+  .ini-pie__cols > :first-child { grid-column: 1 / -1; }
+}

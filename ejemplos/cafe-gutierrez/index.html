@@ -11,18 +11,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="../../assets/css/fonts.css" />
   <link rel="stylesheet" href="../../assets/css/shell.css" />
-  <link rel="stylesheet" href="../../animaciones/coffee-3d/styles/scene.css" />
   <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
   <link rel="stylesheet" href="gutierrez.css" />
+  <link rel="stylesheet" href="inicio.css" />
   <script>document.documentElement.classList.add('cf-js', 'gz-js');</script>
-  <script defer src="../../assets/vendor/gsap.min.js"></script>
-  <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
   <script defer src="gutierrez.js"></script>
-  <script type="importmap">{"imports":{"three":"../../assets/vendor/three/build/three.module.js","three/addons/":"../../assets/vendor/three/jsm/","cannon-es":"../../assets/vendor/cannon-es/cannon-es.js"}}</script>
-  <script type="module" src="../../animaciones/cafeteria-ejemplo/shared/scenes.js"></script>
+  <script defer src="inicio.js"></script>
 </head>
-<body class="gz">
+<body class="gz gz-inicio">
+  <!-- Aviso: se puede cerrar (vuelve en la próxima visita) -->
+  <div class="ini-aviso" data-aviso>
+    <p><a href="menu.html#vinos">Vinos por copa en promo</a>, todos los días desde las 19 h</p>
+    <button type="button" data-cerrar aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
   <header class="cf-nav" data-nav>
     <a class="gz-logo" href="#inicio"><svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg>Gutiérrez</a>
     <nav class="cf-nav__links" aria-label="Principal">
@@ -31,7 +33,6 @@
       <a href="#eventos">Eventos</a>
       <a href="sedes.html">Sedes</a>
     </nav>
-    <a class="cf-nav__cta" href="sedes.html">Cómo llegar</a>
     <button class="cf-burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span><b class="cf-sr">Abrir menú</b></button>
   </header>
   <div class="cf-drawer" id="menu-movil" data-drawer>
@@ -46,146 +47,114 @@
     </div>
   </div>
 
+  <!-- Barra fina: en la compu queda fija al bajar -->
+  <div class="ini-sub">
+    <p>Dos barras en Recoleta: <a href="https://www.google.com/maps/search/?api=1&amp;query=Juan+Mar%C3%ADa+Guti%C3%A9rrez+2637,+Recoleta,+CABA" target="_blank" rel="noopener">J. M. Gutiérrez 2637</a> y <a href="https://www.google.com/maps/search/?api=1&amp;query=Uruguay+917,+Recoleta,+CABA" target="_blank" rel="noopener">Uruguay 917</a></p>
+    <a class="ini-sub__ig" href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Instagram</a>
+    <a class="ini-boton ini-boton--papel" href="menu.html">Ver el menú</a>
+  </div>
+
   <main id="inicio">
-    <!-- Hero: ladrillo visto + lámpara colgante + granos 3D (Coffee Product Hero) alrededor de la G -->
-    <section class="cf-hero gz-brick">
+    <!-- Promo: la pared de ladrillo con la lámpara, que se funde con la foto del salón; abajo, la barra de madera -->
+    <section class="ini-promo gz-brick">
+      <img class="ini-promo__foto" src="img/salon-hd.jpg" alt="El salón de Café Gutiérrez: pared de ladrillo, lámparas negras, la barra de madera con el molino y una bicicleta" width="1440" height="1800" />
       <span class="gz-lamp" aria-hidden="true"><i></i></span>
-      <div class="cf-hero__fallback">
-        <span class="cf-kicker">Café de especialidad · Recoleta</span>
-        <h1>Café Gutiérrez</h1>
+      <div class="ini-promo__texto">
+        <svg class="ini-arco" viewBox="0 0 520 118" role="img" aria-label="Café de especialidad"><defs><path id="ini-arco-p" d="M14 112Q260 8 506 112"/></defs><text><textPath href="#ini-arco-p" startOffset="50%" text-anchor="middle">CAFÉ DE ESPECIALIDAD</textPath></text></svg>
+        <h1><span class="cf-sr">Café </span>Gutiérrez</h1>
+        <a class="ini-boton" href="menu.html">Ver el menú</a>
       </div>
-      <div data-c3="hero" data-roast="medium" data-rig="side" data-fit="frame" style="position:absolute;inset:0">
-        <template data-c3-html>
-          <svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg>
-          <small>Café de especialidad · Recoleta</small>
-          <h1>Café Gutiérrez</h1>
-          <p>Filtrados, espresso, platitos y vinos. De día, una barra de café; de noche, ciclos de música y arte.</p>
-          <a href="menu.html">Ver el menú</a>
-        </template>
-      </div>
-      <span class="cf-scroll-cue">Bajá</span>
+      <div class="ini-barra" aria-hidden="true"><span><svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg></span></div>
     </section>
 
-    <section class="cf-overview">
-      <span class="cf-kicker">La casa</span>
-      <p class="cf-overview__text" data-lines>Ladrillo, una barra larga de madera y la pava siempre caliente. En Gutiérrez el café se prepara a la vista y se toma sin apuro, en Recoleta.</p>
-    </section>
+    <!-- Tarjetas de a dos: arriba con foto, abajo ilustradas -->
+    <div class="ini-tarjetas">
+      <section class="ini-tarjeta">
+        <img class="ini-tarjeta__img" src="img/coctel-tostado.jpg" alt="Cóctel rojo con hielo y lima; detrás, un tostado con huevo frito" loading="lazy" width="512" height="640" />
+        <h2>A la noche, otra carta</h2>
+        <p>Platitos, pizzas, vinos por copa y cócteles, desde las 19 h.</p>
+        <a class="ini-boton" href="menu.html">Ver la carta</a>
+      </section>
+      <section class="ini-tarjeta">
+        <img class="ini-tarjeta__img ini-tarjeta__img--bajo" src="img/crumble-helado.jpg" alt="Porción de crumble con helado y caramelo, con un cortado detrás" loading="lazy" width="512" height="640" />
+        <h2>Crumble con helado</h2>
+        <p>Con caramelo y un cortado al lado. El resto de la vitrina cambia: miralo en Instagram.</p>
+        <a class="ini-boton" href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Qué hay hoy</a>
+      </section>
 
-    <!-- Portada con clip-path: foto del salón (de su Instagram, 1440 px) -->
-    <section class="cf-frame-wrap" aria-label="El salón">
-      <div class="cf-frame" data-frame>
-        <div class="cf-frame__media" data-frame-media><img src="img/salon-hd.jpg" alt="Salón de Café Gutiérrez: ladrillo visto, lámparas negras colgantes, entrepiso de hierro, mesas redondas de madera y una bicicleta" loading="lazy" width="1440" height="1800" /></div>
-        <span class="cf-frame__label">El salón</span>
-      </div>
-    </section>
-
-    <!-- Café: tarjetas-acordeón del Scroll de agencia (precios de su carta) -->
-    <section class="cf-features" id="cafe" aria-labelledby="t-cafe">
-      <h2 class="cf-features__title" id="t-cafe" data-words>Café de especialidad</h2>
-      <ol class="cf-items" data-items>
-        <li class="cf-item is-open" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg" aria-hidden="true" data-item-bg><svg class="gz-method" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" data-draw><path class="ln" pathLength="1" d="M40 62H160L124 116H76Z"/><path class="ln" pathLength="1" d="M58 76L86 112M100 66V114M142 76L114 112"/><path class="ln" pathLength="1" d="M160 72q26 0 26 19q0 15 -32 17"/><path class="ln" pathLength="1" d="M74 118L68 184H132L126 118"/><path class="ln" pathLength="1" d="M100 126v8M100 144v6"/></svg></span>
-          <div class="cf-item__head"><h3>V60 · 600 ml</h3><span class="cf-item__num">$7000</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>El filtrado más limpio de la barra. Alcanza para dos tazas y deja ver todo lo que tiene el grano.</p>
-          </div></div>
-        </li>
-        <li class="cf-item" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg" aria-hidden="true" data-item-bg><svg class="gz-method" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" data-draw><path class="ln" pathLength="1" d="M62 26H138L111 94Q130 132 142 186H58Q70 132 89 94Z"/><path class="ln" pathLength="1" d="M85 86H115L120 112H80Z"/><path class="ln" pathLength="1" d="M100 112l-9 26M100 112l9 26"/><path class="ln" pathLength="1" d="M70 168Q100 160 130 168"/></svg></span>
-          <div class="cf-item__head"><h3>Chemex · 700 ml</h3><span class="cf-item__num">$7000</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Filtro grueso, cuerpo liviano y una jarra entera para compartir en la mesa.</p>
-          </div></div>
-        </li>
-        <li class="cf-item" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg" aria-hidden="true" data-item-bg><svg class="gz-method" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" data-draw><path class="ln" pathLength="1" d="M80 22H120V52H80Z"/><path class="ln" pathLength="1" d="M70 48H130V150H70Z"/><path class="ln" pathLength="1" d="M70 150Q100 162 130 150"/><path class="ln" pathLength="1" d="M84 70H116M84 90H116M84 110H116"/><path class="ln" pathLength="1" d="M62 162H138L132 194H68Z"/></svg></span>
-          <div class="cf-item__head"><h3>Aeropress · 400 ml</h3><span class="cf-item__num">$7000</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Presión suave y una taza con más cuerpo. Para quien quiere algo entre el filtrado y el espresso.</p>
-          </div></div>
-        </li>
-        <li class="cf-item" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg" aria-hidden="true" data-item-bg><svg class="gz-method" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" data-draw><path class="ln" pathLength="1" d="M54 106H146Q142 164 100 168Q58 164 54 106Z"/><path class="ln" pathLength="1" d="M146 118q28 0 24 24q-4 18 -28 15"/><path class="ln" pathLength="1" d="M30 182H170"/><path class="ln" pathLength="1" d="M84 92c-10 -14 10 -22 0 -38M104 92c-10 -14 10 -22 0 -38M124 92c-10 -14 10 -22 0 -38"/></svg></span>
-          <div class="cf-item__head"><h3>Barra de espresso</h3><span class="cf-item__num">Todo el día</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Espresso, cortado y con leche, con el café de la semana. Preguntá en la barra qué origen está hoy.</p>
-            <a class="cf-more" href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Ver novedades <span aria-hidden="true">→</span></a>
-          </div></div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- La casa en fotos: de su Instagram (@cafe_gutierrez) -->
-    <section class="gz-fotos" aria-labelledby="t-fotos">
-      <div class="gz-fotos__inner">
-        <div class="gz-fotos__head">
-          <span class="cf-kicker">Desde la barra</span>
-          <h2 id="t-fotos" data-words>La casa, en fotos</h2>
-          <a class="cf-more" href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">@cafe_gutierrez <span aria-hidden="true">→</span></a>
+      <section class="ini-tarjeta" id="cafe">
+        <div class="ini-tarjeta__img ini-filtrados">
+          <p class="ini-filtrados__t">Filtrados</p>
+          <ul>
+              <li><svg aria-hidden="true" class="gz-method" viewBox="0 0 200 200" data-draw><path class="ln" pathLength="1" d="M40 62H160L124 116H76Z"/><path class="ln" pathLength="1" d="M58 76L86 112M100 66V114M142 76L114 112"/><path class="ln" pathLength="1" d="M160 72q26 0 26 19q0 15 -32 17"/><path class="ln" pathLength="1" d="M74 118L68 184H132L126 118"/><path class="ln" pathLength="1" d="M100 126v8M100 144v6"/></svg><b class="ini-precio">$7000</b><span>V60</span><small>600 ml</small></li>
+              <li><svg aria-hidden="true" class="gz-method" viewBox="0 0 200 200" data-draw><path class="ln" pathLength="1" d="M62 26H138L111 94Q130 132 142 186H58Q70 132 89 94Z"/><path class="ln" pathLength="1" d="M85 86H115L120 112H80Z"/><path class="ln" pathLength="1" d="M100 112l-9 26M100 112l9 26"/><path class="ln" pathLength="1" d="M70 168Q100 160 130 168"/></svg><b class="ini-precio">$7000</b><span>Chemex</span><small>700 ml</small></li>
+              <li><svg aria-hidden="true" class="gz-method" viewBox="0 0 200 200" data-draw><path class="ln" pathLength="1" d="M80 22H120V52H80Z"/><path class="ln" pathLength="1" d="M70 48H130V150H70Z"/><path class="ln" pathLength="1" d="M70 150Q100 162 130 150"/><path class="ln" pathLength="1" d="M84 70H116M84 90H116M84 110H116"/><path class="ln" pathLength="1" d="M62 162H138L132 194H68Z"/></svg><b class="ini-precio">$7000</b><span>Aeropress</span><small>400 ml</small></li>
+          </ul>
         </div>
-        <div class="gz-fotos__grid" data-fotos>
-          <figure><img src="img/barra-filtrados.jpg" alt="Barra de madera clara con molino, Chemex y pava; atrás, la barista y la pared de azulejos negros" loading="lazy" width="512" height="640" /><figcaption>La barra</figcaption></figure>
-          <figure><img src="img/v60-vertido.jpg" alt="Vertido de agua sobre un filtro V60 con café molido, sobre una balanza" loading="lazy" width="361" height="640" /><figcaption>V60</figcaption></figure>
-          <figure><img src="img/molino-metodos.jpg" alt="Molino con granos, Aeropress, Chemex y pava cuello de cisne sobre la barra" loading="lazy" width="512" height="640" /><figcaption>Los métodos</figcaption></figure>
-          <figure><img src="img/salon-bici.jpg" alt="Salón con ladrillo visto, lámparas colgantes, mesas redondas y una bicicleta" loading="lazy" width="512" height="640" /><figcaption>El salón</figcaption></figure>
-          <figure><img src="img/cocina-crumble.jpg" alt="Cocinera con delantal blanco mostrando una porción de crumble con helado" loading="lazy" width="512" height="640" /><figcaption>La cocina</figcaption></figure>
-          <figure><img src="img/vitrina-salon.jpg" alt="Barra larga con la vitrina de pastelería y el salón hacia la vereda" loading="lazy" width="512" height="640" /><figcaption>La vitrina</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Eventos: cinta que corre + dibujo de línea -->
-    <section class="gz-events" id="eventos" aria-labelledby="t-eventos">
-      <div class="gz-marquee" aria-hidden="true">
-        <span>Música <i>+</i> Café <i>+</i> Vinos <i>+</i> Arte <i>+</i></span><span>Música <i>+</i> Café <i>+</i> Vinos <i>+</i> Arte <i>+</i></span>
-      </div>
-      <div class="gz-marquee gz-marquee--rev" aria-hidden="true">
-        <span>Ciclos <i>·</i> Recoleta <i>·</i> De noche <i>·</i></span><span>Ciclos <i>·</i> Recoleta <i>·</i> De noche <i>·</i></span>
-      </div>
-      <div class="gz-events__body">
-        <div>
-          <span class="cf-kicker">Eventos</span>
-          <h2 class="cf-sr" id="t-eventos">Ciclos de música, café, vinos y arte</h2>
-          <p class="cf-fade">Cuando cae el sol, la barra cambia de ritmo: ciclos de música en vivo, muestras de arte, vinos por copa y platitos para compartir. Las fechas se anuncian en el destacado <em>Eventos</em> de Instagram.</p>
-          <a class="cf-btn cf-fade" href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Ver la agenda <span aria-hidden="true">→</span></a>
-        </div>
-        <svg viewBox="0 0 300 260" data-draw aria-hidden="true">
+        <h2>Tres métodos, un mismo precio</h2>
+        <p>Se preparan a la vista, con el café de la semana. Preguntá en la barra qué origen está hoy. También hay espresso, todo el día.</p>
+        <a class="ini-boton" href="sedes.html">Dónde tomarlo</a>
+      </section>
+      <section class="ini-tarjeta" id="eventos">
+        <div class="ini-tarjeta__img ini-eventos">
+          <p>Música,<br />arte y<strong>vinos</strong></p>
+          <svg viewBox="0 0 300 260" data-draw aria-hidden="true">
           <g transform="rotate(-14 110 140)"><path class="ln" pathLength="1" d="M88 40H132Q138 96 110 108Q82 96 88 40Z"/><path class="ln" pathLength="1" d="M90 70H130"/><path class="ln" pathLength="1" d="M110 108V190M86 196H134"/></g>
           <g transform="rotate(14 190 140)"><path class="ln" pathLength="1" d="M168 40H212Q218 96 190 108Q162 96 168 40Z"/><path class="ln" pathLength="1" d="M170 70H210"/><path class="ln" pathLength="1" d="M190 108V190M166 196H214"/></g>
           <path class="ln" pathLength="1" d="M150 30l5 -12l5 12l-5 12zM40 60v34M40 94a9 7 0 1 1 -1 -1M40 60l20 -6v32M60 86a9 7 0 1 1 -1 -1M248 70l4 -9l4 9l-4 9zM262 120l3 -7l3 7l-3 7z"/>
         </svg>
-      </div>
-    </section>
+        </div>
+        <h2>Eventos en el café</h2>
+        <p>Ciclos de música en vivo y muestras de arte. Las fechas se anuncian en el destacado <em>Eventos</em> de Instagram.</p>
+        <a class="ini-boton" href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Ver la agenda</a>
+      </section>
+    </div>
 
-    <!-- Puertas a las otras páginas -->
-    <section class="gz-puertas" aria-label="Seguí recorriendo">
-      <a class="gz-puerta" href="menu.html">
-        <img src="img/coctel-tostado.jpg" alt="" loading="lazy" width="512" height="640" />
-        <small>Desde las 19 h</small>
-        <h2>Menú de eventos</h2>
-        <p>Platitos, pizzas, vinos por copa y cócteles.</p>
-        <span class="cf-more">Ver el menú <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="gz-puerta gz-puerta--b" href="sedes.html">
-        <img src="img/salon-bici.jpg" alt="" loading="lazy" width="512" height="640" />
-        <small>Recoleta</small>
-        <h2>Dos barras</h2>
-        <p>J. M. Gutiérrez 2637 y Uruguay 917.</p>
-        <span class="cf-more">Ver las sedes <span aria-hidden="true">→</span></span>
-      </a>
+    <!-- La casa en fotos: tira que se arrastra -->
+    <section class="ini-tira" aria-labelledby="t-casa">
+      <h2 id="t-casa">La casa</h2>
+      <div class="ini-tira__riel" data-riel tabindex="0" role="group" aria-label="Fotos del local">
+          <img src="img/barra-filtrados.jpg" alt="Barra de madera clara con molino, Chemex y pava; atrás, la barista y la pared de azulejos negros" loading="lazy" width="512" height="640" />
+          <img src="img/cocina-crumble.jpg" alt="Cocinera con delantal blanco mostrando una porción de crumble con helado" loading="lazy" width="512" height="640" />
+          <img src="img/v60-vertido.jpg" alt="Agua que cae sobre un filtro V60 con café molido, sobre una balanza" loading="lazy" width="361" height="640" />
+          <img src="img/vitrina-salon.jpg" alt="Barra larga con la vitrina de pastelería y el salón hacia la vereda" loading="lazy" width="512" height="640" />
+          <img src="img/molino-metodos.jpg" alt="Molino con granos, Aeropress, Chemex y pava cuello de cisne sobre la barra" loading="lazy" width="512" height="640" />
+          <img src="img/revuelto-palta.jpg" alt="Huevos revueltos con tomates, palta y pan tostado, con un latte al costado" loading="lazy" width="512" height="640" />
+      </div>
     </section>
   </main>
 
-  <footer class="cf-footer">
-    <div class="cf-footer__inner">
-      <span class="gz-logo"><svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg>Café Gutiérrez</span>
-      <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="#eventos">Eventos</a><a href="sedes.html">Sedes</a></nav>
-      <span>© 2026 Café Gutiérrez</span>
+  <!-- Pie: el revoque se corta y deja ver el ladrillo, como en la pared del salón -->
+  <footer class="ini-pie gz-brick">
+    <svg class="ini-revoque" viewBox="0 0 1440 140" aria-hidden="true"><defs><clipPath id="corte" clipPathUnits="objectBoundingBox"><path transform="scale(0.00069444 0.00714286)" d="M-10 -4L-10 94L8 95L30 88L41 92L53 88L71 86L85 87L94 93L111 92L120 85L143 91L153 91L178 85L197 84L217 83L240 78L254 80L279 76L285 84L306 77L313 81L337 79L342 78L361 84L375 81L395 86L420 78L435 82L460 80L483 88L503 86L528 89L535 84L554 85L574 89L584 89L601 83L619 84L624 86L642 84L653 84L659 79L669 82L689 77L713 76L737 72L747 71L752 64L772 66L790 55L802 56L811 56L822 51L841 48L864 44L871 37L891 42L904 37L914 32L931 31L946 32L966 23L981 30L997 21L1010 22L1018 22L1025 19L1039 23L1047 28L1054 24L1064 23L1082 20L1095 21L1101 30L1114 31L1133 24L1147 29L1159 33L1183 29L1198 38L1212 36L1229 37L1249 43L1256 45L1264 41L1288 45L1312 46L1321 52L1345 51L1363 56L1385 51L1396 55L1420 52L1430 52L1448 50L1460 -4Z"/></clipPath></defs><path fill="#9c9184" d="M-10 12L-10 95L13 98L22 105L35 98L58 104L67 101L91 95L115 103L124 96L139 98L145 102L155 101L179 100L201 97L209 90L216 85L237 89L259 96L282 87L298 87L311 88L321 83L327 87L346 83L364 92L385 86L407 88L432 98L444 99L455 91L471 94L496 97L513 93L535 97L542 96L562 100L584 92L608 99L629 87L654 84L676 81L692 81L701 79L721 82L736 77L742 75L766 65L781 72L807 57L831 56L848 56L865 45L891 48L911 50L918 38L940 43L952 34L974 35L987 40L999 31L1024 28L1040 30L1052 38L1071 37L1076 34L1084 31L1093 32L1105 42L1120 34L1130 41L1154 39L1166 40L1191 43L1214 48L1230 42L1239 52L1259 49L1275 49L1282 57L1298 51L1323 51L1341 55L1352 66L1367 57L1383 61L1390 65L1402 61L1424 60L1433 66L1452 65L1460 12Z"/></svg>
+    <div class="ini-revoque ini-revoque--papel" aria-hidden="true"></div>
+    <div class="ini-pie__cols">
+      <div>
+        <h2>Sedes</h2>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Juan+Mar%C3%ADa+Guti%C3%A9rrez+2637,+Recoleta,+CABA" target="_blank" rel="noopener">Juan María Gutiérrez 2637</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Uruguay+917,+Recoleta,+CABA" target="_blank" rel="noopener">Uruguay 917</a>
+        <a href="sedes.html">Ver las dos barras</a>
+      </div>
+      <nav aria-label="Carta">
+        <h2>Carta de eventos</h2>
+        <a href="menu.html#platitos">Platitos</a>
+        <a href="menu.html#vinos">Vinos por copa</a>
+        <a href="menu.html#pizzas">Pizzas</a>
+        <a href="menu.html#cocteles">Cócteles</a>
+      </nav>
+      <nav aria-label="Pie">
+        <h2>El café</h2>
+        <a href="#cafe">Filtrados</a>
+        <a href="#eventos">Eventos</a>
+        <a href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Horarios en Instagram</a>
+        <a href="https://linktr.ee/cafe_gutierrez" target="_blank" rel="noopener">Todos los links</a>
+      </nav>
     </div>
+    <a class="ini-pie__ig" href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>
+      @cafe_gutierrez
+    </a>
+    <div class="ini-pie__base"><span>© 2026 Café Gutiérrez</span><a href="#inicio">Volver arriba</a></div>
   </footer>
 
 </body>
