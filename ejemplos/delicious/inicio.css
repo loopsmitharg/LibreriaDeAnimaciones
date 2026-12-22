@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Delicious · Inicio
+   Recorrido de confitería de barrio: portada partida (marca | foto), carrusel de
+   productos, título que queda pegado al menú, franja con foto, la casa
+   y encargos. Usa los colores, letras y piezas de delicious.css.
+   ========================================================================== */
+.dl-inicio { --nav: 4.8rem; --r: .3rem; }
+.dl-inicio [id] { scroll-margin-top: calc(var(--nav) + 3.4rem); }
+.dl-inicio .cf-btn { display: inline-block; padding: 1rem 1.9rem; border-radius: 999px; background: var(--mostaza); color: var(--tinta); font: 600 1rem/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: background-color .25s ease; }
+.dl-inicio .cf-btn:hover { background: #ecbd5c; }
+
+/* ---------- Barra: siempre a la vista; arriba de todo, solo cubre la mitad de la foto ---------- */
+.dl-inicio .cf-nav.is-hidden { transform: none; }
+@media (min-width: 761px) {
+  .dl-inicio .cf-nav { min-height: var(--nav); background: var(--crema); color: var(--tinta); }
+  .dl-inicio .cf-nav.is-solid { background: var(--crema); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .dl-inicio .cf-nav::before { display: none; }
+  .dl-inicio .cf-nav__cta { background: var(--frambuesa); color: #fbf6ec; }
+}
+@media (min-width: 1080px) {
+  .dl-inicio .cf-nav:not(.is-solid) { left: 50%; }
+  .dl-inicio .cf-nav:not(.is-solid) .dl-logo { display: none; }
+}
+@media (max-width: 760px) { .dl-inicio { --nav: 4.1rem; } }
+
+/* ---------- Portada partida ---------- */
+.ini-portada { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: max(100svh, 46rem); --zoc: clamp(2.6rem, 5vw, 3.6rem); }
+.ini-marca { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3.5rem 1.5rem calc(var(--zoc) + 2.5rem); overflow: hidden; color: #fbf6ec; text-align: center; }
+/* Empapelado a rayas, tono sobre tono. */
+.dl .ini-marca { background-image: repeating-linear-gradient(90deg, rgba(251, 246, 236, .075) 0 2.6rem, transparent 2.6rem 5.2rem), radial-gradient(80% 60% at 50% 35%, rgba(255, 230, 170, .16), transparent 70%); background-size: auto; background-position: 50% 0; }
+.dl-inicio .dl-sello { margin: 2rem 0 3.2rem; }
+.dl-inicio .ini-marca h1.dl-logo { margin: 0; width: clamp(11rem, 19vw, 15.5rem); height: clamp(11rem, 19vw, 15.5rem); font-size: clamp(2rem, 3.4vw, 2.85rem); }
+.ini-lema { margin: 0 0 1.4rem; font: 500 italic clamp(2rem, 3.2vw, 2.9rem)/1.05 var(--italica); letter-spacing: -.01em; }
+.ini-datos { display: grid; gap: .3rem; margin: 0 0 1.9rem; font: 400 1.08rem/1.45 var(--sans); }
+.ini-datos a { font-weight: 600; text-underline-offset: .25em; text-decoration-color: var(--mostaza); }
+.ini-datos span:last-child { color: rgba(251, 246, 236, .75); }
+/* Platos de la pared del local (recortados de su foto). */
+.ini-plato { position: absolute; width: clamp(4.6rem, 8vw, 7rem); height: auto; filter: drop-shadow(0 10px 9px rgba(0, 0, 0, .4)); }
+.ini-plato--a { left: 7%; top: 13%; }
+.ini-plato--b { right: 7%; top: 9%; }
+.ini-plato--c { right: 5%; top: calc(9% + clamp(5.4rem, 9.4vw, 8.2rem)); }
+
+.ini-fotos { position: relative; overflow: hidden; background: var(--verde-2); }
+.ini-fotos > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; opacity: 0; transition: opacity 1.2s ease; }
+.ini-fotos > img.is-on { opacity: 1; }
+/* Arrastre: la foto actual y la vecina siguen al dedo; el scroll vertical queda libre. */
+.ini-fotos { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.ini-fotos.is-arrastre { cursor: grabbing; }
+.ini-fotos.is-arrastre > img { transition: none; }
+.ini-fotos.is-soltada > img { transition: transform .38s cubic-bezier(.22, 1, .36, 1); }
+.ini-fotos__puntos { position: absolute; right: 1.2rem; bottom: calc(var(--zoc) + .8rem); display: flex; }
+.ini-fotos__puntos[hidden] { display: none; }
+.ini-fotos__puntos button { width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.ini-fotos__puntos button::before { content: ""; display: block; width: .7rem; height: .7rem; margin: auto; border: 2px solid #fbf6ec; border-radius: 50%; box-shadow: 0 0 6px rgba(0, 0, 0, .4); }
+.ini-fotos__puntos button[aria-pressed="true"]::before { background: #fbf6ec; }
+
+/* ---------- Carrusel de productos ---------- */
+.ini-prods { position: relative; padding: clamp(3rem, 8vh, 4.5rem) clamp(1.25rem, 5vw, 4.5rem); background: var(--crema-2); }
+.ini-prods__riel { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4rem) / 3); gap: 2rem; max-width: 84rem; margin: 0 auto; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.ini-prods__riel::-webkit-scrollbar { display: none; }
+.ini-prod { scroll-snap-align: start; background: #fffaf1; color: var(--tinta); text-decoration: none; }
+.ini-prod img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.ini-prod span { display: block; padding: 1.15rem 1rem 1.25rem; text-align: center; font: 500 italic 1.45rem/1.1 var(--italica); transition: color .25s ease; }
+.ini-prod:hover span { color: var(--frambuesa); }
+.ini-prod:focus-visible { outline-offset: -4px; }
+.ini-flecha { position: absolute; z-index: 2; top: calc(50% - 1.5rem - 1.7rem); display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: var(--frambuesa); color: #fbf6ec; cursor: pointer; transition: opacity .25s ease, background-color .25s ease; }
+.ini-flecha:hover { background: var(--frambuesa-2); }
+.ini-flecha:disabled { opacity: 0; pointer-events: none; }
+.ini-flecha svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ini-flecha--izq { left: max(clamp(.4rem, 3vw, 3rem), calc(50% - 43.5rem)); }
+.ini-flecha--der { right: max(clamp(.4rem, 3vw, 3rem), calc(50% - 43.5rem)); }
+
+/* ---------- Cinta: título de sección que se pega al menú y se achica ---------- */
+.ini-cinta-marca { height: clamp(2.5rem, 7vh, 4.5rem); }
+.ini-cinta { position: sticky; z-index: 40; top: var(--nav); display: grid; place-items: center; height: 3.4rem; color: var(--frambuesa); transition: background-color .3s ease, color .3s ease; }
+.ini-cinta h2 { margin: 0; font: 500 italic clamp(1.9rem, 4.4vw, 3.5rem)/1 var(--italica); letter-spacing: -.02em; text-align: center; transition: scale .35s cubic-bezier(.22, 1, .36, 1); }
+.ini-cinta.is-pegada { background: var(--mostaza); color: var(--tinta); }
+.ini-cinta.is-pegada h2 { scale: .5; }
+
+.ini-intro { width: min(44rem, 100% - 2.5rem); margin: 0 auto; padding: 1.6rem 0 clamp(3.5rem, 9vh, 5.5rem); text-align: center; }
+.ini-intro p { margin: 0; font: 400 1.18rem/1.65 var(--sans); text-wrap: pretty; }
+
+/* ---------- Franja con foto ---------- */
+.ini-banda { position: relative; display: grid; place-items: center; min-height: clamp(26rem, 74vh, 38rem); overflow: hidden; color: #fbf6ec; text-align: center; background: var(--verde-2); }
+.ini-banda > img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; object-position: 50% 58%; }
+.ini-banda::after { content: ""; position: absolute; inset: 0; background: rgba(20, 32, 23, .58); }
+.ini-banda__texto { position: relative; z-index: 1; padding: 2rem 1.25rem; }
+.ini-banda__texto p { margin: 0; font: 400 1.15rem/1.5 var(--sans); }
+.ini-banda__texto .ini-banda__t { margin-bottom: 1.1rem; font: 500 italic clamp(2.3rem, 5.4vw, 4.3rem)/1.06 var(--italica); letter-spacing: -.02em; }
+
+/* ---------- La casa: texto centrado + foto alta ---------- */
+.ini-casa { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; width: min(78rem, 100% - 2.5rem); margin: 0 auto; padding: clamp(4rem, 11vh, 7rem) 0 clamp(2.5rem, 6vh, 4rem); }
+.ini-casa__texto { text-align: center; }
+.ini-rotulo { font: 600 1rem/1 var(--cartel); letter-spacing: .08em; text-transform: uppercase; }
+.ini-casa h2 { margin: 1.1rem 0 1.8rem; font: 500 italic clamp(2.4rem, 4.6vw, 4rem)/1.05 var(--italica); letter-spacing: -.02em; color: var(--verde); }
+.ini-casa h2 span { display: block; color: var(--frambuesa); }
+.ini-casa__texto p { max-width: 32rem; margin: 0 auto 1.1rem; font: 400 1.08rem/1.65 var(--sans); text-wrap: pretty; }
+.ini-casa__texto .ini-casa__nota { margin: 2rem auto 0; font: 500 italic 1.5rem/1.3 var(--italica); color: var(--verde); }
+.ini-casa__foto { margin: 0; }
+.ini-casa__foto img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 100%; border-radius: var(--r); }
+
+/* ---------- Rincones (piezas de delicious.css, otra grilla) ---------- */
+.dl-inicio .ini-rincones { width: min(78rem, 100% - 2.5rem); padding: 0 0 clamp(4rem, 11vh, 7rem); }
+.dl-inicio .dl-rincon { border-radius: var(--r); }
+.dl-inicio .dl-rincon figcaption { left: 0; bottom: 0; padding: .6rem 1rem .65rem; border-radius: 0; background: var(--crema); box-shadow: none; }
+@media (min-width: 720px) { .dl-inicio .dl-rincones__grid { grid-template-columns: 1.25fr 1fr 1fr; } }
+.ini-rincon--tel img { object-position: 50% 100%; }
+
+/* ---------- Encargos ---------- */
+.ini-encargo { padding: clamp(4rem, 12vh, 7rem) 1.25rem; background: var(--frambuesa); color: #fbf6ec; text-align: center; }
+.ini-encargo h2 { max-width: 16ch; margin: 0 auto 1.2rem; font: 500 italic clamp(2.3rem, 5.4vw, 4.3rem)/1.05 var(--italica); letter-spacing: -.02em; text-wrap: balance; }
+.ini-encargo p { margin: 0 0 2rem; font: 400 1.15rem/1.5 var(--sans); }
+
+/* ---------- Tableta y teléfono ---------- */
+@media (max-width: 1000px) { .ini-plato--c { display: none; } .ini-prods__riel { grid-auto-columns: calc((100% - 1.4rem) / 2); gap: 1.4rem; } }
+@media (max-width: 760px) {
+  .ini-portada { grid-template-columns: 1fr; min-height: 0; }
+  .ini-marca { min-height: min(86svh, 42rem); padding: calc(var(--nav) + 1rem) 1.25rem 2.5rem; }
+  .dl-inicio .dl-sello { margin: 1.6rem 0 2.8rem; }
+  .dl-inicio .ini-marca h1.dl-logo { width: 10.5rem; height: 10.5rem; font-size: 1.95rem; }
+  .ini-plato { width: 4.4rem; }
+  .ini-plato--a { left: 4%; top: 17%; } .ini-plato--b { right: 4%; top: 38%; }
+  .ini-fotos { aspect-ratio: 1 / 1.12; }
+  .ini-prods { padding-inline: 0; }
+  .ini-prods__riel { grid-auto-columns: 74%; gap: 1rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+  .ini-flecha { display: none; }
+  .ini-cinta h2 { font-size: min(6.6vw, 2.4rem); white-space: nowrap; }
+  .ini-cinta.is-pegada h2 { scale: .8; }
+  .ini-cinta { height: 2.8rem; }
+  .ini-casa { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .ini-fotos > img, .ini-cinta, .ini-cinta h2 { transition: none; } }

@@ -233,6 +233,9 @@ html, body { background: var(--crema); color: var(--tinta); }
 /* ---------- Visitanos ---------- */
 .dl .cf-visit h3 { color: var(--frambuesa); font: 600 1rem/1 var(--cartel); letter-spacing: .14em; }
 .dl .cf-visit li { border-color: rgba(42, 29, 26, .12); }
+.dl .cf-visit:has(+ .dl-mapa) { padding-bottom: clamp(2.5rem, 6vh, 4rem); }
+.dl-mapa { width: var(--wrap); margin: 0 auto; padding-bottom: clamp(4rem, 10vh, 7rem); }
+.dl-mapa iframe { display: block; width: 100%; height: clamp(20rem, 58vh, 30rem); border: 0; border-radius: .3rem; background: var(--crema-2); }
 .dl-reg { display: grid; gap: 2rem; align-items: center; width: var(--wrap); margin: 0 auto; padding: clamp(4rem, 10vh, 7rem) 0; }
 @media (min-width: 820px) { .dl-reg { grid-template-columns: 1fr 1.1fr; } }
 .dl-reg svg { width: min(100%, 26rem); justify-self: center; filter: drop-shadow(0 24px 30px rgba(42, 29, 26, .25)); }

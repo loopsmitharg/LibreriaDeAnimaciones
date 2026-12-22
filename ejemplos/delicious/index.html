@@ -11,18 +11,17 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,500&family=Oswald:wght@500;600&display=swap" />
   <link rel="stylesheet" href="../../assets/css/fonts.css" />
   <link rel="stylesheet" href="../../assets/css/shell.css" />
-  <link rel="stylesheet" href="../../animaciones/coffee-3d/styles/scene.css" />
   <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
   <link rel="stylesheet" href="delicious.css" />
+  <link rel="stylesheet" href="inicio.css" />
   <script defer src="delicious.js"></script>
   <script>document.documentElement.classList.add('cf-js');</script>
   <script defer src="../../assets/vendor/gsap.min.js"></script>
   <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
-  <script type="importmap">{"imports":{"three":"../../assets/vendor/three/build/three.module.js","three/addons/":"../../assets/vendor/three/jsm/","cannon-es":"../../assets/vendor/cannon-es/cannon-es.js"}}</script>
-  <script type="module" src="../../animaciones/cafeteria-ejemplo/shared/scenes.js"></script>
+  <script defer src="inicio.js"></script>
 </head>
-<body class="dl" id="top">
+<body class="dl dl-inicio" id="top">
   <!-- Ilustraciones (fuente: arte.svg), embebidas para que <use href="#…"> pinte siempre en cualquier navegador -->
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
   
@@ -41,134 +40,6 @@
   </symbol>
 
   
-  <symbol id="porcion-carrot" viewBox="0 0 400 400">
-    <ellipse cx="200" cy="330" rx="170" ry="34" fill="#e9e1d2"/>
-    <ellipse cx="200" cy="322" rx="150" ry="26" fill="#f7f2e8"/>
-    <path d="M90 300L120 130L330 175L320 315Z" fill="#c9762f"/>
-    <path d="M96 268L320 285L321 268L99 250Z" fill="#f4ead8"/>
-    <path d="M104 220L324 240L326 222L107 202Z" fill="#f4ead8"/>
-    <path d="M112 172L328 196L330 178L115 154Z" fill="#f4ead8"/>
-    <path d="M120 130L330 175L322 150L128 112Z" fill="#f7efe0"/>
-    <path d="M128 112L322 150Q300 136 270 134Q240 120 200 120Q160 106 128 112Z" fill="#fbf6ec"/>
-    <path d="M330 175L320 315L338 300L344 178Z" fill="#a85f22"/>
-    <g fill="#8a5a2b"><path d="M180 112q10 -14 22 -4q-4 12 -22 4Z"/><path d="M236 126q12 -12 22 0q-8 10 -22 0Z"/></g>
-    <g fill="#e39a4f"><circle cx="150" cy="290" r="4"/><circle cx="210" cy="246" r="4"/><circle cx="270" cy="300" r="4"/><circle cx="160" cy="196" r="3.5"/><circle cx="280" cy="210" r="3.5"/></g>
-  </symbol>
-
-  
-  <symbol id="porcion-torta" viewBox="0 0 400 400">
-    <ellipse cx="200" cy="332" rx="170" ry="34" fill="#e9e1d2"/>
-    <ellipse cx="200" cy="324" rx="150" ry="26" fill="#f7f2e8"/>
-    <path d="M80 315L80 170L320 170L320 315Z" fill="#4a2a1a"/>
-    <path d="M80 285H320V270H80Z" fill="#c98a45"/>
-    <path d="M80 245H320V230H80Z" fill="#c98a45"/>
-    <path d="M80 205H320V190H80Z" fill="#c98a45"/>
-    <path d="M70 172H330V156H70Z" fill="#2e180e"/>
-    <g fill="#d99a52">
-      <path d="M100 156q10 -30 20 0Z"/><path d="M140 156q10 -30 20 0Z"/><path d="M180 156q10 -30 20 0Z"/><path d="M220 156q10 -30 20 0Z"/><path d="M260 156q10 -30 20 0Z"/><path d="M296 156q10 -30 20 0Z"/>
-    </g>
-    <g fill="#f3d39c"><circle cx="110" cy="138" r="2.5"/><circle cx="190" cy="138" r="2.5"/><circle cx="270" cy="138" r="2.5"/></g>
-  </symbol>
-
-  
-  <symbol id="porcion-cheese" viewBox="0 0 400 400">
-    <ellipse cx="200" cy="332" rx="170" ry="34" fill="#e9e1d2"/>
-    <ellipse cx="200" cy="324" rx="150" ry="26" fill="#f7f2e8"/>
-    <path d="M90 318L110 186L320 206L314 318Z" fill="#f6ead0"/>
-    <path d="M90 318L94 292L316 296L314 318Z" fill="#b98545"/>
-    <path d="M110 186L320 206L322 186Q220 160 112 166Z" fill="#b5174a"/>
-    <path d="M140 210q6 20 0 34q-6 -14 0 -34ZM250 220q6 22 0 36q-6 -14 0 -36Z" fill="#b5174a"/>
-    <g fill="#5a1a3a"><circle cx="150" cy="166" r="12"/><circle cx="196" cy="160" r="13"/><circle cx="244" cy="166" r="12"/><circle cx="288" cy="176" r="11"/></g>
-    <g fill="#d63a5e"><circle cx="172" cy="156" r="10"/><circle cx="220" cy="154" r="10"/><circle cx="266" cy="162" r="9"/></g>
-    <path d="M196 140q14 -16 26 -8q-10 10 -26 8Z" fill="#4f7a3a"/>
-  </symbol>
-
-  
-  <symbol id="avocado" viewBox="0 0 400 400">
-    <ellipse cx="200" cy="230" rx="180" ry="150" fill="#cfe0dc"/>
-    <ellipse cx="200" cy="230" rx="160" ry="132" fill="#e8f0ee"/>
-    <ellipse cx="200" cy="230" rx="150" ry="122" fill="none" stroke="#24408e" stroke-width="3" stroke-dasharray="2 8"/>
-    <path d="M110 200Q100 140 160 136L280 134Q330 140 312 200L300 300Q200 318 120 302Z" fill="#c98b4a"/>
-    <path d="M122 206Q114 156 164 152L276 150Q314 156 300 206L290 290Q200 304 130 292Z" fill="#e6c08a"/>
-    <path d="M132 214Q130 170 170 166L270 166Q300 172 290 214L282 278Q200 292 140 282Z" fill="#7aa33a"/>
-    <g fill="#a8c766"><circle cx="170" cy="200" r="10"/><circle cx="240" cy="190" r="9"/><circle cx="200" cy="250" r="11"/><circle cx="260" cy="250" r="8"/></g>
-    <ellipse cx="214" cy="214" rx="42" ry="34" fill="#fbfaf6"/>
-    <circle cx="220" cy="210" r="16" fill="#f2a422"/>
-    <g fill="#d93a2a"><circle cx="150" cy="262" r="14"/><circle cx="270" cy="200" r="13"/><circle cx="160" cy="180" r="12"/></g>
-    <g fill="#f4b2a6"><circle cx="146" cy="258" r="4"/><circle cx="266" cy="196" r="4"/></g>
-    <g fill="#2e2a24"><circle cx="196" cy="194" r="1.8"/><circle cx="236" cy="236" r="1.8"/><circle cx="250" cy="214" r="1.8"/></g>
-  </symbol>
-
-  
-  <symbol id="latte" viewBox="0 0 400 400">
-    <ellipse cx="200" cy="318" rx="160" ry="36" fill="#2f5a4a"/>
-    <ellipse cx="200" cy="310" rx="140" ry="28" fill="#3d7560"/>
-    <path d="M316 214q56 -6 52 40q-4 36 -56 34" fill="none" stroke="#2f5a4a" stroke-width="20" stroke-linecap="round"/>
-    <path d="M86 176Q90 290 200 300Q310 290 314 176Z" fill="#3d7560"/>
-    <path d="M100 200Q110 280 160 292" fill="none" stroke="#5f9a82" stroke-width="8" stroke-linecap="round"/>
-    <ellipse cx="200" cy="176" rx="114" ry="30" fill="#2f5a4a"/>
-    <ellipse cx="200" cy="178" rx="102" ry="24" fill="#b97c45"/>
-    <path transform="translate(200 180) scale(1.3 .5)" d="M0 30C-40 0 -46 -30 -20 -35C-8 -37 0 -28 0 -18C0 -28 8 -37 20 -35C46 -30 40 0 0 30Z" fill="#f6ead6"/>
-  </symbol>
-
-  
-  <symbol id="medialunas" viewBox="0 0 400 400">
-    <ellipse cx="200" cy="300" rx="170" ry="46" fill="#24408e"/>
-    <ellipse cx="200" cy="292" rx="156" ry="38" fill="#f4f1e8"/>
-    <g transform="translate(150 250) rotate(-10)">
-      <path d="M-90 20C-80 -40 -30 -66 0 -66C30 -66 80 -40 90 20C70 4 50 -4 30 0C20 -24 -20 -24 -30 0C-50 -4 -70 4 -90 20Z" fill="#d98a35"/>
-      <path d="M-30 0C-24 -30 24 -30 30 0M-62 -14C-54 -34 -40 -44 -26 -50M62 -14C54 -34 40 -44 26 -50" fill="none" stroke="#9c5a1c" stroke-width="4" stroke-linecap="round"/>
-      <path d="M-20 -54q20 -8 40 0" fill="none" stroke="#f7c98a" stroke-width="5" stroke-linecap="round"/>
-    </g>
-    <g transform="translate(260 262) rotate(14) scale(.8)">
-      <path d="M-90 20C-80 -40 -30 -66 0 -66C30 -66 80 -40 90 20C70 4 50 -4 30 0C20 -24 -20 -24 -30 0C-50 -4 -70 4 -90 20Z" fill="#c97a2a"/>
-      <path d="M-30 0C-24 -30 24 -30 30 0M-62 -14C-54 -34 -40 -44 -26 -50M62 -14C54 -34 40 -44 26 -50" fill="none" stroke="#9c5a1c" stroke-width="4" stroke-linecap="round"/>
-    </g>
-  </symbol>
-
-  
-  <symbol id="almuerzo" viewBox="0 0 400 400">
-    <g fill="#c9c3b6">
-      <rect x="18" y="150" width="10" height="190" rx="5"/><rect x="12" y="70" width="4" height="70" rx="2"/><rect x="21" y="70" width="4" height="70" rx="2"/><rect x="30" y="70" width="4" height="70" rx="2"/><path d="M10 120H36V150Q23 162 10 150Z"/>
-      <rect x="372" y="160" width="12" height="180" rx="6"/><path d="M372 160V60Q392 80 386 160Z"/>
-    </g>
-    <circle cx="200" cy="205" r="158" fill="#f4f1e8"/>
-    <circle cx="200" cy="205" r="132" fill="none" stroke="#e2dccf" stroke-width="4"/>
-    
-    <g fill="#e2a33c" stroke="#b57420" stroke-width="3" stroke-linejoin="round">
-      <path d="M230 262L300 236L306 252L240 280Z"/><path d="M214 286L286 284L284 300L214 302Z"/><path d="M246 222L312 196L318 212L254 238Z"/><path d="M200 306L262 318L256 334L196 322Z"/>
-    </g>
-    
-    <g transform="rotate(-18 150 210)">
-      <rect x="80" y="160" width="140" height="44" rx="18" fill="#7a3b1f"/><rect x="80" y="160" width="140" height="10" rx="5" fill="#a4572c"/>
-      <rect x="90" y="196" width="140" height="44" rx="18" fill="#8a4524"/><rect x="90" y="196" width="140" height="10" rx="5" fill="#b8673a"/>
-      <rect x="100" y="232" width="130" height="42" rx="18" fill="#7a3b1f"/><rect x="100" y="232" width="130" height="10" rx="5" fill="#a4572c"/>
-      <g stroke="#3a1a0c" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M110 176l20 22M150 176l20 22M190 176l18 20M120 212l20 22M160 212l20 22M200 212l18 20M130 248l18 20M170 248l18 20"/></g>
-      <g fill="#d9737a"><rect x="96" y="203" width="118" height="3" rx="1.5" opacity=".6"/><rect x="106" y="239" width="108" height="3" rx="1.5" opacity=".6"/></g>
-    </g>
-    
-    <g fill="#4f7a3a"><ellipse cx="250" cy="120" rx="40" ry="24" transform="rotate(-20 250 120)"/><ellipse cx="290" cy="150" rx="34" ry="20" transform="rotate(30 290 150)"/><ellipse cx="226" cy="150" rx="26" ry="16" transform="rotate(10 226 150)"/></g>
-    <g fill="#7aa33a"><ellipse cx="270" cy="128" rx="20" ry="10" transform="rotate(-20 270 128)"/><ellipse cx="244" cy="160" rx="16" ry="8"/></g>
-    <g><circle cx="262" cy="104" r="14" fill="#d93a2a"/><circle cx="296" cy="174" r="13" fill="#d93a2a"/><circle cx="262" cy="104" r="7" fill="#f2a08e"/><circle cx="296" cy="174" r="6" fill="#f2a08e"/></g>
-    
-    <circle cx="128" cy="104" r="34" fill="#e9e1d2"/><circle cx="128" cy="104" r="26" fill="#6b7a2a"/>
-    <g fill="#b54a2a"><circle cx="120" cy="96" r="3"/><circle cx="136" cy="110" r="3"/><circle cx="124" cy="114" r="2.5"/></g>
-    <g fill="#a8b84a"><circle cx="134" cy="96" r="3"/><circle cx="116" cy="108" r="2.5"/></g>
-  </symbol>
-
-  
-  <symbol id="registradora" viewBox="0 0 400 400">
-    <path d="M60 330H340L320 250H80Z" fill="#9aa0a6"/>
-    <path d="M80 250H320L300 150H100Z" fill="#c3c8cc"/>
-    <path d="M100 150H300V96Q300 76 280 76H120Q100 76 100 96Z" fill="#aeb4b9"/>
-    <rect x="150" y="90" width="100" height="36" rx="6" fill="#2c2f33"/>
-    <g fill="#f4f1e8"><rect x="160" y="100" width="18" height="16" rx="2"/><rect x="182" y="100" width="18" height="16" rx="2"/><rect x="204" y="100" width="18" height="16" rx="2"/><rect x="226" y="100" width="14" height="16" rx="2"/></g>
-    <g fill="#e9ecee"><circle cx="130" cy="180" r="9"/><circle cx="160" cy="180" r="9"/><circle cx="190" cy="180" r="9"/><circle cx="220" cy="180" r="9"/><circle cx="250" cy="180" r="9"/><circle cx="280" cy="180" r="9"/>
-      <circle cx="124" cy="214" r="9"/><circle cx="156" cy="214" r="9"/><circle cx="188" cy="214" r="9"/><circle cx="220" cy="214" r="9"/><circle cx="252" cy="214" r="9"/><circle cx="284" cy="214" r="9"/></g>
-    <g fill="none" stroke="#7d848a" stroke-width="3"><path d="M110 270q30 30 60 0t60 0t60 0"/><path d="M110 300q30 -26 60 0t60 0t60 0"/></g>
-    <rect x="160" y="300" width="80" height="16" rx="4" fill="#7d848a"/>
-    <path d="M320 200l40 -20" stroke="#7d848a" stroke-width="8" stroke-linecap="round"/><circle cx="364" cy="178" r="10" fill="#b5174a"/>
-  </symbol>
 </svg>
   <header class="cf-nav" data-nav>
     <a class="dl-logo" href="index.html" aria-label="Delicious, inicio">Delicious</a>
@@ -185,148 +56,93 @@
   </div>
 
   <main>
-    <!-- Hero: pared verde con platos de porcelana, zócalo de azulejos y granos 3D (Coffee Product Hero) alrededor del logo -->
-    <section class="cf-hero dl-wall">
-      <div class="dl-plates" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg></div>
-      <div class="cf-hero__fallback">
-        <span class="cf-kicker">Arte en la cocina ✷</span>
-        <h1 class="dl-logo dl-logo--big">Delicious</h1>
+    <!-- Portada partida: la marca y los datos sobre la pared verde; al lado, fotos que se funden -->
+    <section class="ini-portada">
+      <div class="ini-marca dl-wall">
+        <img class="ini-plato ini-plato--a" src="img/plato-rojo.webp" alt="" />
+        <img class="ini-plato ini-plato--b" src="img/plato-frutas-1.webp" alt="" />
+        <img class="ini-plato ini-plato--c" src="img/plato-frutas-2.webp" alt="" />
+        <div class="dl-sello">
+          <svg class="dl-anillo" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="dl-anillo-p" d="M100 100m-88 0a88 88 0 1 1 176 0a88 88 0 1 1-176 0"/></defs><text><textPath href="#dl-anillo-p" textLength="546" lengthAdjust="spacing">PASTELERÍA ✷ COCINA ✷ CAFÉ ✷ LAPRIDA 2015 ✷</textPath></text></svg>
+          <h1 class="dl-logo dl-logo--big">Delicious</h1>
+        </div>
+        <p class="ini-lema">Arte en la cocina</p>
+        <address class="ini-datos">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Laprida+2015,+Recoleta,+CABA" target="_blank" rel="noopener">Laprida 2015, Recoleta</a>
+          <span>Lunes a sábado, 8 a 20 h</span>
+          <span>Domingos cerrado</span>
+        </address>
+        <a class="cf-btn" href="#encargos">Encargar una torta</a>
       </div>
-      <div class="cf-hero__scene dl-hero-scene" data-c3="hero" data-roast="medium" data-rig="soft" data-fit="frame">
-        <template data-c3-html>
-          <!-- Sello: el logo con un anillo de texto que gira y, en el teléfono, platos colgados alrededor como en la pared del local -->
-          <div class="dl-sello">
-            <span class="dl-plates-m" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg><svg viewBox="0 0 100 100"><use href="#plato"/></svg></span>
-            <svg class="dl-anillo" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="dl-anillo-p" d="M100 100m-88 0a88 88 0 1 1 176 0a88 88 0 1 1-176 0"/></defs><text><textPath href="#dl-anillo-p" textLength="546" lengthAdjust="spacing">PASTELERÍA ✷ COCINA ✷ CAFÉ ✷ LAPRIDA 2015 ✷</textPath></text></svg>
-            <h1 class="dl-logo dl-logo--big">Delicious</h1>
-          </div>
-          <small>Arte en la cocina ✷</small>
-          <p>Pastelería artesanal, almuerzos y brunch. De lunes a sábado, de 8 a 20 h, en Recoleta.</p>
-          <a href="pasteleria.html">Ver la pastelería</a>
-        </template>
+      <div class="ini-fotos" data-fotos>
+        <img class="is-on" src="img/tortas-mesa.jpg" alt="Tres porciones de torta y una tarteleta sobre una mesa del local" />
+        <img src="img/plato-bondiola.jpg" alt="Carne braseada con puré de calabaza y hojas verdes, mientras le sirven la salsa" loading="lazy" />
+        <img src="img/gratinado.jpg" alt="Gratinado en sartén de hierro" loading="lazy" />
+        <div class="ini-fotos__puntos" data-puntos hidden></div>
       </div>
-      <span class="cf-scroll-cue">Bajá</span>
       <div class="dl-zocalo" aria-hidden="true"></div>
     </section>
 
-    <section class="cf-overview">
-      <span class="cf-kicker">La casa</span>
-      <p class="cf-overview__text" data-lines>Una caja registradora antigua, paredes verdes con platos de porcelana y una vitrina que cambia cada mañana. Vení por un café y quedate por una porción de torta.</p>
+    <!-- Carrusel de productos -->
+    <section class="ini-prods" aria-label="Qué hay en Delicious" data-carrusel>
+      <button class="ini-flecha ini-flecha--izq" type="button" data-ir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ini-prods__riel" data-riel tabindex="0" role="group" aria-label="Productos">
+        <a class="ini-prod" href="pasteleria.html"><img src="img/torta-chocolate.jpg" alt="Porción de torta de chocolate y dulce de leche" loading="lazy" /><span>Pastelería</span></a>
+        <a class="ini-prod" href="cocina.html#brunch"><img src="img/avocado-toast.jpg" alt="Avocado toast con huevo pochado y tomates, con un café con leche al lado" loading="lazy" /><span>Brunch</span></a>
+        <a class="ini-prod" href="cocina.html#almuerzos"><img src="img/sandwich.jpg" alt="Sándwich en pan tostado, cortado al medio, con papas fritas" loading="lazy" /><span>Sándwiches</span></a>
+        <a class="ini-prod" href="cocina.html#cafe"><img src="img/cafe-taza.jpg" alt="Café con leche en taza verde" loading="lazy" /><span>Café</span></a>
+        <a class="ini-prod" href="cocina.html#almuerzos"><img src="img/sarten.jpg" alt="Sartén de hierro con un plato gratinado y vegetales" loading="lazy" /><span>A la sartén</span></a>
+        <a class="ini-prod" href="cocina.html#almuerzos"><img src="img/wrap.jpg" alt="Wrap relleno de verdes y calabaza, cortado al medio" loading="lazy" /><span>Wraps</span></a>
+      </div>
+      <button class="ini-flecha ini-flecha--der" type="button" data-ir="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </section>
 
-    <!-- Portada con clip-path (Scroll de agencia): el salón, en una foto del local (de su Instagram) -->
-    <section class="cf-frame-wrap" aria-label="El salón">
-      <div class="cf-frame dl-frame-foto" data-frame>
-        <div class="cf-frame__media" data-frame-media>
-          <picture>
-            <source media="(max-width: 640px)" srcset="img/salon.jpg" />
-            <img src="img/entrada-ancho.jpg" alt="El salón de Delicious: paredes verdes con platos de porcelana, lámparas de mimbre y la caja registradora antigua en primer plano" loading="lazy" />
-          </picture>
+    <div class="ini-cuerpo">
+      <!-- Título que, al pasar, queda pegado debajo del menú -->
+      <div class="ini-cinta-marca" data-cinta-marca aria-hidden="true"></div>
+      <div class="ini-cinta" data-cinta><h2>Pastelería y cocina en Recoleta</h2></div>
+
+      <section class="ini-intro">
+        <p>Tortas, budines y medialunas que salen de nuestra cocina, y platos caseros para el brunch y el almuerzo. La vitrina cambia todas las mañanas: preguntá qué hay hoy.</p>
+      </section>
+
+      <section class="ini-banda" aria-label="El salón">
+        <img src="img/salon.jpg" alt="El salón: lámparas de mimbre, espejos dorados y platos de porcelana sobre la pared verde" loading="lazy" data-banda />
+        <div class="ini-banda__texto">
+          <p class="ini-banda__t">Arte en la cocina,<br />y también en las paredes</p>
+          <p>Espejos dorados, platos de porcelana y una caja registradora antigua.</p>
         </div>
-        <span class="cf-frame__label">Laprida 2015 · <i>la casa por dentro</i></span>
-      </div>
-    </section>
+      </section>
 
-    <!-- Tarjetas-acordeón que se abren con el scroll; un color de sus destacados por tarjeta -->
-    <section class="cf-features" aria-labelledby="t-arte">
-      <h2 class="cf-features__title" id="t-arte">Arte en la <b>cocina</b></h2>
-      <ol class="cf-items" data-items>
-        <li class="cf-item c-mostaza is-open" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg" aria-hidden="true" data-item-bg><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#porcion-carrot"/></svg></span>
-          <div class="cf-item__head"><h3>Pastelería artesanal</h3><span class="cf-item__num">I</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Tortas, budines y medialunas que salen del horno todos los días. La vitrina cambia según la estación.</p>
-            <a class="cf-more" href="pasteleria.html">Ver la pastelería <span aria-hidden="true">→</span></a>
-          </div></div>
-        </li>
-        <li class="cf-item c-verde" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg" aria-hidden="true" data-item-bg><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#avocado"/></svg></span>
-          <div class="cf-item__head"><h3>Brunch</h3><span class="cf-item__num">II</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Avocado toast, huevos, granola y jugos para arrancar tarde y sin apuro.</p>
-            <a class="cf-more" href="cocina.html#brunch">El brunch <span aria-hidden="true">→</span></a>
-          </div></div>
-        </li>
-        <li class="cf-item c-azul" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg" aria-hidden="true" data-item-bg><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#almuerzo"/></svg></span>
-          <div class="cf-item__head"><h3>Almuerzos</h3><span class="cf-item__num">III</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Platos de cocina casera al mediodía, con lo mejor de cada estación.</p>
-            <a class="cf-more" href="cocina.html#almuerzos">Los almuerzos <span aria-hidden="true">→</span></a>
-          </div></div>
-        </li>
-        <li class="cf-item c-frambuesa" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg" aria-hidden="true" data-item-bg><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#latte"/></svg></span>
-          <div class="cf-item__head"><h3>Café</h3><span class="cf-item__num">IV</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Espresso, cortado y café con leche, con o sin algo dulce al lado.</p>
-            <a class="cf-more" href="cocina.html#cafe">El café <span aria-hidden="true">→</span></a>
-          </div></div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- Tarjetas con fotos de su Instagram: dos columnas desfasadas en la compu, carrusel con puntos en el teléfono -->
-    <section class="cf-work">
-      <div class="cf-work__inner">
-        <h2>Qué podés comer en <b>Delicious</b></h2>
-        <div class="cf-cards dl-rail" data-rail>
-          <a class="cf-card" href="cocina.html#almuerzos" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">Sándwich</span><img src="img/sandwich.jpg" alt="Tuna melt con papas fritas" loading="lazy" /></div>
-            <h3>Tuna melt</h3><p>Atún, cebolla morada y queso fundido en pan brioche, con papas.</p>
-          </a>
-          <a class="cf-card" href="pasteleria.html" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">Pastelería</span><img src="img/tortas.jpg" alt="Porciones de torta de chocolate, carrot cake y cheesecake de frutos rojos sobre una mesa" loading="lazy" /></div>
-            <h3>La vitrina en la mesa</h3><p>Chocolate y dulce de leche, carrot cake y cheesecake: elegí una, o compartí.</p>
-          </a>
-          <a class="cf-card" href="cocina.html#brunch" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">Brunch</span><img src="img/avocado-toast.jpg" alt="Avocado toast con huevos pochados y tomates, con un café con leche al lado" loading="lazy" /></div>
-            <h3>Avocado toast</h3><p>Palta, huevo pochado y tomates sobre pan tostado. Con café, mejor.</p>
-          </a>
-          <a class="cf-card" href="cocina.html#almuerzos" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">Almuerzo</span><img src="img/wrap.jpg" alt="Wrap cortado al medio relleno de verdes y calabaza asada" loading="lazy" /></div>
-            <h3>Wrap de la casa</h3><p>Hojas verdes, repollo morado y calabaza asada, bien envuelto.</p>
-          </a>
-          <a class="cf-card" href="cocina.html#almuerzos" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">De la sartén</span><img src="img/sarten.jpg" alt="Sartén de hierro con un plato gratinado y vegetales asados" loading="lazy" /></div>
-            <h3>A la sartén</h3><p>Del horno a la mesa en hierro fundido, con queso gratinado.</p>
-          </a>
-          <a class="cf-card" href="cocina.html#almuerzos" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">Plato del día</span><img src="img/plato-bondiola.jpg" alt="Carne braseada con salsa, puré de calabaza y hojas verdes" loading="lazy" /></div>
-            <h3>Plato del día</h3><p>Cocina de olla: braseado, puré de calabaza y una salsa que se sirve en la mesa.</p>
-          </a>
+      <section class="ini-casa">
+        <div class="ini-casa__texto">
+          <span class="ini-rotulo">Laprida 2015</span>
+          <h2><span>La casa</span> y los de la casa</h2>
+          <p>Delicious es un local de pastelería artesanal, almuerzos y brunch. Todo lo que ves en la vitrina se hace en nuestra cocina.</p>
+          <p>Abrimos a las 8 con café y medialunas, al mediodía salen los platos del día y a la tarde vuelve a mandar la torta.</p>
+          <p class="ini-casa__nota">Vení por un café y quedate por la torta.</p>
         </div>
-        <div class="dl-dots" data-rail-dots aria-hidden="true"></div>
-      </div>
-    </section>
+        <figure class="ini-casa__foto"><img src="img/equipo.jpg" alt="Dos personas del equipo de Delicious, con delantal, en la puerta del local" loading="lazy" /></figure>
+      </section>
 
-    <!-- Rincones del local: grilla en la compu, carrusel en el teléfono -->
-    <section class="dl-rincones" aria-labelledby="t-rincones">
-      <div class="dl-rincones__head">
-        <span class="cf-kicker">Rincones</span>
-        <h2 id="t-rincones">Arte en <b>cada rincón</b></h2>
-        <p class="cf-fade">Antigüedades, espejos dorados y platos en la pared: el salón también es parte del menú.</p>
-      </div>
-      <div class="dl-rincones__grid dl-rail" data-rail>
-        <figure class="dl-rincon dl-rincon--alto"><img src="img/entrada.jpg" alt="La caja registradora antigua junto a la entrada, con el salón al fondo" loading="lazy" /><figcaption>La registradora</figcaption></figure>
-        <figure class="dl-rincon"><img src="img/barra.jpg" alt="La barra con la máquina de café, una tetera de porcelana y un cuadro de tazas" loading="lazy" /><figcaption>La barra</figcaption></figure>
-        <figure class="dl-rincon"><img src="img/pared-platos.jpg" alt="Pared verde con platos de porcelana y espejos de marco dorado" loading="lazy" /><figcaption>La pared de los platos</figcaption></figure>
-        <figure class="dl-rincon"><img src="img/telefono.jpg" alt="Un teléfono antiguo de pared bajo un retrato con marco dorado" loading="lazy" /><figcaption>El teléfono</figcaption></figure>
-        <figure class="dl-rincon"><img src="img/mostrador.jpg" alt="El mostrador con medialunas, scones y tortas" loading="lazy" /><figcaption>El mostrador</figcaption></figure>
-        <figure class="dl-rincon dl-rincon--alto"><img src="img/equipo.jpg" alt="Dos personas del equipo de Delicious, con delantal, en la puerta del local" loading="lazy" /><figcaption>Los de la casa</figcaption></figure>
-      </div>
-      <div class="dl-dots dl-dots--tinta" data-rail-dots aria-hidden="true"></div>
-    </section>
+      <!-- Rincones del local: grilla en la compu, carrusel en el teléfono -->
+      <section class="dl-rincones ini-rincones" aria-label="Rincones del local">
+        <div class="dl-rincones__grid dl-rail" data-rail>
+          <figure class="dl-rincon dl-rincon--alto"><img src="img/entrada.jpg" alt="La caja registradora antigua junto a la entrada, con el salón al fondo" loading="lazy" /><figcaption>La registradora</figcaption></figure>
+          <figure class="dl-rincon"><img src="img/barra.jpg" alt="La barra con la máquina de café, una tetera de porcelana y un cuadro de tazas" loading="lazy" /><figcaption>La barra</figcaption></figure>
+          <figure class="dl-rincon"><img src="img/pared-platos.jpg" alt="Pared verde con platos de porcelana y espejos de marco dorado" loading="lazy" /><figcaption>Los platos</figcaption></figure>
+          <figure class="dl-rincon ini-rincon--tel"><img src="img/telefono.jpg" alt="Un teléfono antiguo de pared bajo un retrato con marco dorado" loading="lazy" /><figcaption>El teléfono</figcaption></figure>
+          <figure class="dl-rincon"><img src="img/mostrador.jpg" alt="Cuadro con marco dorado y platos en la pared, sobre el mostrador" loading="lazy" /><figcaption>El cuadro</figcaption></figure>
+        </div>
+        <div class="dl-dots dl-dots--tinta" data-rail-dots aria-hidden="true"></div>
+      </section>
 
-    <section class="cf-outro">
-      <h2>Vení por un café, <b>quedate</b> por la torta</h2>
-      <p class="cf-fade">Laprida 2015, Recoleta · Lunes a sábado de 8 a 20 h</p>
-      <a class="cf-btn cf-fade" href="visitanos.html">Cómo llegar <span aria-hidden="true">→</span></a>
-    </section>
+      <section class="ini-encargo" id="encargos">
+        <h2>¿Un cumpleaños o una sobremesa larga?</h2>
+        <p>Hacemos tortas enteras por encargo, con unos días de anticipación.</p>
+        <a class="cf-btn" href="https://ig.me/m/delicious.bsas" target="_blank" rel="noopener">Escribinos por Instagram</a>
+      </section>
+    </div>
   </main>
 
   <div class="dl-guarda" aria-hidden="true"></div>

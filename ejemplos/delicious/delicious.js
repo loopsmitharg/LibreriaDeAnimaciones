@@ -32,3 +32,39 @@
     visible(); activo();
   });
 })();
+
+/* Arrastre con el mouse en los carruseles (con el dedo ya se deslizan solos, con el scroll del navegador). */
+document.querySelectorAll('[data-rail], [data-riel]').forEach((rail) => {
+  let x0 = null, inicio = 0, movido = false, espera = 0;
+  rail.addEventListener('dragstart', (e) => e.preventDefault());
+  rail.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button || rail.scrollWidth <= rail.clientWidth + 4) return;
+    clearTimeout(espera);
+    x0 = e.clientX; inicio = rail.scrollLeft; movido = false;
+  });
+  addEventListener('pointermove', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    if (!movido && Math.abs(dx) < 6) return;
+    movido = true;
+    rail.style.scrollSnapType = 'none';
+    rail.style.userSelect = 'none';
+    rail.scrollLeft = inicio - dx;
+  });
+  const soltar = () => {
+    if (x0 === null) return;
+    x0 = null;
+    if (!movido) return;
+    // Sigue hasta la tarjeta más cercana en el sentido del arrastre y recién ahí vuelve el scroll-snap.
+    const items = [...rail.children], base = items[0].offsetLeft, dir = Math.sign(rail.scrollLeft - inicio);
+    const metas = items.map((it) => it.offsetLeft - base);
+    const pos = rail.scrollLeft + dir * (metas[1] || 0) * .3;
+    const meta = metas.reduce((a, b) => (Math.abs(b - pos) < Math.abs(a - pos) ? b : a));
+    rail.scrollTo({ left: meta, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    espera = setTimeout(() => { rail.style.scrollSnapType = ''; rail.style.userSelect = ''; }, 600);
+  };
+  addEventListener('pointerup', soltar);
+  addEventListener('pointercancel', soltar);
+  // Soltar después de arrastrar no cuenta como clic en la tarjeta.
+  rail.addEventListener('click', (e) => { if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; } }, true);
+});
