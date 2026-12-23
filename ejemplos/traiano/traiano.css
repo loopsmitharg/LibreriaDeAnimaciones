@@ -1,167 +1,182 @@
 /* ==========================================================================
-   Traiano · helados y café — estilos propios
-   Se apoya en los componentes de la cafetería de ejemplo
-   (animaciones/cafeteria-ejemplo/shared/cafe.css): acá solo se cambia la
-   identidad (madera gris + script blanco, como el logo) y se agrega el arte
-   de helados en CSS (.tr-*).
+   Traiano · café y helados (Recoleta y Núñez)
+   Orden de luccianos.net: video a pantalla completa, banda con el producto que se
+   sale, productos en rieles, sedes con título vertical y pie con palabra que rota.
+   Sin novedades, partners ni newsletter.
+   Identidad, de su Instagram: el cartel azul petróleo con letras en relieve, la
+   vidriera, las pizarras, la madera gris del logo, las tablas naranjas y las mesas
+   de venecitas de la vereda.
    ========================================================================== */
 :root {
-  --paper: #f3f1ee;
-  --ink: #1d1c1b;
-  --espresso: #262524;
-  --roast: #2f2e2c;
-  --caramel: #d5a26c;          /* dulce de leche */
-  --muted: #6e6a65;
-  --closed: #e3dfd9;
-  --script: "Yellowtail", "Brush Script MT", cursive;
-  --c3-ink: #f4f2ef;
-  --c3-accent: #e8c79e;
-  /* Madera gris de tablas verticales, como el fondo del logo: vetas (ruido SVG) + juntas + viñeta. */
-  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11 0.004' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -0.76'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --wood-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.003' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --planks: repeating-linear-gradient(90deg, transparent 0 calc(var(--plank, 120px) - 4px), rgba(0, 0, 0, .55) calc(var(--plank, 120px) - 4px) calc(var(--plank, 120px) - 2px), rgba(255, 255, 255, .06) calc(var(--plank, 120px) - 2px) var(--plank, 120px));
+  --petroleo: #173f5c; --petroleo-2: #0f2c42; --noche: #0a1d2c;
+  --acero: #e9e4d6; --papel: #f2f1ec; --tinta: #14232e; --gris: #55636c;
+  --rojo: #c4222e; --celeste: #39a3dc; --tabla: #c2611c;
+  --sans: "Archivo", "Arial Black", Arial, sans-serif; --tiza: "Caveat Brush", "Segoe Print", cursive;
+  --alto: 4.75rem; --lado: clamp(1.25rem, 5vw, 5rem); --sale: cubic-bezier(.16, 1, .3, 1);
+  /* Madera gris de tablas verticales, como el fondo del logo. */
+  --veta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11 0.004' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.1 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --veta-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.003' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* Pensada para cajas del alto de la pantalla (hero, menú móvil, escenario sticky): las vetas se estiran al alto
-   de la caja en vez de repetirse hacia abajo, así no aparecen cortes horizontales. En una sección alta, ponerla
-   en el elemento sticky, no en la sección. */
-.tr-wood, .tr .tr-wood, .tr .cf-story .c3-sticky {
-  background-color: #3b3a39;
-  background-image: radial-gradient(120% 90% at 50% 40%, rgba(255, 255, 255, .14), transparent 55%, rgba(0, 0, 0, .55) 100%), var(--planks), var(--wood-grain), var(--wood-dark);
-  background-size: auto, auto, 600px 100%, 600px 100%;
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.55 var(--sans); overflow-x: clip; }
+img, video, canvas, svg { display: block; } img { max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, figure { margin: 0; } ul { padding: 0; list-style: none; }
+a { color: inherit; } button { font: inherit; color: inherit; cursor: pointer; } [hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--celeste); outline-offset: 3px; }
+::selection { background: var(--celeste); color: #fff; }
+[id] { scroll-margin-top: calc(var(--alto) + 1rem); } #inicio { scroll-margin-top: 10rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: fixed; z-index: 99; left: 1rem; top: -4rem; padding: .7rem 1rem; background: #fff; } .saltar:focus { top: 1rem; }
+symbol path, use { fill: currentColor; }
+
+.boton { display: inline-block; padding: 1.05rem 1.9rem; border-radius: 4px; background: var(--petroleo); color: #fff; font-weight: 700; line-height: 1; text-decoration: none; transition: background-color .25s, color .25s; }
+.boton--claro { background: #fff; color: var(--petroleo-2); } .boton--claro:hover { background: var(--rojo); color: #fff; }
+
+/* ---------- Aviso ---------- */
+.aviso { position: relative; z-index: 60; padding: .65rem 3.25rem; background: var(--rojo); color: #fff; font-size: .98rem; line-height: 1.35; text-align: center; }
+.aviso p { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 1.4rem; }
+.aviso button { position: absolute; right: .3rem; top: 50%; translate: 0 -50%; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; }
+.aviso svg { width: 1.25rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- Barra y menú ---------- */
+.barra { position: sticky; z-index: 50; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: var(--alto); margin-bottom: calc(var(--alto) * -1); padding: 0 var(--lado); color: #fff; }
+.barra::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--petroleo); box-shadow: 0 2px 0 rgba(0, 0, 0, .25), 0 12px 30px rgba(10, 29, 44, .3); opacity: 0; transition: opacity .3s; }
+.barra.con-logo::before { opacity: 1; } .barra.abierta::before { opacity: 0; }
+.hambur { justify-self: start; display: grid; gap: 7px; width: 2.75rem; height: 2.75rem; margin-left: -.5rem; padding: 0 .5rem; align-content: center; border: 0; background: none; }
+.hambur i { height: 2px; background: currentColor; transition: transform .45s var(--sale), opacity .2s; }
+.abierta .hambur i:nth-child(1) { transform: translateY(9px) rotate(45deg); } .abierta .hambur i:nth-child(2) { opacity: 0; } .abierta .hambur i:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+.barra__logo { display: block; width: 9.4rem; visibility: hidden; } .barra__logo svg { width: 100%; }
+.barra.con-logo .barra__logo, .barra.abierta .barra__logo { visibility: visible; }
+.pildora { justify-self: end; padding: .62rem 1.05rem; border: 1.5px solid currentColor; border-radius: 4px; font-weight: 700; line-height: 1; text-decoration: none; transition: background-color .25s, color .25s; }
+.pildora:hover { background: #fff; color: var(--petroleo); }
+.menu { position: fixed; z-index: 45; inset: 0; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2rem; padding: 7rem var(--lado) 3rem; background: var(--petroleo); color: #fff; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .7s cubic-bezier(.76, 0, .24, 1), visibility 0s .7s; overflow: auto; }
+.menu.abierto { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
+.menu nav { grid-row: 1 / 3; display: grid; }
+.menu nav a { width: fit-content; font: 800 clamp(3rem, 9.5vh, 6.5rem)/1.06 var(--sans); font-stretch: 112%; letter-spacing: -.03em; text-decoration: none; transition: color .2s, translate .4s var(--sale); }
+.menu nav a:hover { color: var(--celeste); translate: .8rem 0; } .menu p, .menu__ig { font-weight: 500; }
+
+/* ---------- 1 · Fachada ---------- */
+.fachada { position: relative; display: grid; grid-template-rows: minmax(15.5rem, 41%) 1fr; height: calc(100svh - 2.7rem); min-height: 38rem; background: #0b0f12; }
+.cartel { position: relative; z-index: 3; display: grid; justify-items: center; align-content: center; padding-top: 2.4rem; color: var(--acero);
+  background: radial-gradient(70% 90% at 50% 0, rgba(120, 180, 215, .38), transparent 70%), linear-gradient(#1f5073, var(--petroleo) 55%, #12344d); box-shadow: 0 10px 24px rgba(0, 0, 0, .55), inset 0 -3px 0 rgba(0, 0, 0, .35); }
+.cartel__logo { width: min(38rem, 74vw, 78vh); line-height: 0; }
+.cartel__logo svg { width: 100%; overflow: visible; transform-origin: center; }
+.cartel .canto { color: #07192a; opacity: .75; }
+.cartel p { margin-top: 1.1rem; font: 800 clamp(1.05rem, 2.1vw, 1.75rem)/1 var(--sans); font-stretch: 118%; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; text-shadow: 2px 3px 0 rgba(7, 25, 42, .75); }
+.cartel i { margin: 0 .35em; font-style: normal; }
+/* Tres paños de vidrio con marco negro; el del medio es la puerta corrediza. */
+.vidriera { display: grid; grid-template-columns: 1fr 1.28fr 1fr; gap: 8px; min-height: 0; padding: 0 8px; }
+.pano { position: relative; overflow: hidden; min-height: 0; background: #1a2229; }
+.pano video { width: 100%; height: 100%; object-fit: cover; }
+.pano--izq video { object-position: 50% 42%; } .pano--puerta video { object-position: 50% 45%; }
+.pano::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .34), transparent 22%), linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, .13) 22.2% 33%, transparent 33.2% 37%, rgba(255, 255, 255, .08) 37.2% 41%, transparent 41.2%); }
+.hoja { position: absolute; z-index: 2; inset: 0 50% 0 0; border-right: 3px solid rgba(12, 18, 22, .9); background: linear-gradient(transparent 56%, rgba(203, 208, 40, .85) 56% 58.4%, transparent 58.4%), linear-gradient(100deg, rgba(170, 205, 220, .5), rgba(120, 160, 180, .34)); backdrop-filter: blur(3px); transition: translate 1.5s cubic-bezier(.7, 0, .2, 1); }
+.hoja--der { inset: 0 0 0 50%; border-right: 0; border-left: 3px solid rgba(12, 18, 22, .9); }
+.vidriera.abierta .hoja { translate: -94% 0; } .vidriera.abierta .hoja--der { translate: 94% 0; } html:not(.js) .hoja { display: none; }
+.pausa { position: absolute; z-index: 4; right: 1.6rem; bottom: 1.4rem; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 4px; background: rgba(10, 29, 44, .72); color: #fff; }
+.pausa svg { width: 1.3rem; } .pausa path { fill: none; stroke: currentColor; stroke-width: 3; } .pausa .pausa__no { fill: currentColor; stroke: none; opacity: 0; }
+.pausa[aria-pressed=true] .pausa__si { opacity: 0; } .pausa[aria-pressed=true] .pausa__no { opacity: 1; }
+
+/* Pizarra de vereda: marco de madera, letras de tiza. */
+.pizarra { display: grid; justify-items: center; align-content: center; gap: .1rem; padding: 1.1rem 1.3rem 1.5rem; border: .65rem solid #b98a55; border-bottom-width: 1.1rem; border-radius: 3px; background: radial-gradient(90% 60% at 40% 35%, rgba(255, 255, 255, .1), transparent), #24302f; box-shadow: inset 0 0 0 2px #7d5830, 0 18px 26px rgba(0, 0, 0, .45); color: #f4f3ea; font: 400 1.5rem/1.05 var(--tiza); text-align: center; text-decoration: none; }
+.pizarra b { color: #f3dd6b; font-weight: 400; font-size: 1.75em; line-height: .95; }
+.fachada .pizarra { position: absolute; z-index: 4; left: calc(var(--lado) + .5rem); bottom: -2.6rem; rotate: -2.5deg; transition: rotate .5s var(--sale); }
+.fachada .pizarra:hover { rotate: 1.5deg; }
+
+/* ---------- 2 · Un lugar exquisito ---------- */
+.lugar { position: relative; z-index: 2; height: clamp(34rem, 80vh, 46rem); color: #fff; clip-path: inset(-12rem 0 0); }
+.lugar__madera { position: absolute; inset: 0; background-color: #3b3a39; background-image: radial-gradient(90% 100% at 60% 40%, rgba(255, 255, 255, .13), transparent 55%, rgba(0, 0, 0, .55) 100%), repeating-linear-gradient(90deg, transparent 0 126px, rgba(0, 0, 0, .55) 126px 128px, rgba(255, 255, 255, .06) 128px 130px), var(--veta), var(--veta-2); background-size: auto, auto, 600px 100%, 600px 100%; }
+.lugar h2 { position: absolute; left: var(--lado); right: var(--lado); top: 4.6rem; font: 800 clamp(3.4rem, min(13vw, 22vh), 14rem)/.93 var(--sans); font-stretch: 100%; letter-spacing: -.045em; }
+.lugar h2 span { display: block; }
+.lugar__milk { position: absolute; left: 75%; bottom: 1.6rem; width: auto; height: calc(100% + 5.5rem); max-width: none; translate: -50% calc(var(--corre, 0) * -3rem); filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .45)) drop-shadow(0 26px 34px rgba(0, 0, 0, .4)); }
+.lugar__pie { position: absolute; left: var(--lado); bottom: 4.3rem; max-width: 24rem; font-size: 1.15rem; line-height: 1.4; } .lugar__pie .boton { margin-top: 1.2rem; font-size: 1.0625rem; }
+.mostrador { position: absolute; left: 0; right: 0; bottom: 0; height: 2.6rem; background: linear-gradient(rgba(255, 255, 255, .28) 0 2px, transparent 2px 62%, rgba(60, 20, 0, .5) 62% 66%, rgba(60, 20, 0, .25)), repeating-linear-gradient(90deg, #c96a22 0 17rem, #b3541a 17rem 17.15rem, #cf7529 17.15rem 30rem, #a94d16 30rem 30.1rem, #c2611c 30.1rem 41rem); z-index: -1; }
+.lugar { isolation: isolate; } .lugar__madera { z-index: -2; }
+
+/* ---------- 3 · Productos ---------- */
+.productos { padding: clamp(5rem, 13vh, 8.5rem) 0 clamp(3rem, 9vh, 6rem); overflow-x: clip; }
+.productos__cab { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding: 0 var(--lado); }
+.productos__cab--sola { justify-content: flex-end; margin-top: clamp(2.5rem, 7vh, 5rem); }
+.productos h2 { font: 500 clamp(1.9rem, 3.9vw, 3.6rem)/1 var(--sans); letter-spacing: -.03em; } .productos h2 b { display: block; font-weight: 900; font-size: 1.35em; font-stretch: 112%; line-height: .92; color: var(--petroleo); }
+.productos h3 { font: 800 clamp(1.4rem, 2.3vw, 2.1rem)/1 var(--sans); font-stretch: 112%; letter-spacing: -.02em; color: var(--petroleo); }
+.riel { position: relative; }
+.riel ul { display: flex; gap: clamp(1rem, 2.5vw, 2.5rem); padding: 1.5rem var(--lado) 2.6rem; scroll-padding: var(--lado); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; } .riel ul::-webkit-scrollbar { display: none; }
+.riel ul.arrastre { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.riel li { flex: 0 0 max(13.5rem, (100% - 3 * clamp(1rem, 2.5vw, 2.5rem)) / 4); text-align: center; }
+.riel figure { position: relative; display: grid; place-items: end center; height: clamp(17rem, 27vw, 27rem); padding-bottom: 1rem; }
+.riel figure::before { content: ""; position: absolute; left: 16%; right: 16%; bottom: .35rem; height: 1.5rem; border-radius: 50%; background: rgba(20, 35, 46, .3); filter: blur(9px); transition: scale .6s var(--sale), opacity .4s; }
+.riel figure img { position: relative; width: auto; max-width: 100%; height: 100%; max-height: 100%; object-fit: contain; object-position: 50% 100%; min-height: 0; transition: translate .6s var(--sale), rotate .6s var(--sale); }
+.riel .plato figure img { width: 100%; height: 72%; }
+.riel li:hover figure img { translate: 0 -1rem; rotate: -2.5deg; } .riel li:hover figure::before { scale: .8; opacity: .6; }
+.riel h4 { margin-top: 1.1rem; font: 700 1.22rem/1.2 var(--sans); } .riel li p { color: var(--gris); }
+.riel__pizarra { display: grid; align-content: end; } .riel__pizarra .pizarra { min-height: clamp(16rem, 25vw, 24rem); font-size: clamp(1.6rem, 2.3vw, 2.3rem); box-shadow: inset 0 0 0 2px #7d5830, 0 18px 24px rgba(20, 35, 46, .25); transition: rotate .5s var(--sale); }
+.riel__pizarra .pizarra:hover { rotate: -1.5deg; } .pizarra small { margin-top: 1rem; font: 500 1rem/1.35 var(--sans); text-decoration: underline; text-underline-offset: .2em; }
+.js .riel li { transition: translate .9s var(--sale), opacity .5s; } .js .riel:not(.servidos) li { translate: 0 3.5rem; opacity: .002; }
+.riel li:nth-child(2) { transition-delay: .08s !important; } .riel li:nth-child(3) { transition-delay: .16s !important; } .riel li:nth-child(4) { transition-delay: .24s !important; } .riel li:nth-child(5) { transition-delay: .32s !important; }
+.flecha { display: grid; place-items: center; width: 4rem; height: 4rem; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--petroleo); box-shadow: 0 8px 26px rgba(20, 35, 46, .2); transition: background-color .25s, color .25s; }
+.flecha:hover { background: var(--petroleo); color: #fff; } .flecha svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.riel > .flecha { position: absolute; z-index: 2; top: 42%; } .flecha--izq { left: 1.25rem; } .flecha--der { right: 1.25rem; }
+
+/* ---------- La mesa de venecitas ---------- */
+.venecitas { width: 100%; height: 100%; }
+.mesa { position: relative; isolation: isolate; padding: clamp(4rem, 15vh, 9rem) var(--lado); background: #8f9995; }
+.mesa > .venecitas { position: absolute; z-index: -1; inset: 0; }
+.mesa__platos { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(1.2rem, 2.6vw, 2.5rem); max-width: 68rem; margin: 0 auto; }
+.servido { position: relative; display: grid; grid-template-columns: .95fr 1fr; min-height: 20rem; overflow: hidden; border-radius: 4px; background: #fff; box-shadow: 0 2px 3px rgba(10, 29, 44, .4), 0 22px 40px rgba(10, 29, 44, .38); }
+.servido img { width: 100%; height: 100%; object-fit: cover; } .servido:not(.servido--grande) img { position: absolute; width: 47%; }
+.servido:not(.servido--grande) > div { grid-column: 2; align-self: end; }
+.servido > div { padding: clamp(1.2rem, 2vw, 1.9rem); } .servido h2 { margin-bottom: .5rem; font: 800 clamp(1.45rem, 2.1vw, 2rem)/1.02 var(--sans); font-stretch: 106%; letter-spacing: -.025em; color: var(--petroleo); text-wrap: balance; }
+.servido--grande { grid-row: 1 / 3; grid-template: 1fr auto / 1fr; } .servido--grande img { position: absolute; inset: 0; object-position: 50% 62%; }
+.servido--grande > div { position: relative; grid-row: 2; max-width: 30rem; background: var(--petroleo); color: #fff; } .servido--grande h2 { color: #fff; font-size: clamp(1.9rem, 3.3vw, 3.1rem); }
+
+/* ---------- 4 · Sedes ---------- */
+.sedes { position: relative; display: grid; grid-template-columns: 24% 47% 1fr; grid-template-rows: 9rem minmax(24rem, 60vh) 13rem; background: var(--papel); }
+.sedes__col { grid-area: 2 / 1 / 4 / 2; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 2.5rem var(--lado) 3.2rem; background: var(--petroleo); color: #fff; }
+.sedes h2 { writing-mode: vertical-rl; rotate: 180deg; align-self: flex-start; font: 800 clamp(3rem, 8vh, 6.4rem)/.9 var(--sans); font-stretch: 106%; letter-spacing: -.04em; white-space: nowrap; }
+.sedes__col p { padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .4); font-weight: 500; }
+.sedes__foto { grid-area: 1 / 2 / 3 / 3; position: relative; overflow: hidden; } .sedes__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.sedes .sale { position: absolute; inset: 0; animation: correr .8s cubic-bezier(.76, 0, .24, 1) forwards; } @keyframes correr { to { clip-path: inset(0 100% 0 0); } }
+.sedes__venecitas { grid-area: 3 / 2 / 4 / 4; min-width: 0; min-height: 0; }
+.sedes__panel { grid-area: 2 / 3 / 4 / 4; z-index: 2; align-self: end; margin: 0 var(--lado) 3.2rem -5rem; padding: clamp(1.4rem, 2.2vw, 2.2rem); background: var(--petroleo-2); color: #fff; box-shadow: 0 24px 50px rgba(10, 29, 44, .45); }
+.sedes__tabs { display: flex; gap: 1.4rem; margin-bottom: 1.2rem; } .sedes__tabs button { min-height: 2.75rem; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 700; font-size: 1.15rem; opacity: .72; } .sedes__tabs button[aria-pressed=true] { border-color: var(--celeste); opacity: 1; }
+.sedes__mini { position: relative; } .sedes__mini img { width: 100%; height: clamp(12rem, 31vh, 19rem); object-fit: cover; object-position: 50% 42%; } .sedes__mini .flecha { position: absolute; z-index: 2; right: -1.6rem; top: 50%; translate: 0 -50%; }
+.sedes__cuenta { display: flex; justify-content: flex-end; align-items: center; gap: .8rem; margin: .9rem 0 .6rem; font-size: 1rem; } .sedes__cuenta i { width: 2rem; height: 1px; background: rgba(255, 255, 255, .6); }
+.sedes__dir { font: 800 clamp(1.3rem, 1.8vw, 1.7rem)/1.12 var(--sans); letter-spacing: -.02em; text-wrap: balance; } .sedes__panel [data-barrio] { margin: .35rem 0 1.3rem; }
+
+/* ---------- 5 · Pie ---------- */
+.pie { background: var(--noche); color: #fff; } .pie__guarda { height: clamp(6rem, 11vw, 9.5rem); }
+.pie__logo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2.5rem; padding: 4.5rem var(--lado) 0; } .pie__logo::before, .pie__logo::after { content: ""; height: 1px; background: rgba(255, 255, 255, .28); } .pie__logo svg { width: clamp(11rem, 19vw, 17rem); }
+.pie__cols { display: grid; grid-template-columns: auto auto 1fr; gap: 2.5rem clamp(3rem, 7vw, 7rem); padding: 3.2rem var(--lado) 4.5rem; }
+.pie nav, .pie address { display: grid; align-content: start; gap: .9rem; font-style: normal; font-size: 1.2rem; font-weight: 500; line-height: 1.25; } .pie__cols a { text-decoration: none; } .pie nav a:hover, .pie address a:hover { text-decoration: underline; text-underline-offset: .25em; } .pie small { display: block; color: #a9bac6; font-size: 1rem; font-weight: 400; }
+.pie__seguir { display: grid; justify-items: end; gap: .45rem; text-align: right; overflow: hidden; } .pie__seguir b { font: 900 clamp(3rem, 7.4vw, 7rem)/.95 var(--sans); font-stretch: 108%; letter-spacing: -.045em; transition: translate .28s ease-in, opacity .28s; } .pie__seguir b.gira { translate: 0 -40%; opacity: 0; } .pie__seguir:hover b { color: var(--celeste); }
+.pie__base { padding: 1.4rem var(--lado); border-top: 1px solid rgba(255, 255, 255, .16); color: #a9bac6; font-size: 1rem; }
+
+/* ---------- Tableta y teléfono ---------- */
+@media (max-width: 1000px) {
+  .mesa__platos { grid-template: auto / 1fr; } .servido--grande { grid-row: auto; min-height: 38rem; }
+  .sedes { grid-template-columns: 6.5rem 1fr; grid-template-rows: 4rem 26rem auto; } .sedes__col { grid-area: 1 / 1 / 3 / 2; padding: 2rem 1rem; align-items: center; } .sedes h2 { font-size: clamp(3rem, 9vw, 3.8rem); } .sedes__col p { display: none; }
+  .sedes__foto { grid-area: 1 / 2 / 3 / 3; margin: 0; } .sedes__venecitas { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% - 30rem); } .sedes__panel { grid-area: 3 / 1 / 4 / 3; margin: -3rem var(--lado) 2.5rem; padding-right: 2.2rem; }
+  .pie__cols { grid-template-columns: auto 1fr; } .pie__seguir { grid-column: 1 / 3; justify-items: start; text-align: left; }
 }
-/* Sección del café: alta (varias pantallas). La madera va en el escenario sticky; la sección queda lisa. */
-.tr .cf-story--dark { background: #2c2b2a; }
-
-/* ---------- Marca ---------- */
-.tr-logo { font: 400 2rem/1 var(--script); letter-spacing: 0; text-decoration: none; }
-.tr-logo small { margin-left: .5rem; font: 400 1rem/1 var(--script); letter-spacing: 0; text-transform: none; opacity: .75; }
-.tr .cf-nav { --caramel: #f4f2ef; }
-.tr .cf-nav__cta, .tr .cf-burger { background: #f4f2ef; color: var(--ink); }
-.tr .cf-nav.is-solid .cf-nav__cta, .tr .cf-nav.is-solid .cf-burger { background: var(--ink); color: #f4f2ef; }
-@media (max-width: 760px) { .tr .cf-nav.is-open .cf-burger { background: #f4f2ef; color: var(--ink); } }
-.tr .cf-drawer { background-color: #3b3a39; }
-.tr .cf-drawer li a { font-family: var(--script); font-weight: 400; font-size: clamp(3rem, 15vw, 4.6rem); }
-
-/* ---------- Móvil: barra oscura de vidrio + menú con índice ---------- */
-@media (max-width: 760px) {
-  .tr .cf-nav { padding: .65rem 1rem; }
-  .tr .cf-nav .tr-logo { font-size: 1.85rem; text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
-  /* Al bajar: vidrio oscuro (madera), no crema — la marca es blanca sobre gris. */
-  .tr .cf-nav.is-solid { background: rgba(35, 34, 33, .78); color: #f4f2ef; box-shadow: 0 1px 0 rgba(255, 255, 255, .08), 0 10px 30px rgba(0, 0, 0, .25); }
-  .tr .cf-nav.is-solid .tr-logo { text-shadow: none; }
-  .tr .cf-nav.is-open, .tr .cf-nav.is-open.is-solid { background: transparent; box-shadow: none; color: #f4f2ef; }
-  /* Botón: círculo claro con dos líneas desparejas que se cruzan en una X. */
-  .tr .cf-burger, .tr .cf-nav.is-solid .cf-burger, .tr .cf-nav.is-open .cf-burger { position: relative; display: block; width: 2.75rem; height: 2.75rem; background: #f4f2ef; color: var(--ink); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
-  .tr .cf-burger span { position: absolute; top: 50%; right: .8rem; width: 1.15rem; height: 2px; margin: -1px 0 0; border-radius: 2px; transition: transform .45s cubic-bezier(.65, 0, .35, 1), width .45s cubic-bezier(.65, 0, .35, 1); }
-  .tr .cf-burger span:nth-child(1) { transform: translateY(-3.5px); }
-  .tr .cf-burger span:nth-child(2) { display: none; }
-  .tr .cf-burger span:nth-child(3) { width: .7rem; transform: translateY(3.5px); }
-  .tr .cf-nav.is-open .cf-burger span:nth-child(1) { transform: rotate(45deg); }
-  .tr .cf-nav.is-open .cf-burger span:nth-child(3) { width: 1.15rem; transform: rotate(-45deg); }
-
-  .tr .cf-drawer { align-content: stretch; grid-template-rows: 1fr auto; gap: 2rem; padding: 6.5rem 1.25rem 2rem;
-    clip-path: circle(0% at calc(100% - 2.375rem) 2.025rem); }
-  .tr .cf-drawer.is-open { clip-path: circle(150% at calc(100% - 2.375rem) 2.025rem); }
-  .tr .cf-drawer nav { align-self: center; }
-  .tr .cf-drawer ul { gap: 0; counter-reset: tr-menu; border-top: 1px solid rgba(255, 255, 255, .14); }
-  .tr .cf-drawer li { border-bottom: 1px solid rgba(255, 255, 255, .14); }
-  .tr .cf-drawer li a { display: grid; grid-template-columns: 2rem 1fr; grid-template-rows: auto auto; align-items: baseline; column-gap: .4rem; padding: .85rem 0 .9rem; color: #f4f2ef; font-size: clamp(2.5rem, 12.5vw, 3.6rem); line-height: 1; }
-  .tr .cf-drawer li a::before { counter-increment: tr-menu; content: counter(tr-menu, decimal-leading-zero); grid-row: 1 / 3; align-self: start; padding-top: .55rem; color: var(--c3-accent); font: 500 .68rem/1 var(--mono); letter-spacing: .12em; }
-  .tr .cf-drawer li a span { text-shadow: 0 4px 20px rgba(0, 0, 0, .4); }
-  .tr .cf-drawer li a small { grid-column: 2; margin-top: .3rem; color: rgba(244, 242, 239, .58); font: 400 .82rem/1.3 var(--sans); letter-spacing: 0; }
-  .tr .cf-drawer li a:active span { color: var(--c3-accent); }
-  .tr-drawer__pie { display: flex; align-items: end; justify-content: space-between; gap: 1rem; opacity: 0; transform: translateY(.8rem); transition: opacity .4s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
-  .cf-drawer.is-open .tr-drawer__pie { opacity: 1; transform: none; transition-delay: .55s; }
-  .tr .cf-drawer .tr-drawer__pie p { color: rgba(244, 242, 239, .66); font: 500 .66rem/1.8 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-  .tr-drawer__pie a { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.2rem; border-radius: 999px; background: #f4f2ef; color: var(--ink); font: 600 .88rem/1 var(--sans); text-decoration: none; }
+@media (max-width: 700px) {
+  :root { --alto: 4rem; }
+  .barra__logo { width: 7.2rem; } .pildora { padding: .55rem .8rem; font-size: 1rem; } .aviso { font-size: .95rem; } .aviso b { width: 100%; }
+  .menu { grid-template-columns: 1fr; gap: 1.2rem; } .menu nav { grid-row: auto; align-self: center; }
+  .fachada { grid-template-rows: 15rem 1fr; height: calc(100svh - 4.3rem); min-height: 34rem; } .vidriera { grid-template-columns: 1fr; padding: 0; } .pano--izq, .pano--der { display: none; }
+  .cartel__logo { width: 78vw; } .cartel p { letter-spacing: .14em; } .fachada .pizarra { left: 1rem; bottom: -1.6rem; font-size: 1.25rem; }
+  .lugar { height: 40rem; } .lugar h2 { top: 4.4rem; font-size: 18.5vw; } .lugar__milk { left: auto; right: -.6rem; translate: 0 calc(var(--corre, 0) * -2rem); height: 27rem; } .lugar__pie { max-width: 10.5rem; font-size: 1.0625rem; } .lugar__pie .boton { padding: 1rem 1.1rem; line-height: 1.15; }
+  .productos__cab:not(.productos__cab--sola) { display: grid; gap: 2rem; } .productos__cab--sola { justify-content: flex-start; }
+  .riel li { flex-basis: 62vw; } .riel figure { height: 19rem; } .riel > .flecha { display: none; }
+  .servido { min-height: 15rem; } .servido--grande { min-height: 32rem; }
+  .pie__cols { grid-template-columns: 1fr; } .pie__seguir { grid-column: auto; } .pie__logo { gap: 1.2rem; }
 }
-@media (min-width: 761px) { .tr-drawer__pie { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; } }
 
-/* ---------- Hero: madera + granos 3D + logo en texto ---------- */
-.tr .cf-hero__fallback h1, .tr .c3-hero h1 { max-width: none; font: 400 clamp(5rem, 17vw, 12rem)/.9 var(--script); letter-spacing: 0; text-shadow: 0 6px 30px rgba(0, 0, 0, .45); }
-.tr .c3-hero small, .tr .cf-hero__fallback .cf-kicker { font: 400 clamp(1.5rem, 3.2vw, 2.2rem)/1 var(--script); letter-spacing: 0; text-transform: none; color: #e9e6e2; }
-.tr .c3-hero small { transform: translate(-28%, .9em) rotate(-4deg); }
-.tr .c3-hero p { color: rgba(244, 242, 239, .78); }
-.tr .c3-hero p b { display: block; margin-bottom: .3rem; color: #fff; font: 400 clamp(1.5rem, 3vw, 2rem)/1 var(--script); }
-.tr .c3-hero a { background: #f4f2ef; color: var(--ink); }
-
-/* ---------- Títulos con un toque script ---------- */
-.tr-script { font-family: var(--script); font-weight: 400; letter-spacing: 0; }
-.tr .cf-features__title em, .tr .cf-work h2 em, .tr .cf-outro h2 em, .tr .cf-top h2 em { font: 400 1.15em/1 var(--script); font-style: normal; color: var(--caramel); }
-.tr .cf-overview__text em { font-style: normal; color: var(--caramel); }
-.tr .cf-work, .tr .cf-outro, .tr .cf-footer { background-color: #232221; }
-/* "Para tomar acá o llevar": panel liso (sin textura, así no hay mosaico) que sube por encima del final de la
-   escena del café; las esquinas redondeadas quedan sobre la madera en vez de sobre el fondo claro. */
-.tr .cf-work {
-  z-index: 2; margin-top: calc(-1 * clamp(2rem, 5vw, 4rem));
-  background-image: radial-gradient(70% 420px at 50% 0, rgba(255, 255, 255, .07), transparent 70%);
-  border-top: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 -24px 60px rgba(0, 0, 0, .5);
-}
-.tr-work-head { display: grid; gap: 1.2rem; align-items: end; margin-bottom: clamp(3rem, 7vh, 5rem); }
-@media (min-width: 760px) { .tr-work-head { grid-template-columns: 1.3fr 1fr; gap: 3rem; } }
-.tr-work-head .cf-kicker { color: var(--caramel); }
-.tr .tr-work-head h2 { margin: 0; line-height: 1; }
-.tr .tr-work-head h2 em { display: block; margin-top: .1em; font-size: 1.3em; line-height: .9; }
-.tr-work-head p { margin: 0; max-width: 34ch; color: #b9b4ad; font: 400 1rem/1.6 var(--sans); }
-.tr-work-head p::before { content: ""; display: block; width: 2.5rem; height: 1px; margin-bottom: 1rem; background: var(--caramel); }
-.tr .cf-card p { color: #c9c5bf; }
-
-/* ---------- Vitrina de helados (dentro de la portada con clip-path) ---------- */
-.tr-vitrina { position: absolute; inset: 0; display: grid; align-content: center; gap: clamp(2rem, 4.5vw, 3rem); padding: 4% 5% 7%;
-  background: linear-gradient(180deg, #d9dde0 0%, #f4f6f7 18%, #e7eaec 60%, #c9ced2 100%); }
-.tr-vitrina::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .55) 42%, transparent 52%); pointer-events: none; z-index: 2; }
-.tr-vitrina__row { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.6rem, 1.6vw, 1.2rem); }
-.tr-tub { position: relative; aspect-ratio: 5 / 3; border-radius: .6rem; background: #b9bfc4; padding: 5%; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .12), 0 10px 18px rgba(0, 0, 0, .15); }
-.tr-tub i { position: absolute; inset: 7% 5% 12%; border-radius: 40% 45% 30% 35% / 55% 50% 30% 30%;
-  background: radial-gradient(60% 50% at 35% 30%, rgba(255, 255, 255, .55), transparent 60%), conic-gradient(from 40deg at 55% 55%, var(--a), var(--b), var(--a), var(--b), var(--a)); }
-.tr-tub i::after { content: ""; position: absolute; inset: 22% 18%; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .28); border-left-color: transparent; transform: rotate(-20deg); }
-.tr-tub span { position: absolute; left: 0; right: 0; bottom: -1.5em; text-align: center; color: #2b2a29; font: 400 clamp(.9rem, 1.6vw, 1.25rem)/1 var(--script); white-space: nowrap; }
-.tr .cf-frame { background: #e7eaec; }
-.tr .cf-frame__label { color: #2b2a29; font-family: var(--script); font-size: 1.4rem; letter-spacing: 0; text-transform: none; z-index: 3; }
-/* Móvil: una sola grilla de 2×3 (sin menta ni banana) y el cartelito de cada sabor pinchado sobre la batea,
-   así los nombres no ocupan alto extra ni se pisan con la fila de abajo o con la leyenda del cuadro. */
-@media (max-width: 640px) {
-  .tr-vitrina { grid-template-columns: repeat(2, 1fr); align-content: center; gap: 1.1rem .7rem; padding: 10% 7% 27%; }
-  .tr-vitrina__row { display: contents; }
-  .tr-vitrina__row:last-child .tr-tub:nth-child(n+3) { display: none; }
-  .tr-tub { aspect-ratio: 3 / 2; }
-  .tr-tub span { left: 50%; right: auto; bottom: -.55rem; transform: translateX(-50%); padding: .28rem .6rem .32rem; border-radius: .35rem;
-    background: #fbfaf8; box-shadow: 0 3px 8px rgba(0, 0, 0, .16); font-size: .95rem; z-index: 1; }
-  .tr .cf-frame__label { left: 50%; right: auto; bottom: 1.1rem; transform: translateX(-50%); padding: .45rem .95rem .5rem; border-radius: 999px;
-    background: rgba(35, 34, 33, .86); color: #f4f2ef; white-space: nowrap; font-size: 1.15rem; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-}
-
-/* Sabores (variables de color reutilizadas por la vitrina, el acordeón y las tarjetas) */
-.f-ddl { --a: #c48a4f; --b: #8f5a2c; }
-.f-choc { --a: #6b3f26; --b: #3d2216; }
-.f-frutilla { --a: #f2a3b3; --b: #d9536f; }
-.f-pista { --a: #b9cf8a; --b: #8aa75a; }
-.f-limon { --a: #f6f0b4; --b: #e6d76a; }
-.f-vainilla { --a: #f7ecd2; --b: #e9d3a3; }
-.f-menta { --a: #bfe6d6; --b: #3c2a22; }
-.f-banana { --a: #f3e3a0; --b: #c9924e; }
-
-/* ---------- Fondos del acordeón: remolinos de sabor ---------- */
-.tr-swirl { display: block; width: 100%; height: 100%;
-  background:
-    radial-gradient(40% 55% at 70% 45%, rgba(255, 255, 255, .25), transparent 60%),
-    conic-gradient(from 0deg at 72% 50%, var(--a), var(--b), var(--a), var(--b), var(--a), var(--b), var(--a)); filter: saturate(1.05); }
-.tr .cf-item__bg { width: 42%; }
-
-/* ---------- Arte de las tarjetas ---------- */
-.tr-art { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(90% 70% at 50% 35%, #4a4947, #2a2928 70%); }
-.tr-art--light { background: radial-gradient(90% 70% at 50% 35%, #fbfaf8, #dcd8d2 75%); }
-/* Cucurucho, potes y tazas: ilustraciones SVG en línea (ver index.html) */
-.tr-svg-text { font-family: var(--script); }
-.tr-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tr-steam-p { fill: none; stroke-width: 10; stroke-linecap: round; filter: blur(5px); opacity: 0;
-  transform-box: fill-box; transform-origin: 50% 100%; animation: tr-steam 3.6s ease-in-out infinite; }
-.tr-steam-p:nth-of-type(2) { animation-delay: -1.2s; } .tr-steam-p:nth-of-type(3) { animation-delay: -2.4s; }
-@keyframes tr-steam { 0% { transform: translateY(18px) scaleY(.7); opacity: 0; } 35% { opacity: .6; } 100% { transform: translateY(-26px) scaleY(1.05) skewX(-8deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .tr-steam-p { animation: none; opacity: .5; } }
-
-
-/* ---------- Sedes ---------- */
-.tr .cf-visit h3 { color: var(--ink); font: 400 1.9rem/1 var(--script); letter-spacing: 0; text-transform: none; }
-.tr-ig { display: inline-flex; align-items: center; gap: .5rem; }
-.tr-ig svg { width: 1.1em; height: 1.1em; }
+/* La copa se sale de la banda, pero no ensancha la página en el celular */
+.lugar { overflow-x: clip; }
+.pildora { white-space: nowrap; }
+@media (max-width: 700px) { .pildora { padding: .5rem .7rem; font-size: .9rem; } .barra__logo { width: 6.6rem; } }
+@media (min-width: 701px) { .sedes__dir { min-height: 2.24em; } }
+@media (min-width: 701px) and (max-width: 1000px) { .lugar h2 { font-size: 11.5vw; } .lugar__milk { left: 80%; } }
+@media (max-width: 1000px) { .sedes h2 { font-size: 2.9rem; } }

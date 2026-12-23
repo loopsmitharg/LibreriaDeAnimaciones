@@ -3,345 +3,157 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Traiano · Helados y café — Un lugar exquisito</title>
-  <meta name="description" content="Traiano: helados artesanales y café en CABA. Abrimos todos los días." />
+  <title>Traiano · Café y helados artesanales en Recoleta y Núñez</title>
+  <meta name="description" content="Traiano: café y helados artesanales en Buenos Aires. Laprida 2102, Recoleta, y Av. Comodoro Martín Rivadavia 2096, Núñez. Abrimos todos los días." />
+  <meta name="theme-color" content="#173f5c" />
   <link rel="icon" href="logo-referencia.jpg" />
-  <!-- Script del logo: Yellowtail (Google Fonts). Si no carga, cae en una cursiva del sistema. -->
+  <!-- Archivo: la palo seco ancha del cartel ("CAFE & HELADOS"). Caveat Brush: la tiza de las pizarras. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap" />
-  <link rel="stylesheet" href="../../assets/css/fonts.css" />
-  <link rel="stylesheet" href="../../assets/css/shell.css" />
-  <link rel="stylesheet" href="../../animaciones/coffee-3d/styles/scene.css" />
-  <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&amp;family=Caveat+Brush&amp;display=swap" />
   <link rel="stylesheet" href="traiano.css" />
-  <script>document.documentElement.classList.add('cf-js');</script>
-  <script defer src="../../assets/vendor/gsap.min.js"></script>
-  <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
-  <script type="importmap">{"imports":{"three":"../../assets/vendor/three/build/three.module.js","three/addons/":"../../assets/vendor/three/jsm/","cannon-es":"../../assets/vendor/cannon-es/cannon-es.js"}}</script>
-  <script type="module" src="../../animaciones/cafeteria-ejemplo/shared/scenes.js"></script>
+  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="traiano.js"></script>
 </head>
-<body class="tr">
-  <header class="cf-nav" data-nav>
-    <a class="cf-logo tr-logo" href="#inicio">Traiano</a>
-    <nav class="cf-nav__links" aria-label="Principal">
-      <a href="#sabores">Helados</a>
+<body>
+  <!-- El logo real, vectorizado de sus reels. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 1000 272"><path fill-rule="evenodd" d="M245.8,1.3C243.3,1.8,239.7,3.4,237.8,4.3C233.8,6.2,227.4,10.4,222,12.7C216.8,14.8,210.8,16.8,205.5,17.8C199.5,19.1,190.3,19.8,186.1,19.9C171.9,20.5,133.8,20.8,120.3,21.1C117.2,21.1,110.1,21.3,105,21.7C100.1,22.1,94.2,22.9,90.1,23.5C83.9,24.5,73,26.6,68,27.7C66,28.1,61.5,29.3,59.5,30C55.2,31.5,46.7,34.7,42.1,36.7C39.4,37.9,34.9,40.5,32.2,42.2C30.4,43.3,27.5,45.6,26,46.9C23.1,49.4,17.9,53.6,14.8,57.5C11.5,61.6,8.5,67.1,6.4,71.2C4.9,74.3,3.2,78.5,2.1,82.3C1,86.1,0.1,90.8,0,94C-0.1,99.2,0.6,108.8,1.3,113.3C1.7,115.2,3.5,119,4.6,120.9C6.6,124,10.7,129.5,13.2,132.1C14.5,133.6,17.5,135.6,19.6,136.7C22.2,138,25.8,139.6,28.9,140.2C32,140.7,35.8,140.8,38.5,140.2C40.8,139.7,43.5,137.9,45.5,136.6C47.9,135,51.5,132.3,53.1,130.9C53.6,130.5,54.5,129.2,54.9,128.4C55.6,127.3,56.6,125.3,56.8,124C57.1,122,57.1,118.7,56.7,116.8C56.5,115.6,55.3,113.7,54.5,112.7C53.3,111,50.5,108.3,49.1,107.1C46,104.4,38.9,99.4,35.7,96.4C34,94.7,31.4,91.2,30.1,88.9C29.2,87.3,28.2,84.4,27.9,82.6C27.6,79.9,27.6,75.4,28.1,72.8C28.3,71,29.6,68.1,30.5,66.6C32,64.1,34.7,60.4,36.9,57.8C38.8,55.6,41.7,52.6,43.7,51.3C47.4,48.8,54.2,45.1,59.2,42.8C63.5,40.8,69.2,38.4,73.5,37.4C79.3,36,87.9,34.8,94.1,34.5C101.9,34.2,113.5,34.8,120.3,35.3C132.3,36.4,156.4,39.4,166.2,40.7C169.1,41.1,176.2,42.9,179.3,43.3C186.7,44.1,203.2,45.5,210.6,45.8C213.6,46,219.9,45.5,223.4,45.1C228.8,44.5,237.2,43.5,243,42.2C247.5,41.3,253.9,39.3,258,37.6C260.9,36.4,264.9,33.9,267.6,31.8C269.9,30.2,272.8,27.6,274.4,25.5C275.5,24,276.5,21.1,276.9,19.3C277.2,18.3,277.1,16.4,276.9,15.2C276.6,13.7,275.9,11.8,275.2,10.4C274.5,9.1,273.4,7.8,272.3,6.7C271.2,5.6,269.7,4.6,268.5,4C266.9,3.1,264.4,2,262.4,1.4C260.5,0.7,257.9,0,256.3,0C253.5,0,248.8,0.5,245.8,1.3ZM517.9,17C515.2,17.9,511.7,19.8,509.6,21.7C507.8,23.2,506,26,505,28.2C504.1,30.1,503.5,33,503.3,34.8C503.1,37.7,503.1,42.6,503.6,45.3C503.9,47,505.4,49.8,506.5,51.1C508.5,53.4,513.2,57.6,515.8,59.3C517.2,60.2,520.2,61,522.2,61.2C524.6,61.3,528,60.9,530.4,60.3C532.3,59.8,534.9,58.7,536.6,57.5C538.5,56.1,540.8,53.9,542.2,52C543.8,49.7,545.6,45.5,546.4,43.3C546.7,42.4,546.8,40.4,546.7,39.2C546.7,37.5,546.5,34.7,546,33.2C545.2,30.7,543.7,26.8,541.9,24.3C540.1,22,536.4,19.6,534.8,18.3C534.2,17.9,532.6,17.2,531.9,17C530.4,16.6,527.7,16,526,16C523.7,16,520.2,16.2,517.9,17ZM125.4,43.3C123.3,44.1,120.4,46.3,118.8,47.6C117.8,48.3,116.3,50.1,115.7,50.9C114.3,53.1,111.4,57.8,110.1,60.8C108.3,64.8,106.2,71,105,75.4C104.1,78.6,103.3,84.1,102.9,86.7C101.9,93.5,100.3,109.4,99.3,115.9C96.4,134.8,87.9,181.7,85.3,200.4C84.5,206.4,84,219.8,83.8,227.8C83.7,238.5,84,257.9,84.4,264.8C84.5,265.7,85.6,268.2,86.5,269.2C87.1,269.9,88.8,270.6,89.7,270.9C90.2,271,91.1,271,91.8,271C92.4,270.9,93.3,270.8,93.8,270.6C94.6,270.2,96.2,269.4,96.6,268.7C97.4,267.3,98.5,263.9,98.7,262.6C99.7,256.9,101.1,241,102.3,234.6C105.4,218.2,112.5,184.1,117.1,164.3C120.4,150.6,125.5,131.5,130.3,116C135.3,99.5,144.7,75.6,147.5,65.4C148.1,63.4,147.5,57.2,147.2,54.9C147.1,54.2,146.4,52.7,145.9,52C145.1,50.9,144,49.5,142.9,48.4C141.8,47.3,140.6,46.2,139.4,45.4C138,44.6,136.3,43.8,134.9,43.4C133.9,43,132.2,42.7,131.2,42.7C129.7,42.7,126.9,42.7,125.4,43.3ZM197.3,64.9C194.8,65.5,192,66.8,189.9,68.2C187.8,69.6,185.8,71.8,184.3,73.6C183.1,75.1,181.6,77.4,180.9,78.9C179.6,81.6,177.4,86.6,176.7,89.8C176.1,92.2,176.2,95.6,176.5,98.4C176.7,101.3,177.2,105.3,178,107.3C180,111.9,186.2,121.9,188.2,125.9C188.7,126.9,189.5,129.6,189.9,131.2C190.3,133.2,190.7,135.7,190.6,137.8C190.5,140,189.8,143,189.3,144.3C187.4,149.9,180.8,165.8,179,171.3C178.6,172.4,178.2,175.7,178.3,177.1C178.4,178,179.3,179.5,180,180.2C181,181,182.8,182.1,184.1,182.4C185.2,182.7,186.8,182.5,187.8,182.2C188.7,182,190,181.1,190.4,180.5C191.7,178.9,194.4,174.4,195.2,172.3C197.4,167.2,201.6,154.1,203.5,149.7C203.9,148.9,205.4,146.9,206.5,146.3C208,145.5,211,145.3,212.4,145.2C215.6,145.1,222.8,145.1,225.5,145.2C226.3,145.3,228.3,145.9,229,146.2C229.3,146.3,229.8,147,229.9,147.3C230,147.9,230,149.5,230,150C229,155.8,225.3,173.5,224.3,181.7C223.8,186.2,223.9,194.5,223.9,199.3C224,202.2,224.2,207.1,224.8,210.1C225.7,214.4,227.8,221.3,229.2,225.3C230.1,227.7,232.1,231.8,233.4,234.1C234.3,235.6,235.9,237.6,237.2,239.2C238.6,240.7,240.2,242.6,241.7,243.5C243.7,244.8,247.3,246.4,249.7,247C251.5,247.4,254.2,247.3,256.3,247.1C258.2,246.9,260.9,246.3,262.3,245.7C265.1,244.5,270.9,241.8,273.4,239.5C277.5,235.9,283.7,227.8,286.6,224.1C287.7,222.6,290,219.1,290.9,217.4C293,213.7,297.2,204.4,298.8,201.3C299.1,200.8,300.3,199.4,300.9,199C301.2,198.8,302,198.5,302.3,198.6C303,198.8,304.4,199.5,304.7,200C305.6,201.6,306.7,206.1,307.5,208.3C308,209.5,309.1,211.8,309.8,212.7C311.6,215.3,315.8,220.9,318.5,223.7C320.2,225.6,323.3,228.1,325.7,229.6C328.6,231.5,333.5,233.8,335.8,234.8C336.6,235.2,338.4,235.7,339.6,235.9C341,236.1,342.7,236.3,344,236.1C345.7,235.9,348.6,235.3,349.8,234.7C352.8,233.1,358.3,229.6,361.7,226.8C364.7,224.4,368.1,220.7,370.4,218C373.5,214.2,378.3,206.5,380.4,204C380.8,203.5,382.4,202.7,383.4,202.7C384.3,202.7,385.8,203.7,386.2,204.2C387.7,206.3,390.6,212.5,392.5,215.4C393.6,217.2,395.7,219.8,397.4,221.5C399.4,223.6,402.6,226.2,404.5,227.6C405.5,228.3,407.3,229.4,408.7,229.8C410.3,230.2,412.6,230.2,413.9,230.1C414.8,230.1,416.4,229.8,417,229.5C419.1,228.5,424.2,225.6,426.6,223.8C430.3,220.9,435.4,216.2,439.2,212.3C442.6,208.7,447.2,202.6,449.2,200.4C449.6,200.1,450.8,199.2,451.6,199.2C452.2,199.1,453.4,199.9,453.6,200.3C454.9,202.9,457.3,210.8,459.2,214.4C460.4,216.6,463.8,220.1,465.2,221.7C465.7,222.2,467,223.2,467.7,223.5C469.2,224.2,472.1,225.4,474.2,225.9C476.6,226.4,480.2,226.6,482.1,226.6C483,226.6,485,226.2,485.8,225.8C487.9,225,492.6,223.1,494.7,221.7C498.5,219,505.7,213.1,509,209.7C515.3,203.2,528.1,187.4,532.4,182.6C532.8,182.2,534.4,181.2,535.1,180.9C535.4,180.8,536.3,180.7,536.7,180.9C537.4,181.2,538.8,182.3,539,182.8C540.3,185.2,542.2,192.3,544,195.6C546.7,200.6,552.1,208.7,555.3,212.7C557,214.9,560.7,218,563.5,219.9C566.1,221.6,569.8,223.4,572.3,224.1C573.9,224.7,576.6,224.8,578.6,224.6C580.8,224.4,583.8,223.7,585.6,223C588.4,221.8,593,219.7,595.8,217.7C599.2,215.1,603,211.2,605.9,207.9C609.3,204.3,613.6,197.9,615.6,195.7C616,195.3,617.2,194.5,618,194.6C618.8,194.6,620.1,195.4,620.4,195.9C621.8,198.4,624.8,206.1,626.6,209.5C627.6,211.2,629.6,214.3,631.1,215.9C633.2,218.2,636.7,221.4,639.3,223C641.1,224.2,644.2,225.5,646.6,225.5C649.1,225.6,652.2,224.2,654.2,223.2C657.1,221.9,661.2,219.6,663.8,217.6C667.1,215.2,671.4,211.3,674.3,208.3C676.5,206,679.3,201.5,680.9,199.7C681.5,199.1,683.1,197.6,683.9,197.5C684.3,197.4,685.1,198.2,685.4,198.7C685.7,199.3,686.1,200.5,686,201C685.9,202.9,684.6,207.3,684.5,210.2C684.4,212.9,684.7,216.7,685.3,218.7C685.6,219.9,687,221.8,687.9,222.6C688.6,223.1,689.9,223.5,690.8,223.6C691.9,223.8,693.6,223.8,694.4,223.7C694.8,223.7,695.6,223.5,696,223.3C696.6,222.8,697.9,221.6,698.2,221.1C700.1,217.6,704,208,707.3,201.9C710.9,195.5,716.2,187.3,719.2,183.1C726.6,172.8,744,149.7,751.3,140.6C753.7,137.6,760.2,131.4,763.1,128.1C764.6,126.2,766.7,122.2,768.5,120.4C769.6,119.2,772.5,117.9,773.6,116.9C776.2,114.7,780.8,109.4,783.6,107.2C785.3,105.8,788.9,104,790.6,103.2C791.3,102.9,792.7,102.5,793.7,102.4C794.8,102.4,796.1,102.4,796.9,102.9C797.7,103.3,798.4,104.5,798.6,105.3C798.9,106.3,798.7,108.1,798.5,109.1C798.1,110.8,797,113.8,796.3,115.4C795.1,118.1,792.4,123.4,791.1,125.5C786.7,132.2,775.5,147.5,770.3,155.2C767.6,159.2,762.5,167.4,760.2,171.4C759.2,173.1,757.3,176.9,756.6,178.8C755.2,182.9,752.7,191,751.6,195.5C751,198.2,750.4,202.7,750.3,205.8C750.2,208.5,750.2,212.1,750.8,214.5C751.7,217.7,754.4,222.9,755.5,225.1C755.8,225.7,756.9,227,757.5,227.6C758.5,228.5,760.1,229.8,761.4,230.2C763,230.8,765.5,231,767.2,231C769.5,230.9,773.4,230.6,775.2,229.9C779.4,228.3,787.5,224.3,792.5,221.3C798.5,217.5,806.6,211.3,811.5,207.4C814.5,205.1,818.9,201.2,822,198.2C824.8,195.5,828.8,190.8,830.6,189.2C830.9,188.9,832.3,188.4,832.8,188.3C833.1,188.3,833.8,188.6,833.9,188.8C834.3,189.3,835.1,190.6,835.2,191.2C835.7,192.9,836,197,836.6,199C837.6,202.5,839.5,208.1,841.2,212C842.6,215.1,844.8,219.3,846.6,221.9C847.8,223.7,850.4,226.4,851.9,227.6C855,230,861.9,234.3,865.1,236.2C866.4,237,869.4,238.5,871,238.9C874.1,239.6,879.6,240.5,883.4,240.6C886.7,240.6,891.2,240.2,894.1,239.5C898.3,238.4,904.2,236.4,908.7,234.4C913,232.5,918,229.7,921.5,227.5C926.4,224.4,933.1,219.6,938,215.5C943.5,210.8,949,202.8,954.8,199.4C959.4,196.7,968.1,196.7,972.8,195.2C975.7,194.2,980.6,192,983.1,190.3C987.2,187.5,994.7,180.7,997.4,178.3C997.9,177.8,998.9,176.3,999.2,175.5C999.6,174.3,1000.2,172.3,1000,170.9C999.8,169.6,998.9,167.9,998.1,167C997.4,166.4,996,165.9,995.1,165.7C993.9,165.4,992.3,165.3,991.1,165.4C990.1,165.6,988.5,166.2,987.9,166.6C985.1,168.6,977.2,175.3,974.4,177.3C973.9,177.6,972,178.1,971.2,178.3C970.8,178.3,969.9,178.2,969.7,177.9C969.2,177.4,968.5,176,968.6,175.4C969,173.5,971.3,169.2,972.2,166.3C973.1,163.6,974,159.8,974.1,157.5C974.5,153.2,974.5,143.9,974.4,140.1C974.4,138.8,973.9,136.1,973.4,134.4C972.8,132.4,971.7,129.5,971,128C969.3,124.7,965.2,117.2,963.2,114.1C962.5,112.9,960.4,110.6,959.1,109.3C958.1,108.4,956.1,107.1,955.2,106.7C951.8,104.9,944.1,100.7,938.5,99C932.4,97.2,924,96.1,918.5,95.6C915.1,95.3,909.8,95.4,905.8,95.9C901.4,96.5,895.7,98.1,892.1,99.2C889.8,99.8,886.1,100.9,883.8,102C880.9,103.5,876.8,105.9,874.2,107.8C870.5,110.4,864.9,114.9,862,117.5C860.6,118.8,858.1,121.9,857,123.5C854.6,126.6,850.5,132.2,848,136.4C845.2,141.3,842.5,148.2,839.9,152.5C836.1,158.8,828.6,169.3,824.8,174.6C823,177.1,819.6,181.4,816.8,184.2C814.4,186.6,810.8,188.8,808.3,191C806.2,192.9,803.5,196.2,801.7,197.7C798.1,200.6,790.1,206.5,786.6,208.9C785.5,209.7,782.7,211.5,781.2,212C780.3,212.3,778.4,212.2,777.6,211.9C777,211.6,776.2,210.4,776,209.9C775.8,209.6,775.8,208.8,775.9,208.6C776.6,207.3,778.9,203.5,780.1,202.2C783.1,198.8,790,192.8,794.4,188.1C798.5,183.7,803.3,178.6,806.5,173.9C810.5,168.3,815,160.5,817.9,154.6C820.1,150.1,822.4,143.8,823.9,138.6C825.5,132.9,826.9,124.8,827.5,120.3C827.7,118.2,827.5,114.4,827.2,111.6C826.9,108.7,826.2,104.9,825.8,102.8C825.6,101.9,825.2,100.1,824.7,99C824.1,97.7,823,95.7,822.2,94.8C820.5,92.9,816.4,89,814.4,87.4C813.5,86.7,811.5,85.7,810.1,85.2C808.5,84.6,806.1,84,804.5,83.9C802.1,83.7,798.1,83.7,795.7,83.9C794.1,84,791.2,84.5,790,85.1C786.9,86.5,781.1,89.8,777.6,92.4C773.4,95.6,768.7,100.3,765.1,104C762.1,107,757.8,112.2,755.6,114.2C755,114.8,752.9,116.1,752.2,116.1C751.8,116.1,751.2,114.4,751.3,114C751.7,112,753.7,107.4,754.3,104.4C754.9,102,755.1,98.2,755.2,96.2C755.2,95.3,754.8,93.4,754.4,92.5C753.7,91,752.3,88.8,751,87.2C749.7,85.6,748.1,84.1,746.4,83C744.6,81.9,742.4,80.8,740.5,80.4C739,80.1,736.5,80.4,735.2,80.7C732.7,81.2,727.8,82.4,725.2,83.9C723.3,84.9,721.1,87.7,719.8,89.3C718.9,90.4,717.6,92.6,717.3,93.6C715.7,97.6,712.4,107.3,710.6,113.1C708.2,120.6,705.2,132.7,703.3,138.5C702.6,140.7,700.3,145.7,699.2,147.7C696,153,688.2,165.2,684.6,170.4C683.2,172.5,679.5,176.6,677.9,179C675.1,183.2,670.8,191.3,667.8,195.3C666.2,197.6,662.1,201.2,660.2,203C659.3,203.7,657.6,205.1,656.4,205.8C655.5,206.3,654,206.9,653.1,207.1C652.7,207.2,651.9,207,651.4,206.7C650.9,206.4,650.2,205.8,650.1,205.5C649.7,204.6,649.2,202.6,649.2,201.5C649.2,199.7,649.7,196.5,650,195C651,191.1,653.4,182.6,654.9,177.9C655.9,174.7,657.9,169.5,659,166.8C661.3,161.4,666,151.4,668.6,145.6C670.3,142,673.3,135.8,675.1,132.3C678.2,126.4,685.2,115,687.6,109.7C688.4,107.8,689.2,103.1,689.4,100.6C689.5,98.9,689.1,96.3,688.6,94.6C688.3,93.2,687.5,91.3,686.7,90.1C685.7,88.6,684,86.6,682.7,85.3C681.7,84.4,680.3,83.3,678.9,82.5C677.5,81.7,675.9,81,674.4,80.7C672.7,80.4,670.4,80.3,668.7,80.5C666.7,80.7,663.9,81.3,662.1,82C660.8,82.5,659,83.7,657.9,84.5C656.3,85.8,653.8,88.8,652.3,89.8C651.7,90.2,650.1,90.5,649.1,90.3C648.1,90.1,646.9,89.1,646.4,88.7C644.7,87.2,641.2,83,638.7,81.1C636.8,79.7,633.8,78.3,631.3,77.4C628.7,76.4,625.2,75.5,622.5,75.1C619.2,74.6,614.7,74.3,611.5,74.5C607.3,74.8,601.3,75.7,597.4,76.7C594.6,77.3,590.6,79,588,80.3C584.3,82.1,579,84.9,575.4,87.5C572.3,89.8,568.7,93.6,566.4,96C564.9,97.5,562.6,99.9,561.2,101.8C559.4,104.1,557,107.6,555.8,109.6C553.4,113.8,549.3,121.5,546.8,126.9C543.7,133.4,540.8,143,537.7,148.5C532.8,157.4,522.5,173.1,517.1,180.6C514.7,183.9,507.9,190.2,505.5,193C504.8,193.9,504,196.8,503.2,197.6C500.9,200.1,494.7,205.3,491.6,207.7C490.1,208.9,486.6,211.1,485,212C484.4,212.3,483,213,482.2,212.9C481.5,212.8,480.3,212,480.1,211.5C479.7,210.4,479.5,207.4,479.7,206.3C480.4,202.9,482.4,195.5,483.9,191.1C485.8,185.4,488.6,177.7,491,172C494,165.1,499.3,154.7,501.5,149.6C502.3,147.7,503.5,142.9,504.2,141.2C506.9,134.8,515,116.7,517.4,110.7C517.8,109.6,518.6,106.8,518.8,105C519,102.9,518.7,100.4,518.4,98.4C518.1,96.9,517.5,94.9,516.8,93.4C516.1,92.1,514.9,90.6,513.9,89.6C512.6,88.4,510.6,86.7,509.1,85.7C507.9,84.8,506.3,83.9,504.8,83.4C503.2,82.9,501.3,82.7,499.6,82.6C497.8,82.6,495.6,82.7,494,83.1C492.6,83.4,490.8,84.3,489.7,85.1C488.1,86,486.1,87.7,484.8,89C483.9,90,482.5,92,482.1,92.8C480.4,96.3,476.6,105.3,474.8,109.8C471.8,117.6,466.4,133.3,463.8,140.1C462.8,142.6,460,148.7,458.9,150.8C453.9,160.4,439.6,187.8,433.4,197.7C431.5,200.9,424.4,208,422.1,210.5C421.7,210.9,420.5,211.9,419.6,212.2C418.7,212.6,417.4,212.8,416.7,212.7C416.3,212.7,415.6,212.4,415.4,212.2C415,211.7,414.2,210.4,414.1,209.8C413.9,208.3,414.1,204.8,414.3,203.5C415.2,198.4,417.4,186.8,419.2,179.4C420.8,172.9,423.5,164.4,425.3,158.8C426.4,155.3,428.3,150.2,429.9,146C431.5,141.8,433.5,136.8,435,133.6C437.6,128.1,443.3,117.8,445.2,113C445.8,111.4,446.2,107.6,446.1,105C446.1,102.4,445.4,99.2,444.9,97.2C444.5,96,443.5,94.2,442.6,92.9C441.8,91.7,440.5,90.1,439.6,89.5C437.6,88.2,433.7,85.9,430.9,85.2C428.8,84.6,425.3,84.8,423.3,85C422,85.1,419.8,85.8,418.7,86.4C416.9,87.4,414.1,89.5,412.3,91C410.9,92.3,409.2,94.6,408,95.6C407.5,96,406.2,96.8,405.3,96.9C404.3,96.9,402.8,96.4,402.3,95.9C400.7,94.6,398.2,91,395.9,89.2C393.9,87.7,391,86.4,388.6,85.6C385.8,84.6,382.1,83.8,379.1,83.5C375.7,83.1,371.6,82.9,368.1,83.2C364.8,83.5,361.3,84.2,358,85.1C354.8,86,351,87.5,348.4,88.6C346.8,89.3,343.9,90.7,342.6,91.6C339.7,93.5,334.9,97,331.4,100.1C327.9,103.1,323.8,107,321.6,110C318.1,114.9,312.4,124.5,310.4,129.4C305.7,140.9,297.7,168,293.8,178.7C292.6,182.2,289,190.2,287.2,194C283.6,201.4,275.4,217.3,272.3,223C271.7,224.1,269.9,226.8,268.6,228.1C267.7,229.2,266.2,230.4,264.8,231.1C263.4,231.8,261.6,232.1,260.1,232.2C258.6,232.4,256.8,232.3,255.5,232C254.6,231.9,253.1,231.2,252.4,230.8C252,230.5,251.4,229.8,251.2,229.4C250.8,228.6,250.3,226.8,250.1,225.6C249.9,224.2,249.9,222.2,250,221.2C250.2,218.3,250.8,211.5,251.4,208.3C252.6,202,255.1,190.9,257.1,183.8C258.7,178.5,261.2,171.8,263.5,166C265.7,160.4,268.9,153.3,270.8,149.1C274.8,140.7,284.4,121.9,287.4,115.3C287.9,114.2,288.6,111.3,288.6,109.4C288.6,107.4,288.1,105,287.4,103.3C286.6,101.2,284.9,98.2,283.4,96.5C281.4,94.2,277.7,90.8,275.1,89.5C273.2,88.6,269.8,88.7,267.4,88.9C264.7,89.2,260.7,90.4,258.8,91.1C258.1,91.3,256.6,92.2,256.1,92.7C254.8,94.1,252.4,97.4,251.4,99C249.3,102.7,245,110.9,243.1,114.8C242.2,116.6,240.9,120.8,240,122.5C239.7,123.2,238.6,124.9,238,125.1C235.2,126.3,226.7,128.8,223.2,129.5C221.7,129.9,218.5,129.9,216.9,129.8C216,129.8,214.3,129.2,213.6,128.9C213.3,128.8,212.7,128.3,212.5,127.9C212.3,127.3,211.9,125.5,212,125C213.5,118.5,220.1,95.9,221.8,89.3C222,88.6,222.2,86.4,222.1,85.2C222.1,83.6,221.8,81,221.3,79.4C220.6,77.2,219.3,74,218,72C217,70.5,215,68.7,213.6,67.6C212.5,66.8,210.6,66,209.3,65.5C208.3,65.1,206.6,64.7,205.7,64.7C203.8,64.6,200,64.3,197.3,64.9ZM623.8,96.5C624.4,96.1,626,95.6,627,95.6C628.1,95.5,629.7,95.6,630.5,96C631.9,96.6,634.5,98.1,635.8,99.4C636.8,100.3,637.7,102.1,638.3,103.4C638.8,104.5,639.2,106,639.4,107.2C639.7,108.6,639.8,110.1,639.7,111.6C639.7,113,639.3,115,639.1,115.8C637.4,120.5,633,132.8,629.9,139.8C625.9,148.6,618,163.7,615.2,168.9C615,169.3,613.9,170.6,613.4,171C613,171.2,611.9,170.9,611.7,171.2C611.2,172.1,611,175.5,610.4,176.9C609.3,179.3,607,183.3,605.6,185.5C603.3,189.1,599.6,194.9,596.6,198.5C594.2,201.3,589.8,205.2,587.5,207.1C586.6,207.8,584.3,209,582.9,209.5C581.7,209.8,580,209.8,578.7,209.6C577.6,209.3,576,208.7,575.4,208C574.3,206.8,572.9,204.2,572.2,202.4C571.5,200.2,571,197.3,570.8,194.9C570.6,192.2,570.5,188.2,570.9,186.1C571.6,181.7,573.4,173.1,575.1,168.5C577.8,161.3,582.9,150.6,587.1,143C592,134,600.1,121.3,604.8,114.7C607,111.6,612.2,106.3,615.3,103.3C617.6,101.2,621.9,97.8,623.8,96.5ZM380.5,105.4C381,105,382.7,104.5,383.6,104.4C384.8,104.2,386.4,104.3,387.6,104.5C388.5,104.7,389.7,105,390.6,105.4C391.5,105.9,392.5,106.5,393.2,107.3C393.9,108,394.6,109.2,395,109.9C395.5,111.2,396.4,113.5,396.5,114.9C396.8,117.2,396.8,121.7,396.4,123.3C394.3,131.8,386.8,155.9,383.6,165.5C382.4,169.2,379.4,176.6,377.4,181.1C374.9,187,371,195.7,368.3,200.6C366.7,203.5,363.7,207.7,361,210.9C358.4,214,354.5,218,352.4,219.8C351.6,220.5,349.5,221.4,348.1,221.7C347.1,221.9,345.5,221.9,344.5,221.6C343.2,221.2,341.5,220.3,340.5,219.2C339.4,218.1,338.4,216.3,337.9,215.1C337.2,213.2,336.3,210.2,336,208C335.6,205.4,335.6,202.2,335.6,199.3C335.6,196.3,335.8,193.3,336.2,190.5C336.5,187.5,337.3,183.6,337.9,181.5C339.3,176.6,342.3,166.5,344.5,161.4C348.2,152.7,356.3,136.7,360.4,129.1C362.2,125.8,365.7,119.7,369.1,115.8C372.3,111.9,378.1,107.3,380.5,105.4ZM939.6,120.6C940.7,120.1,943.3,119.7,944.6,119.8C945.4,119.9,946.8,120.8,947.4,121.2C947.7,121.5,948.1,122.4,948.2,122.8C948.5,123.7,949,126,948.9,126.9C948.8,129.7,948.3,136.1,947.4,139.5C946,144.5,943.2,151.3,940.7,156.7C938,162.4,933.3,170.5,931.4,173.8C931.1,174.3,930.3,175.6,929.6,176.2C928.8,176.9,927.6,177.5,926.9,177.8C926.6,178,925.7,178,925.3,177.8C924.6,177.6,923,177,922.6,176.5C921.4,175.2,919.1,172.1,918.3,170.1C917.4,167.3,916.9,163,916.8,159.8C916.7,157.2,916.7,153.3,917.4,151.1C918.4,147.4,921.6,140.7,923.3,137.2C924.2,135.4,926.3,132,927.5,130.3C928.1,129.3,929.6,127.5,930.5,126.9C932.5,125.3,937.2,121.8,939.6,120.6ZM900.3,140.5C900.6,140.2,902.1,139.6,902.7,139.9C903.2,140.2,903.8,141.7,903.7,142.2C903.3,144.8,900.9,151.1,900.5,155.5C900.2,159.7,901.2,165.4,901.5,168.6C901.7,170.1,902.2,173.2,902.8,174.6C903.9,177.2,906.1,181.4,908.3,184.3C910.4,187.1,914.4,190.3,915.8,192C916.1,192.5,916.5,193.8,916.5,194.6C916.4,195.5,915.8,196.8,915.4,197.4C914.5,198.9,912.2,202.3,910.9,203.7C908.3,206.6,903,211.9,899.8,214.6C897.8,216.2,894.1,218.4,891.7,219.7C890,220.6,887.6,221.5,885.5,222.2C883.4,222.9,880.6,223.7,878.9,224C877.8,224.2,876,224.3,874.8,224.1C873.3,223.9,871.2,223.3,870,222.7C869.2,222.3,868,221.4,867.5,220.7C866.7,219.7,865.8,217.8,865.3,216.4C864.9,215.3,864.6,213.3,864.6,212.4C864.7,209.6,864.8,203.4,865.6,199.8C866.7,195,869.1,188.9,871.2,183.9C873.5,178.5,876.9,172.3,879.4,167.9C881.2,164.8,884.5,160.1,886.5,157.4C890,152.8,897.6,143.5,900.3,140.5Z"/></symbol></svg>
+
+  <a class="saltar" href="#productos">Ir a los productos</a>
+
+  <!-- Aviso: el horario de fiestas se muestra hasta el 1 de enero; después queda la frase de siempre (traiano.js) -->
+  <div class="aviso" data-aviso>
+    <p data-fiestas><b>Horarios de fiestas</b> <span>24 y 31: de 8 a 20 h</span> <span>25 y 1: de 15 a 23 h</span></p>
+    <button type="button" data-cerrar aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <header class="barra" data-barra>
+    <button class="hambur" type="button" data-hambur aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i><span class="sr">Menú</span></button>
+    <a class="barra__logo" href="#inicio" aria-label="Traiano, inicio" data-mini><svg viewBox="0 0 1000 272" aria-hidden="true"><use href="#logo"/></svg></a>
+    <a class="pildora" href="#sedes">Cómo llegar</a>
+  </header>
+
+  <div class="menu" id="menu" data-menu>
+    <nav aria-label="Principal">
+      <a href="#helados">Helados</a>
       <a href="#cafe">Café</a>
-      <a href="#pedidos">Para llevar</a>
+      <a href="#mesa">En la mesa</a>
       <a href="#sedes">Sedes</a>
     </nav>
-    <a class="cf-nav__cta" href="#sedes">Cómo llegar</a>
-    <button class="cf-burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span><b class="cf-sr">Abrir menú</b></button>
-  </header>
-  <div class="cf-drawer tr-wood" id="menu-movil" data-drawer>
-    <nav aria-label="Principal (móvil)"><ul>
-      <li><a href="#sabores"><span>Helados</span><small>Artesanales, hechos acá</small></a></li>
-      <li><a href="#cafe"><span>Café</span><small>Espresso, cortado, affogato</small></a></li>
-      <li><a href="#pedidos"><span>Para llevar</span><small>Cucuruchos y potes</small></a></li>
-      <li><a href="#sedes"><span>Sedes</span><small>Dónde y cuándo</small></a></li>
-    </ul></nav>
-    <div class="tr-drawer__pie">
-      <p>Abrimos todos los días<br />CABA</p>
-      <a href="https://www.instagram.com/traianoheladeriacafe/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a>
-    </div>
+    <p>Laprida 2102, Recoleta<br />Av. Comodoro Martín Rivadavia 2096, Núñez</p>
+    <a class="menu__ig" href="https://www.instagram.com/traianoheladeriacafe/" target="_blank" rel="noopener">@traianoheladeriacafe</a>
   </div>
 
   <main id="inicio">
-    <!-- Hero: madera gris como el logo + granos 3D (Coffee Product Hero) alrededor del nombre -->
-    <section class="cf-hero tr-wood">
-      <div class="cf-hero__fallback">
-        <span class="cf-kicker">helados y café</span>
-        <h1>Traiano</h1>
+    <!-- 1 · Video a pantalla completa → la fachada: cartel azul con el logo en relieve y los reels detrás del vidrio -->
+    <section class="fachada" aria-label="Traiano, café y helados">
+      <div class="cartel">
+        <h1 class="cartel__logo" data-cartel><span class="sr">Traiano</span><svg viewBox="0 0 1000 272" aria-hidden="true"><use class="canto" href="#logo" x="7" y="9"/><use href="#logo"/></svg></h1>
+        <p>Café <i>&amp;</i> helados</p>
       </div>
-      <div data-c3="hero" data-roast="dark" data-rig="side" data-fit="frame" style="position:absolute;inset:0">
-        <template data-c3-html>
-          <small>helados y café</small>
-          <h1>Traiano</h1>
-          <p><b>Un lugar exquisito</b>Helados artesanales y café, todos los días, en CABA.</p>
-          <a href="#sabores">Ver los sabores</a>
-        </template>
-      </div>
-      <span class="cf-scroll-cue">Bajá</span>
-    </section>
-
-    <section class="cf-overview">
-      <span class="cf-kicker" style="color:var(--muted)">La casa</span>
-      <p class="cf-overview__text" data-lines>En Traiano el helado se hace acá y el café se sirve como corresponde. Un lugar para frenar un rato, todos los días del año.</p>
-    </section>
-
-    <!-- Portada con clip-path: la vitrina de helados, en CSS -->
-    <section class="cf-frame-wrap" aria-label="Vitrina de helados">
-      <div class="cf-frame" data-frame>
-        <div class="cf-frame__media" data-frame-media>
-          <div class="tr-vitrina" aria-hidden="true">
-            <div class="tr-vitrina__row">
-              <div class="tr-tub f-ddl"><i></i><span>Dulce de leche</span></div>
-              <div class="tr-tub f-choc"><i></i><span>Chocolate</span></div>
-              <div class="tr-tub f-frutilla"><i></i><span>Frutilla</span></div>
-              <div class="tr-tub f-pista"><i></i><span>Pistacho</span></div>
-            </div>
-            <div class="tr-vitrina__row">
-              <div class="tr-tub f-limon"><i></i><span>Limón</span></div>
-              <div class="tr-tub f-vainilla"><i></i><span>Vainilla</span></div>
-              <div class="tr-tub f-menta"><i></i><span>Menta granizada</span></div>
-              <div class="tr-tub f-banana"><i></i><span>Banana split</span></div>
-            </div>
-          </div>
+      <div class="vidriera" data-vidriera>
+        <div class="pano pano--izq"><video src="video/helado.mp4" poster="video/helado.jpg" muted loop playsinline preload="none" aria-label="Armado de un vasito de helado con espátula"></video></div>
+        <div class="pano pano--puerta">
+          <video src="video/copas.mp4" poster="video/copas.jpg" muted loop playsinline preload="none" aria-label="Copas heladas y un milkshake en las mesas de la vereda"></video>
+          <span class="hoja" aria-hidden="true"></span><span class="hoja hoja--der" aria-hidden="true"></span>
         </div>
-        <span class="cf-frame__label">Helado artesanal, hecho acá</span>
+        <div class="pano pano--der"><video src="video/cafe.mp4" poster="video/cafe.jpg" muted loop playsinline preload="none" aria-label="Café con leche, tostados y pastelería del mostrador"></video></div>
       </div>
+      <a class="pizarra" href="#helados"><span>Helados</span><b>Traiano</b><span>100% artesanal</span></a>
+      <button class="pausa" type="button" data-pausa aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pausa__si" d="M8 5v14M16 5v14"/><path class="pausa__no" d="M8 5l11 7-11 7z"/></svg><span class="sr">Pausar los videos</span></button>
     </section>
 
-    <!-- Sabores: tarjetas-acordeón del Scroll de agencia -->
-    <section class="cf-features" id="sabores" aria-labelledby="t-sabores">
-      <h2 class="cf-features__title" id="t-sabores">Los <em>sabores</em></h2>
-      <ol class="cf-items" data-items>
-        <li class="cf-item is-open" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg f-ddl" aria-hidden="true" data-item-bg><i class="tr-swirl"></i></span>
-          <div class="cf-item__head"><h3>Dulces de leche</h3><span class="cf-item__num">01</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Dulce de leche, granizado, con brownie, con nuez y súper dulce de leche. El clásico que no puede faltar.</p>
-          </div></div>
-        </li>
-        <li class="cf-item" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg f-choc" aria-hidden="true" data-item-bg><i class="tr-swirl"></i></span>
-          <div class="cf-item__head"><h3>Chocolates</h3><span class="cf-item__num">02</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Chocolate, amargo, con almendras, suizo y blanco.</p>
-          </div></div>
-        </li>
-        <li class="cf-item" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg f-vainilla" aria-hidden="true" data-item-bg><i class="tr-swirl"></i></span>
-          <div class="cf-item__head"><h3>Cremas</h3><span class="cf-item__num">03</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Vainilla, sambayón, crema americana, tramontana, pistacho y menta granizada.</p>
-          </div></div>
-        </li>
-        <li class="cf-item" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg f-frutilla" aria-hidden="true" data-item-bg><i class="tr-swirl"></i></span>
-          <div class="cf-item__head"><h3>Frutales y al agua</h3><span class="cf-item__num">04</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Frutilla a la crema, frutos del bosque, limón, maracuyá y durazno. Opciones al agua, sin lactosa.</p>
-          </div></div>
-        </li>
-        <li class="cf-item" data-item>
-          <span class="cf-item__fill" aria-hidden="true"></span>
-          <span class="cf-item__bg f-banana" aria-hidden="true" data-item-bg><i class="tr-swirl"></i></span>
-          <div class="cf-item__head"><h3>Especiales de la casa</h3><span class="cf-item__num">05</span></div>
-          <div class="cf-item__acc"><div class="cf-item__content">
-            <p>Los sabores que van rotando según la temporada. Preguntá en el mostrador cuál está hoy.</p>
-            <a class="cf-more" href="https://www.instagram.com/traianoheladeriacafe/" target="_blank" rel="noopener">Ver novedades en Instagram <span aria-hidden="true">→</span></a>
-          </div></div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- Café: granos 3D que arman una taza con el scroll, sobre madera -->
-    <section class="cf-story cf-story--dark" id="cafe" aria-label="El café">
-      <div class="cf-story__intro">
-        <span class="cf-kicker">☕ Cafetería</span>
-        <h2>Y el café, <span class="tr-script" style="color:var(--c3-accent)">también</span></h2>
+    <!-- 2 · Banda con el producto que se sale: madera gris (el fondo de su logo) y el milkshake sobre el mostrador -->
+    <section class="lugar" data-lugar>
+      <div class="lugar__madera" aria-hidden="true"></div>
+      <h2><span>Un lugar</span> <span>exquisito</span></h2>
+      <img class="lugar__milk" src="img/milkshake.webp" width="420" height="1010" alt="Milkshake en copa alta con una bocha de helado de chocolate" />
+      <div class="lugar__pie">
+        <p>Café y helados artesanales. Abrimos todos los días.</p>
+        <a class="boton boton--claro" href="#sedes">Conocé las sedes</a>
       </div>
-      <div data-c3="assembly" data-c3-scroll data-roast="dark" data-rig="side" data-captions="textos-cafe"></div>
-      <script type="application/json" id="textos-cafe">[
-        { "at": 0.04, "to": 0.3, "kicker": "Espresso y compañía", "title": "Café de verdad", "text": "Espresso, cortado, lágrima, capuccino y latte, como te gusten." },
-        { "at": 0.36, "to": 0.62, "kicker": "Café + helado", "title": "Lo mejor de las dos casas", "text": "Affogato: un espresso caliente sobre una bocha de helado.", "side": "right" },
-        { "at": 0.74, "to": 1.1, "kicker": "Todos los días", "title": "Una taza te espera", "text": "", "side": "center" }
-      ]</script>
+      <div class="mostrador" aria-hidden="true"></div>
     </section>
 
-    <!-- Para llevar: tarjetas en dos columnas desfasadas -->
-    <section class="cf-work" id="pedidos">
-      <div class="cf-work__inner">
-        <div class="tr-work-head">
-          <div>
-            <span class="cf-kicker">Mostrador</span>
-            <h2>Para tomar acá <em>o llevar</em></h2>
-          </div>
-          <p>Del cucurucho al pote para la sobremesa, y un café para acompañar. Lo armamos en el momento.</p>
-        </div>
-        <div class="cf-cards">
-          <article class="cf-card" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">Helado</span>
-              <div class="tr-art" aria-hidden="true">
-                <!-- Cucurucho: barquillo con relieve en rombos, borde enrollado y dos bochas (dulce de leche y frutilla) -->
-                <svg class="tr-svg" viewBox="0 0 400 500">
-                  <defs>
-                    <linearGradient id="cn-wafer" x1="0" x2="1"><stop offset="0" stop-color="#b9793a"/><stop offset=".4" stop-color="#e7b46c"/><stop offset=".75" stop-color="#d49a52"/><stop offset="1" stop-color="#9c6128"/></linearGradient>
-                    <linearGradient id="cn-lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c27e"/><stop offset="1" stop-color="#b47434"/></linearGradient>
-                    <pattern id="cn-grid" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45 200 300)"><path d="M0 0H22M0 0V22" stroke="#8a5220" stroke-width="3" opacity=".55"/><path d="M2 2H22M2 2V22" stroke="#f6d39b" stroke-width="1" opacity=".5"/></pattern>
-                    <clipPath id="cn-clip"><path d="M126 270 L274 270 L206 468 Q200 480 194 468 Z"/></clipPath>
-                    <radialGradient id="cn-ddl" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#e2ad74"/><stop offset=".55" stop-color="#c48a4f"/><stop offset="1" stop-color="#8a5629"/></radialGradient>
-                    <radialGradient id="cn-fru" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fbd0d8"/><stop offset=".5" stop-color="#f2a3b3"/><stop offset="1" stop-color="#c9566f"/></radialGradient>
-                    <filter id="cn-blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
-                  </defs>
-                  <ellipse cx="200" cy="474" rx="46" ry="8" fill="#000" opacity=".45" filter="url(#cn-blur)"/>
-                  <path d="M126 270 L274 270 L206 468 Q200 480 194 468 Z" fill="url(#cn-wafer)"/>
-                  <rect x="100" y="250" width="200" height="230" fill="url(#cn-grid)" clip-path="url(#cn-clip)"/>
-                  <path d="M118 262 Q200 250 282 262 Q290 274 280 284 Q200 272 120 284 Q110 274 118 262 Z" fill="url(#cn-lip)"/>
-                  <!-- Bocha de dulce de leche: base ondulada que cae sobre el borde -->
-                  <path d="M124 262 C110 200 150 154 200 152 C250 154 290 200 276 262 C268 274 258 262 248 270 C238 280 228 266 216 276 C204 286 194 268 182 276 C170 284 160 266 148 274 C138 280 128 272 124 262 Z" fill="url(#cn-ddl)"/>
-                  <path d="M148 272 C150 284 146 296 152 300 C158 302 160 290 158 276 Z" fill="#a8703c"/>
-                  <path d="M232 274 C234 290 230 304 237 308 C244 309 245 294 242 272 Z" fill="#a8703c"/>
-                  <ellipse cx="166" cy="196" rx="20" ry="11" fill="#fff" opacity=".35" transform="rotate(-28 166 196)"/>
-                  <!-- Bocha de frutilla arriba -->
-                  <path d="M140 180 C128 128 160 86 200 84 C240 86 272 128 260 180 C252 190 244 178 234 186 C224 194 214 180 202 189 C190 197 180 182 170 189 C160 195 146 188 140 180 Z" fill="url(#cn-fru)"/>
-                  <g fill="#c2445f" opacity=".7"><circle cx="182" cy="124" r="3.5"/><circle cx="222" cy="112" r="3"/><circle cx="238" cy="150" r="3.5"/><circle cx="170" cy="160" r="3"/><circle cx="206" cy="146" r="2.5"/></g>
-                  <ellipse cx="174" cy="116" rx="18" ry="10" fill="#fff" opacity=".5" transform="rotate(-28 174 116)"/>
-                </svg>
-              </div>
-            </div>
-            <h3>Cucurucho</h3><p>Una, dos o tres bochas, con baño de chocolate si querés.</p>
-          </article>
-          <article class="cf-card" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">Para llevar</span>
-              <div class="tr-art tr-art--light" aria-hidden="true">
-                <!-- Potes cerrados de telgopor con tapa: 1 kg adelante y ¼ atrás -->
-                <svg class="tr-svg" viewBox="0 0 400 500">
-                  <defs>
-                    <linearGradient id="pt-body" x1="0" x2="1"><stop offset="0" stop-color="#cfc9c0"/><stop offset=".32" stop-color="#fffefc"/><stop offset=".65" stop-color="#efebe5"/><stop offset="1" stop-color="#bdb6ac"/></linearGradient>
-                    <radialGradient id="pt-lid" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#ece8e2"/><stop offset="1" stop-color="#cbc5bc"/></radialGradient>
-                    <filter id="pt-blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
-                    <clipPath id="pt-clip"><path d="M106 200 L126 420 A74 16 0 0 0 274 420 L294 200 Z"/></clipPath>
-                    <g id="pt-tub">
-                      <path d="M106 200 L126 420 A74 16 0 0 0 274 420 L294 200 Z" fill="url(#pt-body)"/>
-                      <g clip-path="url(#pt-clip)">
-                        <path d="M100 286 A100 20 0 0 0 300 286 L300 346 A100 20 0 0 1 100 346 Z" fill="#3b3a39"/>
-                        <path d="M100 292 A100 20 0 0 0 300 292" fill="none" stroke="#d5a26c" stroke-width="2"/>
-                        <path d="M100 340 A100 20 0 0 0 300 340" fill="none" stroke="#d5a26c" stroke-width="2"/>
-                      </g>
-                      <text class="tr-svg-text" x="200" y="330" text-anchor="middle" font-size="44" fill="#f4f2ef">Traiano</text>
-                      <path d="M98 196 v12 a102 25 0 0 0 204 0 v-12 a102 25 0 0 1 -204 0 Z" fill="#c9c3ba"/>
-                      <ellipse cx="200" cy="196" rx="102" ry="25" fill="url(#pt-lid)"/>
-                      <ellipse cx="200" cy="196" rx="84" ry="18" fill="none" stroke="#d8d3cb" stroke-width="2"/>
-                      <path d="M140 228 L144 300" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>
-                    </g>
-                  </defs>
-                  <ellipse cx="290" cy="420" rx="80" ry="12" fill="#5a4a3a" opacity=".3" filter="url(#pt-blur)"/>
-                  <ellipse cx="190" cy="448" rx="120" ry="16" fill="#5a4a3a" opacity=".35" filter="url(#pt-blur)"/>
-                  <use href="#pt-tub" transform="translate(196 176) scale(.6)"/>
-                  <use href="#pt-tub" transform="translate(-14 26)"/>
-                  <text x="186" y="225" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="3" fill="#8f877c">1 KG</text>
-                </svg>
-              </div>
-            </div>
-            <h3>Potes de ¼, ½ y 1 kg</h3><p>Elegí hasta cuatro sabores. Ideal para la sobremesa.</p>
-          </article>
-          <article class="cf-card" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">Café + helado</span>
-              <div class="tr-art" aria-hidden="true">
-                <!-- Affogato: pocillo de espresso con una bocha de vainilla y el café corriendo por encima -->
-                <svg class="tr-svg" viewBox="0 0 400 500">
-                  <defs>
-                    <linearGradient id="af-porc" x1="0" x2="1"><stop offset="0" stop-color="#b9b1a6"/><stop offset=".3" stop-color="#fffdf9"/><stop offset=".62" stop-color="#eee8df"/><stop offset="1" stop-color="#a39b90"/></linearGradient>
-                    <radialGradient id="af-saucer" cx=".5" cy=".35" r=".65"><stop offset="0" stop-color="#fffdf9"/><stop offset=".65" stop-color="#ebe5dc"/><stop offset="1" stop-color="#b8b0a5"/></radialGradient>
-                    <radialGradient id="af-coffee" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#b47b44"/><stop offset=".5" stop-color="#6e3c1c"/><stop offset="1" stop-color="#2a1509"/></radialGradient>
-                    <radialGradient id="af-cream" cx=".36" cy=".28" r=".8"><stop offset="0" stop-color="#fffdf7"/><stop offset=".5" stop-color="#f4e8cd"/><stop offset="1" stop-color="#c9ae80"/></radialGradient>
-                    <linearGradient id="af-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f0"/><stop offset=".5" stop-color="#a7a6a2"/><stop offset="1" stop-color="#6d6c69"/></linearGradient>
-                    <filter id="af-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-                  </defs>
-                  <ellipse cx="200" cy="412" rx="150" ry="20" fill="#000" opacity=".5" filter="url(#af-blur)"/>
-                  <path d="M40 392 a160 38 0 0 0 320 0 v7 a160 38 0 0 1 -320 0z" fill="#9f978c"/>
-                  <ellipse cx="200" cy="392" rx="160" ry="38" fill="url(#af-saucer)"/>
-                  <ellipse cx="200" cy="389" rx="92" ry="19" fill="#ddd6cb"/>
-                  <g transform="rotate(8 70 404)"><rect x="30" y="400" width="76" height="7" rx="3.5" fill="url(#af-metal)"/><ellipse cx="112" cy="403" rx="17" ry="9" fill="url(#af-metal)"/></g>
-                  <ellipse cx="200" cy="384" rx="56" ry="10" fill="#c8c0b5"/>
-                  <path d="M292 292 c50 -8 58 56 2 62" fill="none" stroke="#cfc8be" stroke-width="18" stroke-linecap="round"/>
-                  <path d="M296 296 c38 -4 44 44 2 50" fill="none" stroke="#f6f2ec" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-                  <path d="M104 276 C106 342 142 384 200 384 C258 384 294 342 296 276 Z" fill="url(#af-porc)"/>
-                  <path d="M134 296 C138 336 154 360 174 372" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".55"/>
-                  <ellipse cx="200" cy="276" rx="96" ry="21" fill="#f8f4ee"/>
-                  <ellipse cx="200" cy="278" rx="86" ry="16" fill="url(#af-coffee)"/>
-                  <path d="M134 274 C124 226 152 180 200 178 C248 180 276 226 266 274 C256 282 248 270 236 279 C224 288 214 272 200 281 C186 290 176 272 164 281 C152 288 142 276 134 274 Z" fill="url(#af-cream)"/>
-                  <path d="M212 180 C226 196 220 218 230 236 C238 250 234 262 244 276 L230 279 C224 266 222 252 214 238 C204 220 208 198 202 182 Z" fill="#5e3117" opacity=".9"/>
-                  <ellipse cx="176" cy="206" rx="20" ry="10" fill="#fff" opacity=".65" transform="rotate(-24 176 206)"/>
-                </svg>
-              </div>
-            </div>
-            <h3>Affogato</h3><p>Espresso caliente sobre helado de vainilla o de dulce de leche.</p>
-          </article>
-          <article class="cf-card" data-card>
-            <div class="cf-card__img"><span class="cf-card__tag">Cafetería</span>
-              <div class="tr-art tr-art--light" aria-hidden="true">
-                <!-- Taza de café con leche: corazón de latte art, vapor animado y medialuna en el plato -->
-                <svg class="tr-svg" viewBox="0 0 400 500">
-                  <defs>
-                    <linearGradient id="cf-porc" x1="0" x2="1"><stop offset="0" stop-color="#c4bcb1"/><stop offset=".3" stop-color="#fffefb"/><stop offset=".62" stop-color="#f0eae2"/><stop offset="1" stop-color="#aaa297"/></linearGradient>
-                    <radialGradient id="cf-saucer" cx=".5" cy=".35" r=".65"><stop offset="0" stop-color="#fffefb"/><stop offset=".65" stop-color="#efe9e1"/><stop offset="1" stop-color="#c3bbb0"/></radialGradient>
-                    <radialGradient id="cf-latte" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#c99d6c"/><stop offset=".55" stop-color="#9a6337"/><stop offset="1" stop-color="#4c2a14"/></radialGradient>
-                    <linearGradient id="cf-croissant" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ad5e"/><stop offset=".6" stop-color="#c47a2f"/><stop offset="1" stop-color="#8c4f1b"/></linearGradient>
-                    <filter id="cf-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-                  </defs>
-                  <path class="tr-steam-p" d="M170 196 c-16 -24 16 -38 0 -64 c-12 -20 10 -34 2 -52" stroke="#a39b91"/>
-                  <path class="tr-steam-p" d="M202 190 c-16 -24 16 -40 0 -66 c-12 -20 10 -32 2 -50" stroke="#a39b91"/>
-                  <path class="tr-steam-p" d="M234 196 c-16 -24 16 -38 0 -64 c-12 -20 10 -34 2 -52" stroke="#a39b91"/>
-                  <ellipse cx="200" cy="414" rx="150" ry="18" fill="#5a4a3a" opacity=".35" filter="url(#cf-blur)"/>
-                  <path d="M40 394 a160 38 0 0 0 320 0 v7 a160 38 0 0 1 -320 0z" fill="#b7afa4"/>
-                  <ellipse cx="200" cy="394" rx="160" ry="38" fill="url(#cf-saucer)"/>
-                  <ellipse cx="200" cy="391" rx="96" ry="20" fill="#e6e0d7"/>
-                  <!-- Medialuna -->
-                  <g transform="translate(292 404) rotate(-10) scale(1.25)">
-                    <path d="M-44 6 C-40 -20 -14 -30 0 -30 C14 -30 40 -20 44 6 C34 -2 24 -6 14 -4 C8 -14 -8 -14 -14 -4 C-24 -6 -34 -2 -44 6 Z" fill="url(#cf-croissant)"/>
-                    <path d="M-14 -4 C-10 -18 10 -18 14 -4" fill="none" stroke="#8c4f1b" stroke-width="2" opacity=".6"/>
-                    <path d="M-30 -10 C-26 -20 -18 -24 -12 -26 M30 -10 C26 -20 18 -24 12 -26" fill="none" stroke="#8c4f1b" stroke-width="2" opacity=".5"/>
-                    <ellipse cx="-4" cy="-24" rx="10" ry="3" fill="#fff" opacity=".35"/>
-                  </g>
-                  <ellipse cx="190" cy="388" rx="60" ry="11" fill="#cdc6bb"/>
-                  <path d="M296 262 c62 -8 70 72 2 80" fill="none" stroke="#d6cfc5" stroke-width="20" stroke-linecap="round"/>
-                  <path d="M300 268 c48 -4 54 58 2 66" fill="none" stroke="#fbf8f4" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-                  <path d="M80 244 C83 336 128 388 190 388 C252 388 297 336 300 244 Z" fill="url(#cf-porc)"/>
-                  <path d="M112 270 C116 326 136 358 162 374" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/>
-                  <ellipse cx="190" cy="244" rx="110" ry="25" fill="#faf7f2"/>
-                  <ellipse cx="190" cy="247" rx="99" ry="19" fill="url(#cf-latte)"/>
-                  <path transform="translate(190 249) scale(1.35 .46)" d="M0 30 C-40 0 -46 -30 -20 -35 C-8 -37 0 -28 0 -18 C0 -28 8 -37 20 -35 C46 -30 40 0 0 30 Z" fill="#f7ecda"/>
-                  <path transform="translate(190 249) scale(1.35 .46)" d="M0 22 C-26 2 -30 -20 -14 -24" fill="none" stroke="#e2c9a6" stroke-width="3"/>
-                </svg>
-              </div>
-            </div>
-            <h3>Café y algo rico</h3><p>Para la mañana o la merienda, con medialunas o una porción de torta.</p>
-          </article>
-        </div>
+    <!-- 3 · Productos: dos rieles que se arrastran -->
+    <section class="productos" id="productos">
+      <div class="productos__cab" id="helados">
+        <h2>Conocé nuestros <b>productos</b></h2>
+        <h3>Helados</h3>
       </div>
-    </section>
-
-    <section class="cf-outro">
-      <h2>Te esperamos, <em>todos los días</em></h2>
-      <p>Pasá por la sede que te quede más cerca.</p>
-    </section>
-
-    <section class="cf-visit" id="sedes" aria-label="Sedes y horarios">
-      <div class="cf-fade">
-        <h3>Dónde</h3>
-        <p>Ciudad Autónoma de Buenos Aires</p>
-        <a class="cf-more" href="https://maps.app.goo.gl/8puFFBe6qHiSB6tD9" target="_blank" rel="noopener">Abrir en Google Maps <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="cf-fade">
-        <h3>Cuándo</h3>
-        <ul>
-          <li><span>Lunes a domingo</span><span>Abierto</span></li>
-          <li><span>Horarios por sede</span><span>en Instagram</span></li>
+      <div class="riel" data-riel>
+        <ul tabindex="0" aria-label="Helados">
+          <li><figure><img src="img/frutos.webp" width="440" height="740" loading="lazy" alt="Vaso alto con helado de crema y frutos rojos sobre chocolate" /></figure><h4>Copa de frutos rojos</h4><p>Con crema y chocolate</p></li>
+          <li><figure><img src="img/vaso.webp" width="336" height="620" loading="lazy" alt="Vasito de helado de dulce de leche con cucharita" /></figure><h4>Vasito de dulce de leche</h4><p>Bien cargado, a espátula</p></li>
+          <li><figure><img src="img/copa.webp" width="260" height="500" loading="lazy" alt="Vaso alto con helado de dulce de leche granizado" /></figure><h4>Copa de dulce de leche</h4><p>Granizado, en vaso alto</p></li>
+          <li class="riel__pizarra"><a class="pizarra" href="https://www.instagram.com/stories/highlights/17863136384157128/" target="_blank" rel="noopener"><span>¿Qué</span><b>sabores</b><span>hay hoy?</span><small>Mirá el destacado en Instagram</small></a></li>
         </ul>
       </div>
-      <div class="cf-fade">
-        <h3>Seguinos</h3>
-        <p>Novedades, sabores nuevos y horarios de cada sede.</p>
-        <a class="cf-more tr-ig" href="https://www.instagram.com/traianoheladeriacafe/" target="_blank" rel="noopener">@traianoheladeriacafe <span aria-hidden="true">→</span></a>
+
+      <div class="productos__cab productos__cab--sola" id="cafe"><h3>Café y algo rico</h3></div>
+      <div class="riel" data-riel>
+        <ul tabindex="0" aria-label="Café y algo rico">
+          <li><figure><img src="img/latte.webp" width="400" height="520" loading="lazy" alt="Café con leche en vaso de vidrio, con espuma y canela" /></figure><h4>Café con leche</h4><p>En vaso, con espuma</p></li>
+          <li class="plato"><figure><img src="img/tostado.webp" width="576" height="460" loading="lazy" alt="Plato con triángulos de tostado de jamón y queso" /></figure><h4>Tostado</h4><p>En pan de miga</p></li>
+          <li class="plato"><figure><img src="img/capuchino.webp" width="550" height="540" loading="lazy" alt="Taza de vidrio con capuchino" /></figure><h4>Capuchino</h4><p>En taza de doble vidrio</p></li>
+          <li class="plato"><figure><img src="img/muffin.webp" width="276" height="280" loading="lazy" alt="Muffin con chips de chocolate" /></figure><h4>Muffin</h4><p>Con chips de chocolate</p></li>
+          <li class="plato"><figure><img src="img/pebete.webp" width="295" height="185" loading="lazy" alt="Pebete tostado en un plato" /></figure><h4>Pebete</h4><p>Tostado a la plancha</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- La mesa de venecitas de la vereda: se arma con el scroll y arriba se sirven tres fotos -->
+    <section class="mesa" id="mesa">
+      <canvas class="venecitas" data-venecitas="mesa" aria-hidden="true"></canvas>
+      <div class="mesa__platos">
+        <article class="servido servido--grande">
+          <img src="img/bowl-helado.jpg" width="1200" height="1600" loading="lazy" alt="Bowl con helado de crema con frutos rojos y chocolate, al sol" />
+          <div><h2>Helado a cualquier hora</h2><p>Arrancó la temporada. Y si no tenés ganas de moverte, pedilo por la app de Mercado Pago.</p></div>
+        </article>
+        <article class="servido">
+          <img src="img/licuado.jpg" width="1080" height="1120" loading="lazy" alt="Vaso de smoothie de chocolate con salsa, en una mesa de la vereda" />
+          <div><h2>Smoothie proteico</h2><p>Con chocolate y bajo en calorías. En la sede de Núñez.</p></div>
+        </article>
+        <article class="servido">
+          <img src="img/torta-cafe.jpg" width="1080" height="1441" loading="lazy" alt="Torta brownie con dulce de leche y merengue tostado, junto a un café con leche" />
+          <div><h2>Desayuno y merienda</h2><p>Una porción de torta, un café y la vereda.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4 · Sedes: título vertical, foto grande y panel con carrusel -->
+    <section class="sedes" id="sedes" data-sedes>
+      <div class="sedes__col">
+        <h2>Nuestras sedes</h2>
+        <p>Conocé cuál es la más cercana</p>
+      </div>
+      <div class="sedes__foto"><img data-foto src="img/recoleta-fachada.jpg" width="576" height="1024" alt="Frente de Traiano en Recoleta: cartel azul, puertas de vidrio y pizarras en la vereda" /></div>
+      <canvas class="venecitas sedes__venecitas" data-venecitas="mesa" aria-hidden="true"></canvas>
+      <div class="sedes__panel">
+        <div class="sedes__tabs" role="group" aria-label="Elegir sede"><button type="button" data-sede="0" aria-pressed="true">Recoleta</button><button type="button" data-sede="1" aria-pressed="false">Núñez</button></div>
+        <div class="sedes__mini"><img data-chica src="img/recoleta-cartel.jpg" width="576" height="1024" loading="lazy" alt="Cartel luminoso con la leyenda Helado artesanal, Traiano" /><button class="flecha" type="button" data-sig aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="sedes__cuenta" aria-hidden="true"><b data-n>1</b><i></i><b>4</b></div>
+        <div aria-live="polite"><p class="sedes__dir" data-dir>Laprida 2102</p><p data-barrio>Recoleta, Buenos Aires. Abierto todos los días.</p></div>
+        <a class="boton boton--claro" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=Traiano+Laprida+2102,+Recoleta,+Buenos+Aires" target="_blank" rel="noopener">Abrir en Maps</a>
       </div>
     </section>
   </main>
 
-  <footer class="cf-footer">
-    <div class="cf-footer__inner">
-      <span class="cf-logo tr-logo">Traiano<small>un lugar exquisito</small></span>
-      <nav aria-label="Pie"><a href="#sabores">Helados</a><a href="#cafe">Café</a><a href="#pedidos">Para llevar</a><a href="#sedes">Sedes</a><a href="https://www.instagram.com/traianoheladeriacafe/" target="_blank" rel="noopener">Instagram</a></nav>
-      <span>© 2026 Traiano</span>
+  <!-- 5 · Pie, con la guarda de venecitas -->
+  <footer class="pie">
+    <canvas class="venecitas pie__guarda" data-venecitas="guarda" aria-hidden="true"></canvas>
+    <a class="pie__logo" href="#inicio" aria-label="Traiano, volver arriba"><svg viewBox="0 0 1000 272" aria-hidden="true"><use href="#logo"/></svg></a>
+    <div class="pie__cols">
+      <nav aria-label="Pie">
+        <a href="#helados">Helados</a><a href="#cafe">Café</a><a href="#mesa">En la mesa</a><a href="#sedes">Sedes</a>
+      </nav>
+      <address>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Traiano+Laprida+2102,+Recoleta,+Buenos+Aires" target="_blank" rel="noopener">Laprida 2102<small>Recoleta</small></a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Traiano+Av.+Comodoro+Martin+Rivadavia+2096,+Nu%C3%B1ez,+Buenos+Aires" target="_blank" rel="noopener">Av. Comodoro M. Rivadavia 2096<small>Núñez, esquina Arcos</small></a>
+      </address>
+      <a class="pie__seguir" href="https://www.instagram.com/traianoheladeriacafe/" target="_blank" rel="noopener"><span>Seguí conociéndonos</span><b data-rota>Helados</b><small>@traianoheladeriacafe</small></a>
     </div>
+    <p class="pie__base">© 2026 Traiano. Café y helados artesanales.</p>
   </footer>
-
 </body>
 </html>

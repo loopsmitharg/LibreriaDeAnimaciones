@@ -15,7 +15,7 @@
       <a class="fi-volver" href="../../index.html"><span class="material-icons-round" aria-hidden="true">arrow_back</span>Librería</a>
       <div class="fi-kicker"><i></i>Ficha interna · Traiano · Helados y café</div>
       <h1>Traiano: heladería y café en CABA</h1>
-      <p class="fi-lead">Web one-page para una heladería-cafetería real: madera gris y logo en script, granos 3D en el hero, sabores en tarjetas-acordeón por scroll, vitrina de helados en CSS, granos que arman una taza y sedes con horarios.</p>
+      <p class="fi-lead">Web one-page para una heladería-cafetería real con las piezas de su Instagram: la fachada azul con sus reels detrás del vidrio y puertas que se corren, el milkshake sobre el mostrador, helados y café en rieles que se arrastran, la mesa de venecitas de la vereda y las dos sedes.</p>
       <div class="fi-acciones">
         <a class="fi-btn fi-btn--main" href="index.html">Abrir la página <span class="material-icons-round" aria-hidden="true">arrow_forward</span></a>
         <button class="fi-btn" type="button" data-copiar="index.html"><span class="material-icons-round" aria-hidden="true">link</span><span>Copiar link para el cliente</span></button>
@@ -27,22 +27,33 @@
     <section class="lib-notes">
     <div class="lib-notes__inner">
       <div><span class="lib-notes__kicker">Ficha técnica</span><h2>Traiano · helados y café</h2></div>
-      <div class="lib-notes__meta"><span>Página de ejemplo para un local real (@traianoheladeriacafe)</span><span>Componentes de la cafetería de ejemplo + Coffee 3D</span><span>Three.js · GSAP + ScrollTrigger · CSS art</span></div>
+      <div class="lib-notes__meta"><span>Página de ejemplo para un local real (@traianoheladeriacafe)</span><span>Orden de secciones de luccianos.net + piezas de Café Gutiérrez</span><span>HTML, CSS y JS sin librerías · Canvas 2D · Video</span></div>
       <div class="lib-notes__grid">
         <div>
-          <h3>Identidad</h3>
+          <h3>Identidad, de su Instagram</h3>
           <ul>
-            <li><strong>Madera gris</strong> de tablas verticales como el fondo del logo: todo CSS (<code>.tr-wood</code>): ruido SVG para las vetas, juntas con <code>repeating-linear-gradient</code> y viñeta.</li>
-            <li><strong>Logo en texto</strong> con Yellowtail (Google Fonts), parecido al script del logo. Con el archivo vectorial del logo real, va un <code>&lt;svg&gt;</code> en su lugar.</li>
-            <li><strong>Helados en CSS:</strong> vitrina, bochas, cucurucho, pote y taza (<code>.tr-*</code>). Los colores de cada sabor son variables (<code>.f-ddl</code>, <code>.f-choc</code>…).</li>
+            <li><strong>Logo real</strong> vectorizado desde sus reels (<code>logo.svg</code>). Arranca como cartel en relieve sobre el azul de la fachada y con el scroll viaja a la barra.</li>
+            <li><strong>Materiales del local:</strong> cartel azul petróleo, madera gris del fondo del logo, mostrador naranja, pizarras con tiza y las venecitas de las mesas de la vereda (canvas, <code>data-venecitas</code>).</li>
+            <li><strong>Fotos y videos propios:</strong> tres reels recortados y sin sonido, nueve productos recortados del fondo y nueve fotos.</li>
+            <li><strong>Letras:</strong> Archivo ancha, como "CAFÉ &amp; HELADOS" del cartel, y Caveat Brush para la tiza.</li>
           </ul>
         </div>
         <div>
-          <h3>Contenido a confirmar</h3>
+          <h3>De dónde sale cada parte</h3>
           <ul>
-            <li>De Instagram salen: "café y helados artesanales", "abrimos todos los días", CABA y el link de Maps. Las direcciones y horarios de cada sede están en sus historias destacadas, que no se ven sin iniciar sesión.</li>
-            <li>Los sabores, los productos y los textos de la casa son de ejemplo: hay que reemplazarlos por la carta real. No hay precios a propósito.</li>
-            <li>Sin fotos del local: con fotos reales, van en las tarjetas (<code>.cf-card__img</code>) y en la portada.</li>
+            <li><strong>Lucciano's (solo el orden):</strong> video de portada, banda con el producto que se sale, productos en carrusel, sedes con foto grande y panel, y pie. No están las secciones de novedades, partners ni newsletter.</li>
+            <li><strong>Café Gutiérrez:</strong> aviso de arriba, rieles que se arrastran y tarjetas.</li>
+            <li><strong>Propio de Traiano:</strong> la vidriera con puertas corredizas y la mesa de venecitas que se arma con el scroll.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>A confirmar con el local</h3>
+          <ul>
+            <li><strong>Permiso y originales:</strong> fotos y videos bajados de Instagram; pedir autorización, los archivos en alta y el logo vectorial. En la foto del frente de Recoleta se ve a empleados.</li>
+            <li><strong>Productos:</strong> los nombres y descripciones se dedujeron de las fotos (dulce de leche, granizado, pan de miga, pebete). La lista de sabores enlaza a su historia destacada.</li>
+            <li><strong>Horarios:</strong> el de fiestas sale de su posteo y se cambia solo por "Abrimos todos los días" el 2/1/2027. Falta el horario habitual de cada sede.</li>
+            <li><strong>Precios y promos:</strong> los de las pizarras quedaron afuera a propósito, porque cambian.</li>
+            <li><strong>Pedidos por Mercado Pago y smoothie proteico (Núñez):</strong> salen de sus posteos; confirmar que sigan vigentes.</li>
           </ul>
         </div>
       </div>
