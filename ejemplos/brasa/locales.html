@@ -48,26 +48,29 @@
   </div>
 
   <main>
-    <!-- Acordeón horizontal con FLIP (animaciones/acordeon-horizontal): un local por tarjeta -->
+    <!-- Acordeón horizontal con FLIP (animaciones/acordeon-horizontal): un local por tarjeta. En mobile, fichas completas con dibujo y horarios -->
     <section class="services" style="padding-top:clamp(7rem,14vh,9rem)">
       <div class="services__inner">
         <div class="services__heading">
           <span class="kicker">Locales</span>
           <h1 data-words>Tres planchas</h1>
-          <p>Pasá el mouse por cada local (o navegá con Tab). En el teléfono quedan como lista.</p>
+          <p>La misma carta en los tres. Elegí el que te quede más cerca.</p>
         </div>
         <div class="services-accordion">
           <article class="service-accordion__item is-active" tabindex="0" aria-expanded="true">
             <div class="service-accordion__signal" aria-hidden="true"><span class="material-icons-round">place</span><i></i><span class="material-icons-round">outdoor_grill</span></div>
-            <div class="service-accordion__copy"><span class="bz-local-num">Local 01</span><h3>Centro</h3><p><span class="bz-local-dir">Dirección de ejemplo 1234</span>Todos los días de 12 a 0 h. Barra al paso y mesas en la vereda.</p><a class="service-card__more" href="carta.html">Ver la carta <span class="material-icons-round">north_east</span></a></div>
+            <img class="bz-local-arte" src="img/salsas.webp" width="843" height="934" alt="" loading="lazy" />
+            <div class="service-accordion__copy"><span class="bz-local-num">Local 01</span><h3>Centro</h3><p><span class="bz-local-dir">Dirección de ejemplo 1234</span><span class="bz-local-hs">Todos los días de 12 a 0 h. </span>Barra al paso y mesas en la vereda.</p><ul class="bz-local-horas" aria-label="Horarios de Centro"><li data-dias="1,2,3,4,5,6,0"><span>Todos los días</span><b>12 a 0 h</b></li></ul><a class="service-card__more" href="carta.html">Ver la carta <span class="material-icons-round">north_east</span></a></div>
           </article>
           <article class="service-accordion__item" tabindex="0" aria-expanded="false">
             <div class="service-accordion__signal" aria-hidden="true"><span class="material-icons-round">place</span><i></i><span class="material-icons-round">deck</span></div>
-            <div class="service-accordion__copy"><span class="bz-local-num">Local 02</span><h3>Parque</h3><p><span class="bz-local-dir">Dirección de ejemplo 567</span>Todos los días de 12 a 1 h. Patio con parrilla a la vista y cerveza tirada.</p><a class="service-card__more" href="carta.html">Ver la carta <span class="material-icons-round">north_east</span></a></div>
+            <img class="bz-local-arte" src="img/shake.webp" width="466" height="1199" alt="" loading="lazy" />
+            <div class="service-accordion__copy"><span class="bz-local-num">Local 02</span><h3>Parque</h3><p><span class="bz-local-dir">Dirección de ejemplo 567</span><span class="bz-local-hs">Todos los días de 12 a 1 h. </span>Patio con parrilla a la vista y cerveza tirada.</p><ul class="bz-local-horas" aria-label="Horarios de Parque"><li data-dias="1,2,3,4,5,6,0"><span>Todos los días</span><b>12 a 1 h</b></li></ul><a class="service-card__more" href="carta.html">Ver la carta <span class="material-icons-round">north_east</span></a></div>
           </article>
           <article class="service-accordion__item" tabindex="0" aria-expanded="false">
             <div class="service-accordion__signal" aria-hidden="true"><span class="material-icons-round">place</span><i></i><span class="material-icons-round">delivery_dining</span></div>
-            <div class="service-accordion__copy"><span class="bz-local-num">Local 03</span><h3>Estación</h3><p><span class="bz-local-dir">Dirección de ejemplo 89</span>De lunes a sábado de 11 a 23 h. Solo para llevar: pedís, esperás tres minutos y te vas.</p><a class="service-card__more" href="carta.html">Ver la carta <span class="material-icons-round">north_east</span></a></div>
+            <img class="bz-local-arte" src="img/papas.webp" width="548" height="951" alt="" loading="lazy" />
+            <div class="service-accordion__copy"><span class="bz-local-num">Local 03</span><h3>Estación</h3><p><span class="bz-local-dir">Dirección de ejemplo 89</span><span class="bz-local-hs">De lunes a sábado de 11 a 23 h. </span>Solo para llevar: pedís, esperás tres minutos y te vas.</p><ul class="bz-local-horas" aria-label="Horarios de Estación"><li data-dias="1,2,3,4,5,6"><span>Lunes a sábado</span><b>11 a 23 h</b></li><li data-dias="0"><span>Domingos</span><b>Cerrado</b></li></ul><a class="service-card__more" href="carta.html">Ver la carta <span class="material-icons-round">north_east</span></a></div>
           </article>
         </div>
       </div>
@@ -105,11 +108,22 @@
     </section>
   </main>
 
-  <footer class="cf-footer">
-    <div class="cf-footer__inner">
-      <span class="bz-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><b>Brasa</b></span>
-      <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="carta.html">Carta</a></nav>
-      <span>© 2026 Brasa</span>
+  <footer class="bz-pie">
+    <div class="bz-pie__inner">
+      <div class="bz-pie__marca">
+        <a class="bz-logo" href="index.html" aria-label="Brasa, inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><b>Brasa</b></a>
+        <p>Smash burgers a la parrilla, pan de papa y cheddar que chorrea.</p>
+      </div>
+      <nav class="bz-pie__nav" aria-label="Pie"><ul><li><a href="index.html">Inicio</a></li><li><a href="carta.html">Carta</a></li><li><a href="locales.html" aria-current="page">Locales</a></li></ul></nav>
+      <div class="bz-pie__locales">
+        <h2>Dónde estamos</h2>
+        <ul>
+          <li><a href="locales.html"><b>Centro</b><span>Todos los días, 12 a 0 h</span></a></li>
+          <li><a href="locales.html"><b>Parque</b><span>Todos los días, 12 a 1 h</span></a></li>
+          <li><a href="locales.html"><b>Estación</b><span>Lunes a sábado, 11 a 23 h</span></a></li>
+        </ul>
+      </div>
+      <p class="bz-pie__base">© 2026 Brasa</p>
     </div>
   </footer>
 </body>

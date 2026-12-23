@@ -47,7 +47,7 @@
   </div>
 
   <main>
-    <!-- Hero: la hamburguesa se despliega en capas cuando el mouse se acerca; un hilo fino de ketchup sigue al puntero por detrás -->
+    <!-- Hero: la hamburguesa se despliega en capas cuando el mouse se acerca (en pantallas angostas, con el scroll); un hilo fino de ketchup sigue al puntero por detrás -->
     <section class="bz-hero" data-explota>
       <canvas class="bz-salsa" data-salsa aria-hidden="true"></canvas>
       <p class="bz-hero__fondo" aria-hidden="true"><span>Smash</span><span>Brasa</span></p>
@@ -63,7 +63,7 @@
         <svg class="bz-pila" viewBox="-22.6 -370.1 441.6 401.7" role="img" aria-label="Hamburguesa doble con cheddar, panceta y vegetales">
           <g class="bz-capa" data-etiqueta="Pan de papa tostado"><image href="img/pan-base.webp" x="7.7" y="-85.1" width="384.1" height="112.7"/><image class="bz-sombra" href="img/pan-base-s.webp" x="7.7" y="-85.1" width="384.1" height="112.7"/></g>
           <g class="bz-capa" data-etiqueta="Lechuga criolla"><image href="img/lechuga.webp" x="-18.2" y="-102.4" width="428.6" height="108.2"/><image class="bz-sombra" href="img/lechuga-s.webp" x="-18.2" y="-102.4" width="428.6" height="108.2"/></g>
-          <g class="bz-capa" data-etiqueta="Medallón smash 110 g"><image href="img/carne.webp" x="1.4" y="-137.8" width="399.5" height="99.5"/><image class="bz-sombra" href="img/carne-s.webp" x="1.4" y="-137.8" width="399.5" height="99.5"/></g>
+          <g class="bz-capa" data-etiqueta="Medallón smash 110&nbsp;g"><image href="img/carne.webp" x="1.4" y="-137.8" width="399.5" height="99.5"/><image class="bz-sombra" href="img/carne-s.webp" x="1.4" y="-137.8" width="399.5" height="99.5"/></g>
           <g class="bz-capa"><image href="img/queso.webp" x="-18.6" y="-141.5" width="433.6" height="120.9"/><image class="bz-sombra" href="img/queso-s.webp" x="-18.6" y="-141.5" width="433.6" height="120.9"/></g>
           <g class="bz-capa" data-etiqueta="Doble carne"><image href="img/carne-2.webp" x="5" y="-182" width="394.5" height="101.8"/><image class="bz-sombra" href="img/carne-2-s.webp" x="5" y="-182" width="394.5" height="101.8"/></g>
           <g class="bz-capa" data-etiqueta="Cheddar fundido"><image href="img/queso-2.webp" x="-13.2" y="-185.2" width="427.3" height="128.2"/><image class="bz-sombra" href="img/queso-2-s.webp" x="-13.2" y="-185.2" width="427.3" height="128.2"/></g>
@@ -84,9 +84,22 @@
       <div class="bz-cinta__riel"><span>Smash</span><i>✺</i><span>Doble cheddar</span><i>✺</i><span>Pan de papa</span><i>✺</i><span>Papas con piel</span><i>✺</i><span>Salsa Brasa</span><i>✺</i><span>Smash</span><i>✺</i><span>Doble cheddar</span><i>✺</i><span>Pan de papa</span><i>✺</i><span>Papas con piel</span><i>✺</i><span>Salsa Brasa</span><i>✺</i></div>
     </div>
 
-    <section class="cf-overview">
-      <span class="bz-kicker">La casa</span>
-      <p class="cf-overview__text" data-lines>Bolita de carne sobre la plancha a 250 grados, la espátula que la aplasta, el borde que se pone crocante y el cheddar que se derrite antes de que cierre el pan. Eso es todo. Lo hacemos así cada vez.</p>
+    <!-- La casa: una espátula recorre la plancha y aplasta las bolitas de a una. La plancha es el borde del armador -->
+    <section class="bz-casa" data-casa aria-labelledby="t-casa-smash">
+      <div class="bz-casa__texto">
+        <span class="bz-kicker">La casa</span>
+        <h2 id="t-casa-smash">Bolita de carne, plancha a 250° <em>y un espatulazo</em></h2>
+        <p>El borde se pone crocante y el cheddar se derrite antes de que cierre el pan. Eso es todo. Lo hacemos así cada vez.</p>
+      </div>
+      <div class="bz-casa__plancha" aria-hidden="true">
+        <ul>
+          <li><svg viewBox="-20 -205 440 240"><image class="bz-casa__bolita" href="img/bolita.webp" x="88" y="-193.6" width="223.3" height="197.3"/><image class="bz-casa__carne" href="img/carne.webp" x="1.4" y="-67.7" width="399.5" height="99.5"/><image class="bz-casa__queso" href="img/queso.webp" x="-18.6" y="-71.4" width="433.6" height="120.9"/></svg></li>
+          <li><svg viewBox="-20 -205 440 240"><image class="bz-casa__bolita" href="img/bolita.webp" x="88" y="-193.6" width="223.3" height="197.3"/><image class="bz-casa__carne" href="img/carne-2.webp" x="5" y="-69.4" width="394.5" height="101.8"/><image class="bz-casa__queso" href="img/queso-2.webp" x="-13.2" y="-72.6" width="427.3" height="128.2"/></svg></li>
+          <li><svg viewBox="-20 -205 440 240"><image class="bz-casa__bolita" href="img/bolita.webp" x="88" y="-193.6" width="223.3" height="197.3"/><image class="bz-casa__carne" href="img/carne.webp" x="1.4" y="-67.7" width="399.5" height="99.5"/><image class="bz-casa__queso" href="img/queso.webp" x="-18.6" y="-71.4" width="433.6" height="120.9"/></svg></li>
+          <li><svg viewBox="-20 -205 440 240"><image class="bz-casa__bolita" href="img/bolita.webp" x="88" y="-193.6" width="223.3" height="197.3"/><image class="bz-casa__carne" href="img/carne-2.webp" x="5" y="-69.4" width="394.5" height="101.8"/><image class="bz-casa__queso" href="img/queso-2.webp" x="-13.2" y="-72.6" width="427.3" height="128.2"/></svg></li>
+        </ul>
+        <svg class="bz-casa__espatula" viewBox="-20 -205 440 240"><image href="img/espatula.webp" x="-8.7" y="-505.3" width="417.3" height="529.3"/></svg>
+      </div>
     </section>
 
     <!-- El armador: escena sticky. Con el scroll caen los ingredientes y se tildan en la comanda -->
@@ -216,11 +229,22 @@
     </section>
   </main>
 
-  <footer class="cf-footer">
-    <div class="cf-footer__inner">
-      <span class="bz-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><b>Brasa</b></span>
-      <nav aria-label="Pie"><a href="carta.html">Carta</a><a href="locales.html">Locales</a></nav>
-      <span>© 2026 Brasa</span>
+  <footer class="bz-pie">
+    <div class="bz-pie__inner">
+      <div class="bz-pie__marca">
+        <a class="bz-logo" href="index.html" aria-label="Brasa, inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><b>Brasa</b></a>
+        <p>Smash burgers a la parrilla, pan de papa y cheddar que chorrea.</p>
+      </div>
+      <nav class="bz-pie__nav" aria-label="Pie"><ul><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="carta.html">Carta</a></li><li><a href="locales.html">Locales</a></li></ul></nav>
+      <div class="bz-pie__locales">
+        <h2>Dónde estamos</h2>
+        <ul>
+          <li><a href="locales.html"><b>Centro</b><span>Todos los días, 12 a 0 h</span></a></li>
+          <li><a href="locales.html"><b>Parque</b><span>Todos los días, 12 a 1 h</span></a></li>
+          <li><a href="locales.html"><b>Estación</b><span>Lunes a sábado, 11 a 23 h</span></a></li>
+        </ul>
+      </div>
+      <p class="bz-pie__base">© 2026 Brasa</p>
     </div>
   </footer>
 

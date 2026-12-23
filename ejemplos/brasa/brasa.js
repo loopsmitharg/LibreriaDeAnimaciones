@@ -2,11 +2,14 @@
    Brasa · animaciones propias (las de base vienen de cafeteria-ejemplo/shared/cafe.js)
      .bz-papel       papel de envoltorio a cuadros entre páginas
      [data-cinta]    cinta que acompaña apenas la velocidad del scroll
-     [data-explota]  hero: la hamburguesa se despliega en capas cuando el mouse se acerca
+     [data-explota]  hero: la hamburguesa se despliega en capas cuando el mouse se acerca; en pantallas
+                     angostas queda fija en el centro y se abre con el scroll
      [data-salsa]    hero: un hilo fino de ketchup sigue al puntero, por detrás de la hamburguesa
+     [data-casa]     la casa: una espátula aplasta las bolitas de a una y les cae el cheddar
      [data-armador]  escena sticky: caen los ingredientes y se marcan en la comanda
      [data-barra]    acompañamientos: llegan deslizándose por la barra; el cartel del fondo nombra al elegido
      [data-parrilla] locales: fichas de ingredientes con física (arrastrar y tirar)
+     [data-dias]     locales: marca el horario de hoy
    Con prefers-reduced-motion o sin GSAP todo queda quieto y completo.
    ========================================================================== */
 (() => {
@@ -89,75 +92,77 @@
     });
     const sombras = $$('.bz-sombra', svg);   // la sombra de la capa de arriba se va al abrirse
     const c = (capas.length - 1) / 2;
-    // Pantalla angosta: no hay lugar a los dos costados. Al abrirse, la hamburguesa se achica hacia
-    // la izquierda y todas las etiquetas van en columna a la derecha, con más aire entre capas.
-    const angosta = matchMedia('(max-width: 700px)');
-    const cajas = etiquetas.map((g, i) => g && capas[i].getBBox());
-    let abre = 0, meta = 0, px = 0, py = 0, tx = 0, ty = 0, tocado = false, lateralAntes = null, anchoAntes = 0;
-    let escAbierta = 1, aireLateral = 36;
-    if (document.fonts) document.fonts.ready.then(() => { anchoAntes = 0; });   // re-medir etiquetas con la fuente cargada
+    const cajas = etiquetas.map((li, i) => li && capas[i].getBBox());
+    // Pantalla angosta: el dedo no se "acerca", así que manda el scroll. El texto se va, la hamburguesa queda
+    // fija en el centro y se abre hacia arriba al mismo ritmo que el texto le deja lugar, hasta ocupar el alto
+    // de la pantalla. Sin toques: la escena entera entra siempre.
+    const angosta = matchMedia('(max-width: 900px)');
+    const texto = $('.bz-hero__texto', hero);
+    const NAV = 68, AIRE = 27;
+    let abre = 0, meta = 0, px = 0, py = 0, tx = 0, ty = 0, tocado = false, anchoAntes = 0;
+    let porScroll = false, W = 0, H = 0, escAbierta = 1, aireAbierta = AIRE, desde = 0, crece = 1;
+    if (document.fonts) document.fonts.ready.then(() => { anchoAntes = 0; });   // re-medir con la fuente cargada
+    const medir = () => {
+      anchoAntes = innerWidth;
+      porScroll = angosta.matches && !reduce;
+      hero.classList.toggle('is-scroll', porScroll);
+      W = caja.clientWidth; H = svg.clientHeight || W * VB.height / VB.width;
+      etiquetas.forEach((li) => { if (li) li.style.cssText = ''; });
+      escAbierta = 1; aireAbierta = AIRE;
+      if (!porScroll) return;
+      const alto = innerHeight, u = W / VB.width, pila = 394;   // pila: alto del dibujo cerrado, en unidades
+      escAbierta = clamp(hero.clientWidth * .54 / W, .5, 1);    // deja lugar a las etiquetas de los dos lados
+      const libre = alto - NAV - 36;
+      aireAbierta = clamp((libre / (u * escAbierta) - pila) / (capas.length - 1), 20, 74);
+      const abierta = (pila + aireAbierta * (capas.length - 1)) * u * escAbierta;
+      crece = Math.max(60, (abierta - H) / 2);
+      const top = NAV + (alto - NAV - H) / 2;
+      hero.style.setProperty('--fija', `${top.toFixed(0)}px`);
+      hero.style.setProperty('--margen', `${(crece + 24).toFixed(0)}px`);
+      hero.style.setProperty('--recorrido', `${(crece + alto * .4).toFixed(0)}px`);
+      desde = texto.offsetTop + texto.offsetHeight + parseFloat(getComputedStyle(caja).marginTop) - top;
+      const lado = hero.clientWidth / 2 - 186 * u * escAbierta - 8;
+      etiquetas.forEach((li) => { if (li) li.style.maxWidth = `${lado.toFixed(0)}px`; });
+    };
     const pintar = () => {
+      // La barra del navegador del celular cambia el alto al scrollear: solo se re-mide si cambia el ancho.
+      const remide = anchoAntes !== innerWidth;
+      if (remide) medir();
+      if (porScroll) { meta = clamp((scrollY - desde) / crece, 0, 1); tx = ty = 0; }
       // Quieta y ya dibujada: no hay nada que hacer en este frame.
-      if (Math.abs(meta - abre) + Math.abs(tx - px) + Math.abs(ty - py) < .002 && anchoAntes === caja.clientWidth) return;
-      abre += (meta - abre) * .09; px += (tx - px) * .08; py += (ty - py) * .08;
-      const lateral = angosta.matches;
-      const W = caja.clientWidth, H = svg.clientHeight || W * VB.height / VB.width;
-      if (lateral !== lateralAntes || W !== anchoAntes) {
-        etiquetas.forEach((li, i) => { if (li) { li.className = lateral || i % 2 ? 'is-der' : 'is-izq'; li.style.left = li.style.right = ''; } });
-        if (lateral) {
-          // Escala abierta: la justa para que la etiqueta más larga entre a la derecha de la hamburguesa.
-          const larga = Math.max(...etiquetas.filter(Boolean).map((li) => li.offsetWidth));
-          const limite = hero.clientWidth - caja.offsetLeft - 10;
-          escAbierta = clamp((limite - larga - 2 + caja.offsetLeft) / W, .42, .8);
-          // Aire entre capas: poco, para que abierta no sea más alta que cerrada (las etiquetas se acomodan solas).
-          aireLateral = 26;
-        }
-        lateralAntes = lateral; anchoAntes = W;
-      }
-      const esc = lateral ? 1 - (1 - escAbierta) * abre : 1;          // escala del dibujo
-      const izq = lateral ? (-caja.offsetLeft + 6 - W * (1 - esc) / 2) * abre : 0;  // corrimiento a la izquierda
-      const aire = lateral ? aireLateral : 27;                         // separación entre capas abiertas
-      svg.style.transform = `translateX(${(izq).toFixed(1)}px) scale(${esc.toFixed(3)}) rotateY(${(px * 5).toFixed(2)}deg) rotateX(${(-py * 4).toFixed(2)}deg)`;
+      if (!remide && Math.abs(meta - abre) + Math.abs(tx - px) + Math.abs(ty - py) < .002) return;
+      abre += (meta - abre) * (porScroll ? .22 : .09); px += (tx - px) * .08; py += (ty - py) * .08;
+      const esc = 1 - (1 - escAbierta) * abre;
+      svg.style.transform = `scale(${esc.toFixed(3)}) rotateY(${(px * 5).toFixed(2)}deg) rotateX(${(-py * 4).toFixed(2)}deg)`;
       capas.forEach((g, i) => {
         const k = i - c;
-        const y = -k * aire * abre ;
+        const y = -k * aireAbierta * abre;
         const x = px * k * 3 * abre;
         const rot = px * k * .35 * abre;
         g.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`;
         const li = etiquetas[i];
-        if (li) {
-          const bb = cajas[i];
-          const centro = bb.y + bb.height / 2 + y;
-          if (lateral) {
-            // Coordenadas en px de la caja, aplicando la escala (centrada) y el corrimiento del SVG
-            const yPx = H / 2 + ((centro - VB.y) / VB.height * H - H / 2) * esc;
-            li.style.top = `${yPx.toFixed(1)}px`;
-            li.style.left = `${(W / 2 + W * esc / 2 + izq - 4).toFixed(1)}px`;
-          } else {
-            li.style.top = `${((centro - VB.y) / VB.height * 100).toFixed(2)}%`;
-            li.style[li.classList.contains('is-der') ? 'left' : 'right'] = `${(86 + (i % 3) * 3)}%`;
-          }
-          li.style.translate = '0 -50%';
-          li.classList.toggle('is-on', abre > .55);
+        if (!li) return;
+        const centro = (cajas[i].y + cajas[i].height / 2 + y - VB.y) / VB.height;
+        const borde = li.classList.contains('is-der') ? 'left' : 'right';
+        if (porScroll) {
+          li.style.top = `${(H / 2 + (centro * H - H / 2) * esc).toFixed(1)}px`;
+          li.style[borde] = `${(W / 2 + 186 * W / VB.width * esc).toFixed(1)}px`;
+        } else {
+          li.style.top = `${(centro * 100).toFixed(2)}%`;
+          li.style[borde] = `${86 + (i % 3) * 3}%`;
         }
+        li.style.translate = '0 -50%';
+        li.classList.toggle('is-on', abre > (porScroll ? .8 : .55));
       });
-      // Columna lateral: si dos etiquetas quedan pegadas se separan, manteniendo el centro del grupo.
-      if (lateral) {
-        const ls = etiquetas.filter(Boolean).map((li) => ({ li, y: parseFloat(li.style.top) })).sort((a, b) => a.y - b.y);
-        const paso = (ls[0].li.offsetHeight || 18) + 3;
-        const antes = ls.reduce((s, e) => s + e.y, 0);
-        for (let j = 1; j < ls.length; j++) ls[j].y = Math.max(ls[j].y, ls[j - 1].y + paso);
-        const corre = (antes - ls.reduce((s, e) => s + e.y, 0)) / ls.length;
-        ls.forEach((e) => { e.li.style.top = `${(e.y + corre).toFixed(1)}px`; });
-      }
       sombras.forEach((s) => { s.style.opacity = (1 - abre).toFixed(3); });
       hero.classList.toggle('is-abierta', abre > .3);
     };
-    if (reduce) { pintar(); }
-    else {
+    pintar();
+    if (!reduce) {
       enPantalla(hero, pintar);
       if (mouse) {
         hero.addEventListener('pointermove', (e) => {
+          if (porScroll) return;
           const r = caja.getBoundingClientRect();
           const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
           tx = clamp((e.clientX - cx) / (r.width / 2), -1.2, 1.2);
@@ -167,8 +172,8 @@
           meta = clamp(1.6 - d, 0, 1);
         });
         hero.addEventListener('pointerleave', () => { meta = 0; tx = ty = 0; });
-      } else {
-        caja.addEventListener('click', () => { tocado = !tocado; meta = tocado ? 1 : 0; });
+      } else {   // tablet apaisada: hay lugar a los costados, se abre con un toque
+        caja.addEventListener('click', () => { if (!porScroll) { tocado = !tocado; meta = tocado ? 1 : 0; } });
       }
     }
   }
@@ -207,6 +212,44 @@
       if (!raf) raf = requestAnimationFrame(dibujar);
     });
     sec.addEventListener('pointerleave', () => { puntos = []; });
+  }
+
+  /* ---------- La casa: el smash ---------- */
+  // Una sola espátula, de izquierda a derecha: baja en seco, la bolita se abre y se sella, sube y sigue.
+  const casa = $('[data-casa]');
+  if (casa && window.gsap && window.ScrollTrigger && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    const espatula = $('.bz-casa__espatula', casa), hoja = $('image', espatula);
+    const puestos = $$('li', casa).filter((li) => li.offsetWidth);
+    const de = (li, n) => $(`.bz-casa__${n}`, li);
+    const ALTO = -194, CARNE = -36, ARRIBA = -260;   // altura de la hoja: apoyada en la bolita, en el medallón, en el aire
+    const enX = (i) => () => puestos[i].offsetLeft;
+    puestos.forEach((li) => {
+      gsap.set(de(li, 'bolita'), { opacity: 1, svgOrigin: '200 0' });
+      gsap.set(de(li, 'carne'), { opacity: 0, svgOrigin: '200 0' });
+      gsap.set(de(li, 'queso'), { opacity: 0, svgOrigin: '200 -40' });
+    });
+    gsap.set(espatula, { autoAlpha: 0 });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: $('.bz-casa__plancha', casa), start: 'bottom 96%', once: true } });
+    tl.set(espatula, { autoAlpha: 1, x: enX(0) }).fromTo(hoja, { y: -900 }, { y: ARRIBA, duration: .45, ease: 'power2.out' });
+    puestos.forEach((li, i) => {
+      const bolita = de(li, 'bolita'), carne = de(li, 'carne'), queso = de(li, 'queso');
+      if (i) tl.to(espatula, { x: enX(i), duration: .34, ease: 'power2.inOut' }, '>-.12');
+      tl.to(hoja, { y: ALTO, duration: .13, ease: 'power2.in' })
+        .addLabel(`golpe${i}`)
+        .to(hoja, { y: CARNE, duration: .11, ease: 'none' })
+        .to(bolita, { scaleY: .3, scaleX: 1.68, duration: .11, ease: 'none' }, '<')
+        // Se sella: de roja a dorada mientras la hoja la aprieta
+        .fromTo(carne, { opacity: 0, scaleX: .94 }, { opacity: 1, scaleX: 1, duration: .28, ease: 'power1.out' }, '>')
+        .to(bolita, { opacity: 0, duration: .16 }, '>-.1')
+        .to(hoja, { y: ARRIBA, duration: .3, ease: 'power2.inOut' }, '<')
+        .fromTo(queso, { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: .34, ease: 'power2.in' }, `golpe${i}+=.78`)
+        .fromTo(queso, { scaleY: .55 }, { scaleY: 1, duration: 1.1, ease: 'sine.out' }, `golpe${i}+=1.12`);
+      // El cheddar cae cuando la espátula ya está en la siguiente: la línea sigue desde que la hoja subió.
+      tl.addLabel(`sigue${i}`, `golpe${i}+=.62`);
+      if (i < puestos.length - 1) tl.add(() => {}, `sigue${i}`);
+    });
+    tl.to(espatula, { x: () => casa.clientWidth, duration: .6, ease: 'power2.in' }, `sigue${puestos.length - 1}`).set(espatula, { autoAlpha: 0 });
   }
 
   /* ---------- El armador ---------- */
@@ -303,6 +346,10 @@
         scrollTrigger: { trigger: riel, start: 'top 72%', once: true } });
     }
   }
+
+  /* ---------- Locales: horario de hoy ---------- */
+  const hoy = String(new Date().getDay());
+  $$('.bz-local-horas li').forEach((li) => li.classList.toggle('is-hoy', li.dataset.dias.split(',').includes(hoy)));
 
   /* ---------- Parrilla: fichas con física ---------- */
   const parrilla = $('[data-parrilla]');

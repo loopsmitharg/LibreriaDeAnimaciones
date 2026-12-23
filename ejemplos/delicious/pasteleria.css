@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Delicious · Pastelería
+   Portada mostaza con una porción servida en su plato, y la mesa: una foto
+   fija que se acerca a cada torta a medida que pasan los textos.
+   ========================================================================== */
+
+/* ---------- Portada ---------- */
+.pas-portada { --zoc: clamp(2.6rem, 5vw, 3.6rem); --plato: min(43vw, 40rem, 100svh - var(--nav) - 4rem); position: relative; overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr) var(--plato); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; min-height: clamp(34rem, 88svh, 52rem); padding: calc(var(--nav) + 2rem) clamp(1.5rem, 6vw, 6rem) calc(var(--zoc) + 2rem); }
+.pas-portada__texto { position: relative; z-index: 2; }
+.pas-portada h1 { margin: 1.1rem 0 1.5rem; font: 500 italic clamp(3.4rem, 7.4vw, 7.6rem)/.95 var(--italica); letter-spacing: -.03em; }
+.pas-portada p { max-width: 31rem; margin: 0 0 2rem; font: 400 1.15rem/1.6 var(--sans); text-wrap: pretty; }
+.dl .pas-portada .cf-btn { background: var(--frambuesa); color: #fbf6ec; }
+.dl .pas-portada .cf-btn:hover { background: var(--frambuesa-2); }
+/* El plato: porcelana con filete cobalto; alrededor gira el mismo anillo de texto del logo. Pisa el zócalo. */
+.pas-plato { position: relative; z-index: 2; width: var(--plato); aspect-ratio: 1; translate: 0 calc(var(--zoc) * .55); padding: 13.5%; border-radius: 50%;
+  background: radial-gradient(closest-side, #fffdf7 0 73%, #ded6c5 74.5%, #fbf8f0 77% 95.5%, var(--cobalto) 96% 97.4%, #fbf8f0 97.8%); box-shadow: 0 34px 46px rgba(60, 35, 5, .38), 0 6px 10px rgba(60, 35, 5, .25); }
+.pas-plato img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.pas-plato .dl-anillo { width: 97%; height: 97%; }
+.pas-plato .dl-anillo text { fill: var(--cobalto); font-size: 10.5px; }
+
+/* ---------- La mesa ---------- */
+.pas-mesa { --tope: calc(var(--nav) + 3.4rem); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin-top: 1.6rem; }
+.pas-mesa__foto { position: sticky; top: var(--tope); height: calc(100svh - var(--tope)); overflow: hidden; background: var(--verde-2); }
+.pas-mesa__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; transform-origin: 0 0; transition: transform 1.1s cubic-bezier(.5, 0, .15, 1); will-change: transform; }
+.pas-mesa__pasos { padding: 0 clamp(1.5rem, 5vw, 5rem); }
+.pas-paso { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--tope)); opacity: .22; transition: opacity .5s ease; }
+.pas-paso.is-on, html:not(.cf-js) .pas-paso { opacity: 1; }
+.pas-paso h3 { margin: .9rem 0 1.1rem; color: var(--frambuesa); font: 500 italic clamp(2.4rem, 4.4vw, 4.2rem)/1.02 var(--italica); letter-spacing: -.02em; text-wrap: balance; }
+.pas-paso:first-child h3 { color: var(--verde); }
+.pas-paso p { max-width: 26rem; margin: 0; font: 400 1.15rem/1.6 var(--sans); }
+
+/* ---------- Medialunas: la franja, con el texto a un costado ---------- */
+.pas-banda { place-items: end start; min-height: clamp(28rem, 84vh, 44rem); text-align: left; }
+.dl .pas-banda > img { object-position: 50% 88%; }
+.dl .pas-banda::after { background: linear-gradient(75deg, rgba(20, 32, 23, .88) 12%, rgba(20, 32, 23, .1) 70%); }
+.pas-banda .dl-banda__texto { padding: clamp(2rem, 6vw, 5rem); }
+
+/* ---------- Encargos ---------- */
+.pas-encargo { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: end; padding-inline: clamp(1.5rem, 6vw, 6rem); text-align: left; }
+.pas-encargo h2 { max-width: 13ch; margin: 0; }
+.pas-encargo__otro { display: block; width: fit-content; margin-top: 1.5rem; color: inherit; font: 400 1rem/1.4 var(--sans); text-underline-offset: .3em; text-decoration-color: var(--mostaza); }
+
+@media (max-width: 760px) {
+  .pas-portada { --plato: min(84vw, 24rem); grid-template-columns: minmax(0, 1fr); gap: 2.2rem; min-height: 0; padding: calc(var(--nav) + 1.8rem) 1.25rem calc(var(--zoc) * .7); }
+  .pas-portada h1 { font-size: clamp(3.1rem, 15.5vw, 4.4rem); }
+  .pas-plato { justify-self: center; translate: none; }
+  /* El botón del menú es mostaza: sobre este empapelado va en crema. */
+  .dl .cf-nav:not(.is-solid) .cf-burger { background: #fbf6ec; }
+  /* La foto queda fija arriba y los textos pasan por debajo. */
+  .pas-mesa { --tope: calc(var(--nav) + 2.8rem); grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+  .pas-mesa__foto { z-index: 2; height: 46svh; }
+  .pas-mesa__pasos { padding: 0 1.25rem; }
+  .pas-paso { min-height: 44svh; }
+  .pas-paso:last-child { min-height: calc(54svh - var(--tope)); }
+  .pas-paso h3 { margin: .7rem 0 .7rem; font-size: clamp(2.1rem, 10vw, 2.8rem); }
+  .pas-paso p { font-size: 1.05rem; }
+  .pas-banda { min-height: 30rem; }
+  .dl .pas-banda > img { object-position: 92% 50%; }
+  .dl .pas-banda::after { background: linear-gradient(to top, rgba(20, 32, 23, .9) 10%, rgba(20, 32, 23, .05) 75%); }
+  .pas-banda .dl-banda__texto { padding: 2rem 1.25rem 2.5rem; }
+  .pas-encargo { grid-template-columns: minmax(0, 1fr); padding-inline: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pas-mesa__foto img, .pas-paso { transition: none; } }

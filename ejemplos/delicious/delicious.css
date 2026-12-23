@@ -1,9 +1,8 @@
 /* ==========================================================================
    Delicious · "Arte en la cocina" — identidad del sitio de ejemplo
-   Prima de Traiano (ejemplos/traiano): misma base de componentes
-   (animaciones/cafeteria-ejemplo/shared/cafe.css + cafe.js + scenes.js),
-   textura de material en el hero, granos 3D, vitrina, acordeón de colores
-   e ilustraciones SVG. Otra identidad: bistró vintage — pared verde con
+   Colores, letras, logo, menú, carruseles, marcos y pie. Las piezas que comparten
+   las páginas están en piezas.css; lo propio de cada una, en su CSS.
+   Bistró vintage: pared verde con
    platos de porcelana azul, círculo frambuesa del logo, mostaza y cobalto
    de sus destacados, serif itálica de sus posteos.
    ========================================================================== */
@@ -47,8 +46,6 @@ html, body { background: var(--crema); color: var(--tinta); }
 .dl .cf-drawer { background: var(--verde) var(--pared) 0 0 / 100% 100%; }
 .dl .cf-drawer li a { font: 500 italic clamp(3rem, 14vw, 4.4rem)/1.1 var(--italica); }
 .dl .cf-drawer li a[aria-current="page"] { color: var(--mostaza); }
-/* Páginas internas: arrancan sobre crema, la barra va en tinta. */
-.dl .cf-nav--light { color: var(--tinta); }
 
 /* ---------- Móvil: barra de vidrio verde + menú con índice ---------- */
 .dl .cf-drawer li a span, .dl .cf-drawer li a small { display: block; }
@@ -98,24 +95,8 @@ html, body { background: var(--crema); color: var(--tinta); }
 }
 @media (min-width: 761px) { .dl-drawer__pie { display: none; } }
 
-/* ---------- Hero: pared verde, platos colgados y granos 3D ---------- */
-.dl-wall, .dl .dl-wall { background-color: var(--verde); background-image: radial-gradient(80% 70% at 50% 40%, rgba(255, 230, 170, .14), transparent 60%, rgba(0, 0, 0, .35)), var(--pared); background-size: auto, 100% 100%; }
-/* z-index 0 y antes en el DOM que la escena 3D: los platos quedan detrás de los granos. */
-.dl-plates { position: absolute; z-index: 0; top: 12%; left: 0; right: 0; display: flex; justify-content: center; gap: clamp(1rem, 5vw, 4.5rem); pointer-events: none; }
-.dl-plates svg { width: clamp(3.4rem, 7vw, 6rem); height: clamp(3.4rem, 7vw, 6rem); filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
-.dl-plates svg:nth-child(2n) { width: clamp(2.6rem, 5vw, 4.4rem); height: clamp(2.6rem, 5vw, 4.4rem); margin-top: 2.2rem; }
-@media (max-width: 640px) { .dl-plates svg:nth-child(n+5) { display: none; } }
-/* El plato del medio quedaría detrás del anillo del logo: se deja el hueco. */
-.dl-plates svg:nth-child(4) { visibility: hidden; }
 /* Guarda de azulejos al pie del hero, como un zócalo. */
 .dl-zocalo { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: clamp(2.6rem, 5vw, 3.6rem); background: var(--azulejo); background-size: auto 100%; box-shadow: 0 -6px 14px rgba(0, 0, 0, .25); }
-.dl .c3-hero { gap: 1.1rem; }
-.dl .c3-hero small, .dl .cf-hero__fallback .cf-kicker { font: 500 italic clamp(1.3rem, 2.6vw, 1.8rem)/1 var(--italica); letter-spacing: 0; text-transform: none; color: var(--mostaza); }
-.dl .c3-hero p { color: rgba(251, 246, 236, .82); }
-.dl .c3-hero a { background: var(--mostaza); color: var(--tinta); }
-.dl .cf-scroll-cue { bottom: 4.4rem; }
-/* Platos dentro del bloque del hero: solo en móvil (arriba de la escena van los de .dl-plates). */
-.dl-plates-m { display: none; }
 /* Sello del hero: el logo con un anillo de texto que gira despacio. */
 .dl-sello { position: relative; display: grid; place-items: center; margin-block: clamp(.6rem, 2vh, 1.4rem); }
 .dl-anillo { position: absolute; left: 50%; top: 50%; width: 121%; height: 121%; translate: -50% -50%; overflow: visible; pointer-events: none; animation: dl-gira 46s linear infinite; }
@@ -123,142 +104,9 @@ html, body { background: var(--crema); color: var(--tinta); }
 @keyframes dl-gira { to { rotate: 360deg; } }
 /* Platos que se balancean, como colgados de un clavo (hero móvil y pie). */
 @keyframes dl-colgado { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
-/* Teléfono: los platos de la pared se cuelgan alrededor del logo (en la compu van en fila arriba, .dl-plates). */
-@media (max-width: 640px) {
-  .dl-plates { display: none; }
-  .dl-plates-m { display: block; position: absolute; inset: 0; pointer-events: none; }
-  .dl-plates-m svg { position: absolute; width: 2.6rem; height: 2.6rem; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); transform-origin: 50% -35%; animation: dl-colgado 6.5s ease-in-out infinite; }
-  .dl-plates-m svg:nth-child(1) { left: -40%; top: -16%; width: 3.3rem; height: 3.3rem; animation-delay: -1.2s; }
-  .dl-plates-m svg:nth-child(2) { right: -36%; top: -24%; width: 2.5rem; height: 2.5rem; animation-duration: 7.4s; }
-  .dl-plates-m svg:nth-child(3) { left: -45%; top: 50%; width: 2.2rem; height: 2.2rem; animation-duration: 5.8s; animation-delay: -3s; }
-  .dl-plates-m svg:nth-child(4) { right: -47%; top: 34%; width: 3.5rem; height: 3.5rem; animation-duration: 8s; animation-delay: -2s; }
-  .dl-plates-m svg:nth-child(5) { left: 50%; top: -46%; margin-left: -1.05rem; width: 2.1rem; height: 2.1rem; animation-duration: 6.9s; animation-delay: -4s; }
-  .dl .dl-logo--big { width: 10.5rem; height: 10.5rem; }
-  .dl .c3-hero h1.dl-logo, .dl .cf-hero__fallback h1.dl-logo { font-size: 2rem; }
-  .dl .c3-hero { gap: .85rem; }
-  .dl .dl-sello { margin: 4.2rem 0 1.4rem; }
-  /* La escena termina arriba del zócalo: ningún grano queda cortado por los azulejos. */
-  .dl .cf-hero .dl-hero-scene { bottom: 2.6rem; }
-}
-@media (max-width: 640px) and (max-height: 700px) {
-  .dl .dl-logo--big { width: 8.8rem; height: 8.8rem; }
-  .dl .dl-sello { margin: 3rem 0 1rem; }
-  .dl .c3-hero p { font-size: .9rem; }
-  /* Con el logo más chico, el plato grande de la derecha pisaba el anillo. */
-  .dl-plates-m svg:nth-child(4) { right: -66%; width: 3rem; height: 3rem; }
-  .dl-plates-m svg:nth-child(3) { left: -56%; }
-}
-@media (prefers-reduced-motion: reduce) { .dl-anillo, .dl-plates-m svg, .dl-footer__platos svg { animation: none; } }
-/* Móvil: los granos se reparten arriba y abajo del texto (data-fit="frame"); el "Bajá" se pisaba con el botón y los granos. */
-@media (max-width: 760px) { .dl .cf-scroll-cue { display: none; } }
-
-/* ---------- Tipografía de los componentes ---------- */
-.dl .cf-kicker { color: var(--frambuesa); }
-.dl .cf-top h1, .dl .cf-top h2, .dl .cf-features__title, .dl .cf-work h2, .dl .cf-outro h2 { font: 500 italic clamp(2.6rem, 6vw, 5rem)/1 var(--italica); letter-spacing: -.02em; }
-.dl .cf-top h1 { font-size: clamp(3.2rem, 8vw, 6.4rem); }
-.dl .cf-top h1 b, .dl .cf-features__title b, .dl .cf-work h2 b, .dl .cf-outro h2 b { font: 600 .82em/1 var(--cartel); font-style: normal; letter-spacing: .02em; text-transform: uppercase; color: var(--frambuesa); }
-.dl .cf-work h2 b, .dl .cf-outro h2 b { color: var(--mostaza); }
-.dl .cf-overview__text { font: 400 italic clamp(1.6rem, 3vw, 2.5rem)/1.22 var(--italica); letter-spacing: -.01em; }
-/* Presentación (como en Culto): el kicker pasa a ser un título grande, centrado en alto respecto del párrafo, que se achica. */
-.dl .cf-overview { align-items: center; padding-block: clamp(3.5rem, 9vh, 6rem); }
-.dl .cf-overview .cf-kicker { margin: 0; color: var(--frambuesa); font: 600 clamp(2rem, 3.6vw, 3.1rem)/1 var(--cartel); letter-spacing: .04em; text-transform: uppercase; }
-.dl .cf-overview .cf-overview__text { font-size: clamp(1.2rem, 1.8vw, 1.65rem); line-height: 1.38; color: var(--tinta); }
-.dl .cf-overview__text em { font-style: normal; color: var(--frambuesa); }
-
-/* Acordeón: cada tarjeta toma un color de sus destacados (mostaza, verde, azul, frambuesa) */
-.dl .cf-item h3 { font: 600 clamp(1.6rem, 3.2vw, 2.6rem)/1 var(--cartel); letter-spacing: .02em; text-transform: uppercase; }
-.dl .cf-item__num { font: 500 italic 1.4rem/1 var(--italica); opacity: .85; }
-.dl .cf-item { --c: var(--frambuesa); }
-.dl .cf-item.c-mostaza { --c: #b9862a; } .dl .cf-item.c-verde { --c: var(--verde); } .dl .cf-item.c-azul { --c: var(--cobalto); } .dl .cf-item.c-frambuesa { --c: var(--frambuesa); }
-.dl .cf-item .cf-item__fill, .dl .cf-item.is-open .cf-item__fill { background: var(--c); }
-.cf-js .dl .cf-item:not(.is-open) .cf-item__fill { background: var(--crema-2); }
-.dl .cf-item__bg { top: -6%; bottom: -6%; right: clamp(.6rem, 3vw, 2rem); width: min(32%, 13rem); -webkit-mask-image: none; mask-image: none; }
-.dl .cf-item__bg svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .25)); }
-.dl .cf-more span { background: #fbf6ec; color: var(--tinta); }
-/* Móvil: la ilustración baja a la esquina inferior derecha (asoma cortada) y el texto le deja lugar. */
-@media (max-width: 640px) {
-  .dl .cf-item__bg { top: auto; bottom: -1.1rem; right: -.9rem; width: 7.4rem; height: 7.4rem; }
-  .dl .cf-item__content > p { max-width: calc(100% - 5rem); }
-}
-
-/* ---------- Vitrina (portada con clip-path) ---------- */
-.dl .cf-frame { background: var(--verde); }
-.dl-vitrina { position: absolute; inset: 0; width: 100%; height: 100%; }
-.dl .cf-frame__label { color: #fbf6ec; font: 500 italic 1.4rem/1 var(--italica); letter-spacing: 0; text-transform: none; }
-/* Móvil: el cuadro es vertical (4:5) y "slice" solo mostraba la torta del medio. La vitrina pasa a dos pisos:
-   dos tortas en un estante arriba y la tercera sobre el mostrador; los carteles se agrandan para seguir legibles.
-   (En SVG, los px de transform son unidades del viewBox.) */
-.dl-vit__estante { display: none; }
-@media (max-width: 640px) {
-  .dl-vit__plato { display: none; }
-  .dl-vit__estante { display: inline; }
-  .dl-vit__torta--a { transform: translate(430px, -40px) scale(.58); }
-  .dl-vit__torta--b { transform: translate(486px, -40px) scale(.58); }
-  .dl-vit__torta--c { transform: translate(92px, 269px) scale(.58); }
-  .dl-vit__torta--a .dl-vit__cartel { transform: translate(380px, 650px) rotate(-5deg) scale(1.7); }
-  .dl-vit__torta--b .dl-vit__cartel { transform: translate(800px, 650px) rotate(4deg) scale(1.7); }
-  .dl-vit__torta--c .dl-vit__cartel { transform: translate(1220px, 650px) rotate(-4deg) scale(1.7); }
-  .dl .cf-frame__label { z-index: 4; }
-}
-
-/* ---------- Tarjetas con ilustración ---------- */
-.dl .cf-work { background: var(--verde-2) var(--pared) 0 0 / 100% 100%; }
-.dl .cf-card__img { background: var(--crema); }
-.dl .cf-card__img svg { position: absolute; inset: 8%; width: 84%; height: 84%; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
-.dl .cf-card:hover .cf-card__img svg { transform: rotate(-4deg) scale(1.04); }
-.dl .cf-card__img.bg-mostaza { background: #e8bd5c; } .dl .cf-card__img.bg-azul { background: #c9d4ec; } .dl .cf-card__img.bg-frambuesa { background: #f1c4cf; } .dl .cf-card__img.bg-crema { background: var(--crema); } .dl .cf-card__img.bg-salvia { background: #cfdcc8; }
-.dl .cf-card__tag { background: var(--tinta); color: #fbf6ec; }
-.dl .cf-card h3 { font: 600 1.7rem/1.05 var(--cartel); letter-spacing: .02em; text-transform: uppercase; color: #fbf6ec; }
-.dl .cf-card p { color: rgba(251, 246, 236, .75); }
-/* Variante clara (página Pastelería) */
-.dl-cards-light .cf-card h3 { color: var(--tinta); }
-.dl-cards-light .cf-card p { color: var(--muted); }
-.dl-cards-light .cf-card__tag { background: var(--frambuesa); }
-
-/* ---------- Títulos sticky (página Cocina) ---------- */
-.dl .svc-section { width: min(100% - 2.5rem, 1100px); margin-inline: auto; }
-.dl .svc-h2 { font: 500 italic clamp(2.4rem, 5vw, 4rem)/1 var(--italica); letter-spacing: -.02em; color: var(--tinta); }
-.dl .svc-h2 small { display: block; margin-top: .6rem; font: 600 .78rem/1 var(--cartel); font-style: normal; letter-spacing: .18em; text-transform: uppercase; color: var(--frambuesa); }
-.dl .svc-prose p { color: var(--muted); }
-.dl .svc-cards li { background: #fffaf1; border: 1px solid rgba(42, 29, 26, .1); }
-.dl .svc-cards b { font: 600 1.3rem/1.1 var(--cartel); letter-spacing: .03em; text-transform: uppercase; color: var(--tinta); }
-.dl .svc-cards small { color: var(--muted); }
-.dl .svc-cards svg { width: 4.4rem; height: 4.4rem; }
-.dl .svc-dish { width: 100%; max-width: 22rem; margin: .5rem auto 0; aspect-ratio: 1; }
-.dl .svc-dish svg { width: 100%; height: 100%; filter: drop-shadow(0 18px 24px rgba(42, 29, 26, .2)); }
-
+@media (prefers-reduced-motion: reduce) { .dl-anillo, .dl-footer__platos svg { animation: none; } }
 /* ---------- Guarda de azulejos entre secciones ---------- */
 .dl-guarda { height: clamp(2.4rem, 4vw, 3.2rem); background: var(--azulejo); background-size: auto 100%; }
-
-/* ---------- Visitanos ---------- */
-.dl .cf-visit h3 { color: var(--frambuesa); font: 600 1rem/1 var(--cartel); letter-spacing: .14em; }
-.dl .cf-visit li { border-color: rgba(42, 29, 26, .12); }
-.dl .cf-visit:has(+ .dl-mapa) { padding-bottom: clamp(2.5rem, 6vh, 4rem); }
-.dl-mapa { width: var(--wrap); margin: 0 auto; padding-bottom: clamp(4rem, 10vh, 7rem); }
-.dl-mapa iframe { display: block; width: 100%; height: clamp(20rem, 58vh, 30rem); border: 0; border-radius: .3rem; background: var(--crema-2); }
-.dl-reg { display: grid; gap: 2rem; align-items: center; width: var(--wrap); margin: 0 auto; padding: clamp(4rem, 10vh, 7rem) 0; }
-@media (min-width: 820px) { .dl-reg { grid-template-columns: 1fr 1.1fr; } }
-.dl-reg svg { width: min(100%, 26rem); justify-self: center; filter: drop-shadow(0 24px 30px rgba(42, 29, 26, .25)); }
-.dl-reg p { margin: 0; font: 400 italic clamp(1.5rem, 2.6vw, 2.2rem)/1.25 var(--italica); color: var(--tinta); }
-.dl-reg p + p { margin-top: 1.2rem; font: 400 1rem/1.6 var(--sans); font-style: normal; color: var(--muted); }
-
-/* ---------- Cierre y pie ---------- */
-.dl .cf-outro { background: var(--frambuesa); }
-.dl .cf-outro p { color: rgba(251, 246, 236, .8); }
-.dl .cf-btn { background: var(--mostaza); color: var(--tinta); }
-/* El logo como h1 dentro del hero 3D (pisa el estilo de título de .c3-hero h1). */
-.dl .c3-hero h1.dl-logo, .dl .cf-hero__fallback h1.dl-logo { max-width: none; margin: 0; font: 600 clamp(2rem, 4.6vw, 3.1rem)/1 var(--cartel); letter-spacing: .04em; color: #fbf6ec; text-shadow: none; }
-
-/* ---------- Portada con foto del local ---------- */
-.dl-frame-foto .cf-frame__media picture { display: block; width: 100%; height: 100%; }
-.dl-frame-foto .cf-frame__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.dl-frame-foto .cf-frame__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 32, 23, .6), transparent 38%); pointer-events: none; }
-.dl .dl-frame-foto .cf-frame__label { font-family: var(--cartel); font-weight: 600; font-style: normal; font-size: clamp(1rem, 1.6vw, 1.25rem); letter-spacing: .08em; text-transform: uppercase; }
-.dl .dl-frame-foto .cf-frame__label i { font: 500 italic 1.15em/1 var(--italica); letter-spacing: 0; text-transform: none; color: var(--mostaza); }
-
-/* ---------- Tarjetas con foto ---------- */
-.dl .cf-card__img img { filter: saturate(1.05); }
-.dl .cf-card__img:has(img)::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(251, 246, 236, .12); border-radius: inherit; pointer-events: none; }
 
 /* ---------- Carruseles del teléfono (delicious.js pone los puntos) ---------- */
 .dl-dots { display: none; }
@@ -267,9 +115,6 @@ html, body { background: var(--crema); color: var(--tinta); }
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
   .dl .dl-rail::-webkit-scrollbar { display: none; }
   .dl .dl-rail > * { scroll-snap-align: start; }
-  .dl .dl-rail .cf-card:nth-child(even) { margin: 0; }
-  .dl .cf-work h2 { margin-bottom: 2rem; }
-  .dl .cf-work__inner { padding-bottom: clamp(5rem, 12vh, 7rem); }
   .dl-dots { display: flex; justify-content: center; gap: .45rem; margin-top: 1.4rem; }
   .dl-dots.is-off { display: none; }
   .dl-dots i { width: .5rem; height: .5rem; border-radius: 999px; background: rgba(251, 246, 236, .3); cursor: pointer; transition: width .35s cubic-bezier(.22, 1, .36, 1), background-color .3s ease; }
@@ -280,11 +125,6 @@ html, body { background: var(--crema); color: var(--tinta); }
 
 /* ---------- Rincones de la casa (fotos del local) ---------- */
 .dl-rincones { width: min(1200px, calc(100vw - 2.5rem)); margin: 0 auto; padding: clamp(5rem, 12vh, 8rem) 0; }
-.dl-rincones__head { display: grid; gap: .9rem; max-width: 40rem; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
-.dl-rincones__head .cf-kicker { margin: 0; }
-.dl-rincones h2 { margin: 0; font: 500 italic clamp(2.6rem, 6vw, 5rem)/1 var(--italica); letter-spacing: -.02em; }
-.dl-rincones h2 b { font: 600 .82em/1 var(--cartel); font-style: normal; letter-spacing: .02em; text-transform: uppercase; color: var(--frambuesa); }
-.dl-rincones__head p { margin: 0; max-width: 36ch; color: var(--muted); font: 400 1.05rem/1.55 var(--sans); }
 .dl-rincones__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(11rem, 19vw, 17rem); gap: clamp(.6rem, 1.2vw, 1rem); }
 .dl-rincon { position: relative; margin: 0; overflow: hidden; border-radius: 1.2rem; background: var(--verde); }
 .dl-rincon--alto { grid-row: span 2; }
@@ -297,11 +137,6 @@ html, body { background: var(--crema); color: var(--tinta); }
   .dl-rincones__grid .dl-rincon { grid-row: auto; grid-column: auto; aspect-ratio: 4 / 5; }
 }
 
-/* ---------- Fotos en Cocina y Visitanos ---------- */
-.dl .svc-dish.dl-foto { position: relative; overflow: hidden; border-radius: 1.4rem; box-shadow: 0 22px 40px rgba(42, 29, 26, .18); }
-.dl .svc-dish.dl-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.dl .svc-dish.dl-foto img[src*="cafe-taza"] { object-position: 72% 50%; }
-.dl .svc-dish.dl-foto figcaption { position: absolute; left: .9rem; bottom: .9rem; padding: .45rem .85rem .5rem; border-radius: 999px; background: rgba(251, 246, 236, .92); color: var(--tinta); font: 500 italic .95rem/1 var(--italica); }
 /* Marco dorado, como los espejos de la pared del local. */
 .dl-marco { justify-self: center; width: min(100%, 24rem); aspect-ratio: 4 / 5; margin: 0; padding: clamp(.8rem, 2vw, 1.2rem); border-radius: .35rem; rotate: -2deg;
   background: linear-gradient(135deg, #7c5a1c, #e6c56b 20%, #9b7426 38%, #f3dc8c 52%, #8a6420 70%, #d9b45a 88%, #7c5a1c);

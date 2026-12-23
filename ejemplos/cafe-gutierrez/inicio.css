@@ -6,7 +6,7 @@
    la G, métodos dibujados y el revoque roto que abre el pie.
    ========================================================================== */
 .gz-inicio { --sub: 3.2rem; }
-.gz-inicio [id] { scroll-margin-top: calc(var(--sub) + 1.5rem); }
+.gz-inicio [id] { scroll-margin-top: calc(var(--nav) + var(--sub) + 1.5rem); }
 .ini-boton { display: inline-block; padding: .95rem 1.7rem; border-radius: 999px; background: var(--vino); color: #f6efe4; font: 700 1.05rem/1 var(--slab); text-decoration: none; transition: background-color .25s ease, color .25s ease; }
 .ini-boton:hover { background: var(--vino-2); }
 .ini-boton--papel { padding: .6rem 1.2rem; background: var(--papel); color: var(--negro); font-size: 1rem; }
@@ -20,16 +20,10 @@
 .ini-aviso button { position: absolute; right: .5rem; top: 50%; width: 2.75rem; height: 2.75rem; translate: 0 -50%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .ini-aviso svg { width: 1.3rem; margin: auto; display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 
-/* ---------- Menú: parte de la página, no flota ---------- */
-.gz-inicio .cf-nav, .gz-inicio .cf-nav.is-solid { position: relative; padding-block: 1.15rem; background: var(--papel); color: var(--ink); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.gz-inicio .cf-nav.is-hidden { transform: none; }
-.gz-inicio .cf-nav::before { display: none; }
-.gz-inicio .cf-nav .gz-logo { font-size: 1.75rem; text-shadow: none; }
-.gz-inicio .cf-nav .gz-logo .gz-g { width: 2.6rem; height: 2.6rem; color: var(--vino); }
-.gz-inicio .cf-nav__links { gap: 2.2rem; font: 700 1.15rem/1 var(--slab); }
-
 /* ---------- Barra fina ---------- */
-.ini-sub { position: sticky; z-index: 50; top: 0; display: flex; align-items: center; gap: 1.6rem; min-height: var(--sub); padding: .4rem clamp(1rem, 3vw, 2.5rem); background: var(--negro); color: #f3ece2; font: 400 1rem/1.35 var(--sans); }
+/* Queda pegada debajo del menú; cuando el menú se esconde al bajar, sube con él. */
+.cf-nav.is-hidden ~ .ini-sub { top: 0; }
+.ini-sub { position: sticky; z-index: 50; top: var(--nav); transition: top .45s cubic-bezier(.65, 0, .35, 1); display: flex; align-items: center; gap: 1.6rem; min-height: var(--sub); padding: .4rem clamp(1rem, 3vw, 2.5rem); background: var(--negro); color: #f3ece2; font: 400 1rem/1.35 var(--sans); }
 .ini-sub p { margin: 0 auto 0 0; }
 .ini-sub p a, .ini-sub__ig { text-underline-offset: .25em; text-decoration-color: var(--madera); }
 
@@ -79,38 +73,18 @@
 .ini-eventos .ln { fill: none; stroke: #f6efe4; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Tira de fotos ---------- */
-/* Pisa 2px del pie para que no asome una línea oscura en la unión. */
+/* Pisa unos px del pie para que no asome una línea oscura en la unión. */
 .ini-tira { position: relative; z-index: 1; background: var(--papel) var(--grano); padding-bottom: clamp(3rem, 7vh, 5rem); }
-.ini-tira h2 { width: min(74rem, 100% - 2.5rem); margin: 0 auto 1.4rem; color: var(--vino); font: 700 clamp(2.2rem, 4.4vw, 3.4rem)/1 var(--slab); letter-spacing: -.02em; }
-.ini-tira__riel { display: flex; gap: .8rem; overflow-x: auto; overscroll-behavior-x: contain; padding-inline: max(1.25rem, calc((100% - 74rem) / 2)); scrollbar-width: none; cursor: grab; }
+.ini-tira h2 { width: min(74rem, 100% - 2.5rem); margin: 0 auto 1.6rem; color: var(--vino); text-align: center; font: 700 clamp(2.2rem, 4.4vw, 3.4rem)/1 var(--slab); letter-spacing: -.02em; }
+.ini-tira__riel { display: flex; gap: .8rem; overflow-x: auto; overscroll-behavior-x: contain; justify-content: safe center; scrollbar-width: none; cursor: grab; }
 .ini-tira__riel::-webkit-scrollbar { display: none; }
 .ini-tira__riel.is-arrastre { cursor: grabbing; user-select: none; -webkit-user-select: none; }
-.ini-tira__riel img { flex: none; width: auto; max-width: none; height: clamp(20rem, 52vh, 27rem); }
-
-/* ---------- Pie: ladrillo detrás del revoque ---------- */
-.gz .ini-pie { position: relative; margin-top: -2px; border: 0; padding-top: 12.5rem; overflow: hidden; color: #f6efe4; }
-.ini-pie::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgba(18, 12, 9, .5); }
-.ini-revoque { position: absolute; z-index: 2; left: 50%; top: -1px; width: max(100%, 1440px); translate: -50% 0; }
-.ini-revoque--papel { aspect-ratio: 1440 / 140; background: var(--papel) var(--grano); clip-path: url(#corte); }
-.ini-pie__cols { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2.5rem; width: min(66rem, 100% - 2.5rem); margin: 0 auto; }
-.ini-pie__cols > * { display: grid; align-content: start; justify-items: start; gap: .15rem; }
-.ini-pie h2 { margin: 0 0 .6rem; color: var(--madera); font: 700 1.6rem/1.1 var(--slab); }
-.ini-pie__cols a { padding: .4rem 0; font: 500 1.08rem/1.35 var(--sans); text-decoration: none; }
-.ini-pie a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.ini-pie__ig { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: .8rem; width: fit-content; margin: 4rem auto; font: 700 clamp(1.7rem, 3.4vw, 2.6rem)/1 var(--slab); text-decoration: none; }
-.ini-pie__ig svg { width: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.ini-pie__base { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; padding: 1.3rem max(1.25rem, calc((100% - 74rem) / 2)); background: var(--negro); font: 400 .98rem/1.4 var(--sans); }
+.ini-tira__riel img { flex: none; width: auto; max-width: none; height: clamp(20rem, 52vh, 27rem); aspect-ratio: 4 / 5; object-fit: cover; }
 
 /* ---------- Tableta y teléfono ---------- */
 @media (max-width: 900px) { .ini-sub__ig { display: none; } }
 @media (max-width: 760px) {
-  .gz-inicio { --sub: 4rem; }
-  /* En el teléfono lo que queda fijo es el menú; la barra fina pasa a ser la línea de direcciones. */
-  .gz-inicio .cf-nav, .gz-inicio .cf-nav.is-solid { position: sticky; top: 0; padding: .7rem 1rem; }
-  .gz-inicio .cf-nav.is-open, .gz-inicio .cf-nav.is-open.is-solid { background: transparent; color: #f3ece2; }
-  .gz-inicio .cf-nav .gz-logo { font-size: 1.45rem; }
-  .gz-inicio .cf-nav .gz-logo .gz-g { width: 2.1rem; height: 2.1rem; }
-  .gz-inicio .cf-nav.is-open .gz-logo .gz-g { color: inherit; }
+  .gz-inicio { --sub: 0rem; }
   .ini-sub { position: static; justify-content: center; padding: .75rem 1.25rem; text-align: center; }
   .ini-sub p { margin: 0; }
   .ini-sub .ini-boton { display: none; }
@@ -126,8 +100,4 @@
   .ini-filtrados__t { font-size: 3rem; margin-bottom: 1.4rem; }
   .ini-filtrados .gz-method { margin-bottom: 0; }
   .ini-tira__riel img { height: 21rem; }
-  .ini-revoque { width: 900px; }
-  .gz .ini-pie { padding-top: 8.5rem; }
-  .ini-pie__cols { grid-template-columns: 1fr 1fr; gap: 2.4rem 1.5rem; }
-  .ini-pie__cols > :first-child { grid-column: 1 / -1; }
 }

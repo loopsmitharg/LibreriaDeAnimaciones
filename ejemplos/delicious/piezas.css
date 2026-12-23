@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Delicious · Piezas compartidas por las cuatro páginas
+   Barra crema, botones, empapelado a rayas, platos de la pared, cinta que se
+   pega al menú, franja con foto, carta y encargos.
+   Se carga después de delicious.css y antes del CSS propio de cada página.
+   ========================================================================== */
+.dl { --nav: 4.8rem; --r: .3rem; }
+.dl [id] { scroll-margin-top: calc(var(--nav) + 3.4rem); }
+.dl .cf-btn { display: inline-block; padding: 1rem 1.9rem; border-radius: 999px; background: var(--mostaza); color: var(--tinta); font: 600 1rem/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: background-color .25s ease; }
+.dl .cf-btn:hover { background: #ecbd5c; }
+
+/* ---------- Barra: siempre a la vista; crema en la compu, vidrio verde en el teléfono ---------- */
+.dl .cf-nav.is-hidden { transform: none; }
+@media (min-width: 761px) {
+  .dl .cf-nav { min-height: var(--nav); background: var(--crema); color: var(--tinta); }
+  .dl .cf-nav.is-solid { background: var(--crema); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .dl .cf-nav::before { display: none; }
+  .dl .cf-nav__cta { background: var(--frambuesa); color: #fbf6ec; }
+}
+@media (max-width: 760px) { .dl { --nav: 4.1rem; } }
+
+/* ---------- Empapelado a rayas, tono sobre tono: cada página tiene el suyo ---------- */
+.dl .dl-papel { --raya: rgba(251, 246, 236, .075); --luz: rgba(255, 230, 170, .16); background-color: var(--verde); background-image: repeating-linear-gradient(90deg, var(--raya) 0 2.6rem, transparent 2.6rem 5.2rem), radial-gradient(80% 60% at 50% 35%, var(--luz), transparent 70%); color: #fbf6ec; }
+.dl .dl-papel--mostaza { --raya: rgba(255, 250, 235, .17); --luz: rgba(255, 250, 225, .3); background-color: var(--mostaza); color: var(--tinta); }
+.dl .dl-papel--cobalto { --raya: rgba(251, 246, 236, .06); --luz: rgba(170, 195, 255, .16); background-color: var(--cobalto); }
+/* Platos de la pared del local (recortados de su foto). */
+.dl-plato { position: absolute; width: clamp(4.6rem, 8vw, 7rem); height: auto; filter: drop-shadow(0 10px 9px rgba(0, 0, 0, .4)); }
+
+/* ---------- Cinta: título de sección que se pega al menú y se achica ---------- */
+.dl-cinta-marca { height: clamp(2.5rem, 7vh, 4.5rem); }
+.dl-cinta { position: sticky; z-index: 40; top: var(--nav); display: grid; place-items: center; height: 3.4rem; color: var(--frambuesa); transition: background-color .3s ease, color .3s ease; }
+.dl-cinta h2 { margin: 0; font: 500 italic clamp(1.9rem, 4.4vw, 3.5rem)/1 var(--italica); letter-spacing: -.02em; text-align: center; transition: scale .35s cubic-bezier(.22, 1, .36, 1); }
+.dl-cinta.is-pegada { background: var(--mostaza); color: var(--tinta); }
+.dl-cinta.is-pegada h2 { scale: .5; }
+
+/* ---------- Franja con foto ---------- */
+.dl-banda { position: relative; display: grid; place-items: center; min-height: clamp(26rem, 74vh, 38rem); overflow: hidden; color: #fbf6ec; text-align: center; background: var(--verde-2); }
+.dl-banda > img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; object-position: 50% 58%; }
+.dl-banda::after { content: ""; position: absolute; inset: 0; background: rgba(20, 32, 23, .58); }
+.dl-banda__texto { position: relative; z-index: 1; padding: 2rem 1.25rem; }
+.dl-banda__texto p { margin: 0; font: 400 1.15rem/1.5 var(--sans); }
+.dl-banda__texto .dl-banda__t { margin-bottom: 1.1rem; font: 500 italic clamp(2.3rem, 5.4vw, 4.3rem)/1.06 var(--italica); letter-spacing: -.02em; }
+
+/* ---------- Carta: nombre en itálica, detalle y línea punteada ---------- */
+.dl-carta { margin: 0; padding: 0; list-style: none; }
+.dl-carta li { padding: 1.15rem 0 1.2rem; border-bottom: 1px dashed rgba(42, 29, 26, .3); }
+.dl-carta li:last-child { border-bottom: 0; }
+.dl-carta b { display: block; font: 500 italic clamp(1.45rem, 2vw, 1.85rem)/1.1 var(--italica); letter-spacing: -.01em; }
+.dl-carta small { display: block; margin-top: .4rem; font: 400 1rem/1.5 var(--sans); opacity: .8; }
+
+.dl-rotulo { font: 600 1rem/1 var(--cartel); letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- Encargos ---------- */
+.dl-encargo { padding: clamp(4rem, 12vh, 7rem) 1.25rem; background: var(--frambuesa); color: #fbf6ec; text-align: center; }
+.dl-encargo h2 { max-width: 16ch; margin: 0 auto 1.2rem; font: 500 italic clamp(2.3rem, 5.4vw, 4.3rem)/1.05 var(--italica); letter-spacing: -.02em; text-wrap: balance; }
+.dl-encargo p { margin: 0 0 2rem; font: 400 1.15rem/1.5 var(--sans); }
+
+@media (max-width: 760px) {
+  .dl-cinta h2 { font-size: min(6.6vw, 2.4rem); white-space: nowrap; }
+  .dl-cinta.is-pegada h2 { scale: .8; }
+  .dl-cinta { height: 2.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dl-cinta, .dl-cinta h2 { transition: none; } }

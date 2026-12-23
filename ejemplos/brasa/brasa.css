@@ -48,7 +48,7 @@ body.bz { font-family: "Outfit", system-ui, sans-serif; }
 .bz-logo { display: inline-flex; align-items: center; gap: .5rem; color: var(--rojo); text-decoration: none; }
 .bz-logo svg { width: 2.4rem; height: 2.4rem; flex: none; }
 .bz-logo b { color: var(--carbon); font: 400 1.9rem/1 var(--cartel); letter-spacing: .01em; text-transform: uppercase; }
-.cf-footer .bz-logo b { color: var(--crema); }
+.bz-pie .bz-logo b { color: var(--crema); }
 
 /* ---------- Navegación ---------- */
 .bz .cf-nav { color: var(--carbon); padding-block: .7rem; }
@@ -146,16 +146,18 @@ html.bz-llegando .bz-papel { clip-path: inset(0); }
 /* Abierta: la pista se corre para no tapar las capas */
 .bz-hero__pista { transition: opacity .3s ease; }
 .bz-hero.is-abierta .bz-hero__pista { opacity: 0; }
-@media (max-width: 700px) {
-  .bz-callouts li { gap: .3rem; font-size: .58rem; letter-spacing: .06em; }
-  .bz-callouts li::before { width: .9rem; }
-  .bz-callouts li span { padding: .22rem .4rem; }
-}
 @media (max-width: 900px) {
   .bz-hero { grid-template-columns: 1fr; padding-top: 6.5rem; padding-bottom: 6.5rem; text-align: left; }
   .bz-hero__burger { width: min(82%, 22rem); }
-  .bz-callouts li { font-size: .56rem; }
-  .bz-callouts li::before { width: 1.2rem; }
+  /* Con scroll (brasa.js mide): la hamburguesa queda fija en el centro mientras se abre a todo el alto */
+  .bz-hero.is-scroll { display: block; min-height: 0; padding-bottom: 0; }
+  .bz-hero.is-scroll::after { content: ""; display: block; height: var(--recorrido, 0); }
+  .bz-hero.is-scroll .bz-hero__burger { position: sticky; top: var(--fija, 20vh); margin: 2.2rem auto var(--margen, 0); }
+  .bz-hero.is-scroll .bz-hero__fondo { inset: calc(100svh - 1.52em) 0 auto; }
+  .bz-hero.is-scroll .bz-hero__pista { display: none; }
+  .bz-hero.is-scroll .bz-callouts li { gap: .25rem; width: max-content; white-space: normal; font-size: .6rem; line-height: 1.15; letter-spacing: .02em; }
+  .bz-hero.is-scroll .bz-callouts li::before { flex: none; width: .7rem; }
+  .bz-hero.is-scroll .bz-callouts li span { padding: .3rem .4rem; }
 }
 
 /* ---------- Cinta ---------- */
@@ -166,8 +168,32 @@ html.bz-llegando .bz-papel { clip-path: inset(0); }
 /* Con JS la mueve el script (velocidad según scroll). */
 .bz-js .bz-cinta.is-js .bz-cinta__riel { animation: none; }
 
-/* ---------- Presentación / acordeón ---------- */
-.bz .cf-overview__text { font-weight: 500; }
+/* ---------- La casa: el smash ----------
+   Las bolitas apoyan en la plancha, que es el borde de arriba del armador (mismo negro). */
+.bz-casa { position: relative; overflow: clip; padding-top: clamp(4rem, 10vh, 6.5rem); background: var(--crema); --u: calc(var(--puesto) / 440); --puesto: min(21.5vw, 19.5rem); }
+.bz-casa__texto { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); align-items: start; gap: 0 clamp(2rem, 5vw, 5rem); padding: 0 clamp(1.25rem, 5vw, 5rem); }
+.bz-casa__texto .bz-kicker { grid-column: 1 / -1; }
+.bz-casa h2 { margin: 0; max-width: 15ch; font: 400 clamp(2.7rem, 6.2vw, 6rem)/.94 var(--cartel); text-transform: uppercase; text-wrap: balance; }
+.bz-casa h2 em { color: var(--rojo); font-style: normal; }
+.bz-casa__texto p { margin: .5rem 0 0; font-size: clamp(1.05rem, 1.35vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+.bz-casa__plancha { position: relative; padding-bottom: calc(var(--u) * 24); margin-top: clamp(2.5rem, 7vh, 4.5rem); }
+.bz-casa__plancha::before { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--u) * 68); background: var(--carbon); }
+.bz-casa__plancha ul { display: flex; justify-content: space-between; margin: 0; padding: 0 clamp(1.25rem, 5vw, 5rem); list-style: none; }
+.bz-casa__plancha li { flex: none; width: var(--puesto); }
+.bz-casa__plancha svg { position: relative; display: block; width: var(--puesto); height: auto; overflow: visible; }
+.bz-casa__plancha .bz-casa__espatula { position: absolute; left: 0; top: 0; visibility: hidden; }
+.bz-casa__bolita { opacity: 0; }
+@media (max-width: 760px) {
+  .bz-casa { --puesto: 43vw; }
+  .bz-casa__texto { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .bz-casa__texto .bz-kicker { margin: 0; }
+  .bz-casa h2 { font-size: clamp(2.7rem, 13vw, 4rem); }
+  .bz-casa__plancha li:nth-child(n + 3) { display: none; }
+}
+
+/* ---------- Acordeón ---------- */
+.bz .cf-features { padding-block: clamp(4.5rem, 11vh, 7rem); }
+.bz .cf-features__title { margin-bottom: clamp(1.8rem, 4vh, 2.6rem); }
 .bz .cf-features__title, .bz .cf-work h2, .bz .cf-outro h2 { font-family: var(--cartel); font-weight: 400; text-transform: uppercase; letter-spacing: 0; line-height: .95; }
 .bz .cf-item h3 { font: 400 clamp(1.6rem, 3.2vw, 2.6rem)/1 var(--cartel); text-transform: uppercase; letter-spacing: .01em; }
 .bz .cf-item__num { font-family: var(--mono); }
@@ -186,7 +212,7 @@ html.bz-llegando .bz-papel { clip-path: inset(0); }
 }
 
 /* ---------- El armador ---------- */
-.bz-armador { position: relative; height: 240vh; background: var(--carbon); color: var(--crema); --ticket-w: min(24rem, 34vw); }
+.bz-armador { position: relative; margin-top: -1px; height: 240vh; background: var(--carbon); color: var(--crema); --ticket-w: min(24rem, 34vw); }
 .bz-armador__fijo { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 1fr var(--ticket-w); grid-template-rows: auto 1fr; gap: 0 clamp(1.5rem, 4vw, 4rem); padding: 5.5rem clamp(1.25rem, 5vw, 5rem) 2rem; overflow: clip; }
 .bz-armador__intro { grid-column: 1; }
 .bz-armador__intro .bz-kicker { color: var(--mostaza); }
@@ -284,10 +310,36 @@ html.bz-llegando .bz-papel { clip-path: inset(0); }
 }
 
 /* ---------- Cierre y pie ---------- */
-.bz .cf-outro { background: var(--mostaza); color: var(--carbon); }
-.bz .cf-outro p { color: var(--carbon); }
-.bz .cf-footer { background: var(--carbon); }
-.bz .cf-footer nav a:hover { color: var(--mostaza); }
+.bz .cf-outro { padding-block: clamp(3.8rem, 9vh, 5.5rem); background: var(--mostaza); color: var(--carbon); }
+.bz .cf-outro h2 { max-width: none; font-size: clamp(2.6rem, 6vw, 5.4rem); text-wrap: balance; }
+.bz .cf-outro p { margin-top: 1rem; color: var(--carbon); font-size: 1.1rem; }
+.bz .cf-outro .cf-btn { margin-top: 1.7rem; }
+
+/* Pie: remata con la misma tapa a cuadros del mostrador */
+.bz-pie { background: conic-gradient(var(--carbon) 25%, var(--crema) 0 50%, var(--carbon) 0 75%, var(--crema) 0) 0 0 / 2rem 2rem repeat-x, var(--carbon); color: rgba(255, 244, 226, .78); }
+.bz-pie__inner { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1.2fr); gap: 2.5rem clamp(2.5rem, 7vw, 7rem); padding: 5.5rem clamp(1.25rem, 5vw, 5rem) 1.8rem; }
+.bz-pie .bz-logo svg { width: 3.4rem; height: 3.4rem; }
+.bz-pie .bz-logo b { font-size: 3rem; }
+.bz-pie__marca p { max-width: 30ch; margin: 1.1rem 0 0; line-height: 1.5; }
+.bz-pie ul { margin: 0; padding: 0; list-style: none; }
+.bz-pie .bz-logo { color: var(--rojo); }
+:where(.bz-pie li a) { color: inherit; text-decoration: none; }
+.bz-pie__nav a { display: block; padding: .22rem 0; color: var(--crema); font: 400 1.7rem/1.1 var(--cartel); text-transform: uppercase; transition: color .2s ease; }
+.bz-pie__nav a[aria-current="page"] { color: var(--mostaza); }
+.bz-pie__locales h2 { margin: .3rem 0 .7rem; color: var(--mostaza); font: 500 .74rem/1 var(--mono); letter-spacing: .08em; }
+.bz-pie__locales a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .6rem 0; border-bottom: 1.5px dashed rgba(255, 244, 226, .22); font-size: .95rem; transition: color .2s ease; }
+.bz-pie__locales li:last-child a { border-bottom: 0; }
+.bz-pie__locales b { color: var(--crema); font-weight: 600; transition: color .2s ease; }
+.bz-pie :is(.bz-pie__nav a, .bz-pie__locales a):hover, .bz-pie__locales a:hover b { color: var(--mostaza); }
+.bz-pie a:focus-visible { outline: 3px solid var(--mostaza); outline-offset: 3px; }
+.bz-pie__base { grid-column: 1 / -1; margin: 0; padding-top: 1.4rem; border-top: 1.5px solid var(--linea-o); font-size: .85rem; }
+/* Carta: el botón del pedido flota a la derecha y no tapa los horarios */
+@media (min-width: 861px) { body:has(.fab-order) .bz-pie__inner { padding-right: 9rem; } }
+@media (max-width: 860px) {
+  .bz-pie__inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 4.5rem; }
+  .bz-pie__nav ul { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+  .bz-pie__nav a { padding: .5rem 0; }
+}
 
 /* ==========================================================================
    Carta (menu-carta-pedidos)
@@ -346,8 +398,37 @@ body:has(.cf-nav.is-hidden) .filter-sticky-container { top: 0; }
 @media (min-width: 901px) {
   .bz .service-accordion__item.is-active { background: var(--rojo); color: var(--crema); }
   .bz .service-accordion__item.is-active .bz-local-num, .bz .service-accordion__item.is-active .bz-local-dir { color: var(--mostaza); }
+  .bz .service-accordion__item.is-active :is(p, .service-card__more) { color: var(--crema); }
+  .bz .service-accordion__item:not(.is-active) .service-accordion__copy h3 { color: var(--carbon); }
+  .bz .service-accordion__item:not(.is-active):hover .service-accordion__copy h3 { color: var(--rojo); }
   .bz .service-accordion__item.is-active .service-accordion__copy h3 { font-size: clamp(3rem, 6vw, 6rem); line-height: .9; }
 }
+/* Escritorio: el horario va en el texto. Mobile: cada local es una ficha completa, con su dibujo y sus horarios. */
+.bz-local-horas, .bz-local-arte { display: none; }
+@media (max-width: 900px) {
+  .bz .services { min-height: 0; padding-bottom: 4rem; }
+  .bz .services-accordion { gap: 1.1rem; border: 0; }
+  .bz .service-accordion__item { --banda: var(--rojo); --sobre: var(--crema); display: block; padding: 0; overflow: hidden; border: 0; border-radius: 1.3rem; background: linear-gradient(var(--banda) 9.5rem, #fffaf0 0); cursor: default; }
+  .bz .service-accordion__item:nth-child(2) { --banda: var(--mostaza); --sobre: var(--carbon); }
+  .bz .service-accordion__item:nth-child(3) { --banda: var(--carbon); }
+  .bz .service-accordion__signal { display: none; }
+  .bz .service-accordion__copy { padding: 0 1.3rem 1.4rem; }
+  .bz .bz-local-num { margin: 0; padding-top: 1.5rem; color: var(--sobre); }
+  .bz .service-accordion__copy h3 { height: 6.9rem; margin-bottom: 1.2rem; padding-top: .7rem; color: var(--sobre); font-size: clamp(2.7rem, 14.5vw, 4.4rem); line-height: 1; }
+  /* El dibujo apoya en el borde de la banda, como en el mostrador */
+  .bz .bz-local-arte { position: absolute; right: .9rem; top: 1rem; display: block; width: 7rem; height: 8.6rem; object-fit: contain; object-position: 50% 100%; }
+  .bz .service-accordion__copy p { display: block; margin: 0; color: #3d3d40; font-size: 1rem; line-height: 1.5; }
+  .bz .bz-local-dir { margin: 0 0 .35rem; font-size: 1.2rem; }
+  .bz .bz-local-hs { display: none; }
+  .bz .bz-local-horas { display: block; margin: 1.1rem 0 0; padding: 0; border-top: 1.5px dashed rgba(22, 22, 23, .3); list-style: none; }
+  .bz .bz-local-horas li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1.5px dashed rgba(22, 22, 23, .3); color: var(--gris); }
+  .bz .bz-local-horas b { font-weight: 600; }
+  .bz .bz-local-horas .is-hoy { color: var(--carbon); }
+  .bz .bz-local-horas .is-hoy span::after { content: "Hoy"; margin-left: .6rem; padding: .2rem .5rem; border-radius: 999px; background: var(--rojo); color: var(--crema); font-size: .78rem; font-weight: 600; }
+  .bz .service-card__more { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: 1.2rem; padding: 1rem; border-radius: 999px; background: var(--rojo); color: var(--crema); font: 400 1.1rem/1 var(--cartel); letter-spacing: .05em; text-decoration: none; text-transform: uppercase; }
+  .bz .service-card__more .material-icons-round { font-size: 1.1rem; }
+}
+@media (min-width: 560px) and (max-width: 900px) { .bz .bz-local-arte { right: 2rem; } }
 
 .bz-parrilla-sec { padding: clamp(5rem, 12vh, 8rem) clamp(1.25rem, 5vw, 5rem); background: var(--carbon); color: var(--crema); }
 .bz-parrilla-sec__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; max-width: 1200px; margin: 0 auto 2rem; }

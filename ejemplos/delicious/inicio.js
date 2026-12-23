@@ -1,4 +1,4 @@
-/* Delicious · Inicio: fotos de portada, carrusel de productos, cinta pegada, franja con parallax. */
+/* Delicious · Inicio: fotos de portada, carrusel de productos. */
 (() => {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -95,21 +95,4 @@
     addEventListener('resize', estado);
     estado();
   });
-
-  /* ---------- Cinta: cambia de color cuando toca el menú ---------- */
-  const cinta = document.querySelector('[data-cinta]');
-  if (cinta) {
-    const alto = () => parseFloat(getComputedStyle(cinta).top);
-    const mirar = () => cinta.classList.toggle('is-pegada', cinta.getBoundingClientRect().top <= alto() + 1);
-    addEventListener('scroll', mirar, { passive: true });
-    addEventListener('resize', mirar);
-    mirar();
-  }
-
-  /* ---------- Franja: la foto se mueve más lento que la página ---------- */
-  if (window.gsap && window.ScrollTrigger && !quieto) {
-    document.querySelectorAll('[data-banda]').forEach((img) => {
-      gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-  }
 })();

@@ -15,7 +15,7 @@
       <a class="fi-volver" href="../../index.html"><span class="material-icons-round" aria-hidden="true">arrow_back</span>Librería</a>
       <div class="fi-kicker"><i></i>Ficha interna · Delicious · Arte en la cocina</div>
       <h1>Delicious: multi-page de bistró vintage</h1>
-      <p class="fi-lead">Inicio con portada partida (el sello frambuesa sobre la pared verde y fotos del local), carrusel de productos, título que queda pegado al menú y encargos por Instagram. Pastelería con vitrina en SVG, Cocina con títulos sticky y Visitanos con mapa.</p>
+      <p class="fi-lead">Inicio con portada asimétrica (el sello frambuesa sobre la pared verde y las fotos en grande), carrusel de productos, título que queda pegado al menú y encargos por Instagram. Pastelería con una foto que se acerca a cada torta con el scroll, Cocina con hojas de foto que se abren y la carta en tres partes, y Visitanos con cuadros que se hamacan y mapa.</p>
       <div class="fi-acciones">
         <a class="fi-btn fi-btn--main" href="index.html">Abrir la página <span class="material-icons-round" aria-hidden="true">arrow_forward</span></a>
         <button class="fi-btn" type="button" data-copiar="index.html"><span class="material-icons-round" aria-hidden="true">link</span><span>Copiar link para el cliente</span></button>
@@ -28,21 +28,23 @@
     <section class="lib-notes">
     <div class="lib-notes__inner">
       <div><span class="lib-notes__kicker">Ficha técnica</span><h2>Delicious · multi-page</h2></div>
-      <div class="lib-notes__meta"><span>Página de ejemplo para un local real (@delicious.bsas)</span><span>Inicio con estructura propia; las internas comparten base con Traiano</span><span>4 páginas · GSAP + ScrollTrigger · SVG</span></div>
+      <div class="lib-notes__meta"><span>Página de ejemplo para un local real (@delicious.bsas)</span><span>Cuatro páginas con las mismas piezas y una animación propia cada una</span><span>4 páginas · GSAP + ScrollTrigger · SVG</span></div>
       <div class="lib-notes__grid">
         <div>
           <h3>Estructura</h3>
           <ul>
-            <li><b>Inicio</b> (<code>inicio.css</code>, <code>inicio.js</code>): recorrido inspirado en keithcakes.com.au. Portada partida, carrusel, cinta pegada, franja con foto, la casa y encargos. Las fotos de la portada y los carruseles se arrastran con el dedo o el mouse. Los platos de la portada están recortados de una foto de la pared del local.</li>
-            <li><b>Páginas internas</b>, con la base de Traiano: una vitrina dentro de la portada con clip-path, tarjetas-acordeón con un fondo de color cada una, tarjetas desfasadas e ilustraciones.</li>
-            <li>Distinto: pared verde con platos de porcelana y zócalo de azulejos, el círculo frambuesa del logo, serif itálica, cuatro páginas (con títulos sticky en Cocina) e ilustraciones planas reutilizables: se dibujan una vez en <code>arte.svg</code>, se embeben en cada página y se usan con <code>&lt;use href="#porcion-torta"&gt;</code>.</li>
+            <li><b>Inicio</b> (<code>inicio.css</code>, <code>inicio.js</code>): recorrido inspirado en keithcakes.com.au. Portada asimétrica (un tercio la marca, dos tercios las fotos y el menú), carrusel, cinta pegada, franja con foto, la casa y encargos. Las fotos de la portada y los carruseles se arrastran con el dedo o el mouse. Los platos de la portada están recortados de una foto de la pared del local.</li>
+            <li><b>Piezas compartidas</b> (<code>piezas.css</code>, <code>piezas.js</code>): barra crema, empapelado a rayas (verde, mostaza o cobalto según la página), zócalo de azulejos, cinta pegada, franja con foto, carta y encargos.</li>
+            <li><b>Pastelería</b>: la foto de la mesa queda fija y se acerca a cada torta (<code>data-foco</code> = x, y, zoom). Con una foto por torta se puede reemplazar por fotos sueltas.</li>
+            <li><b>Cocina</b>: portada con tres hojas que se abren al pasar el mouse; cada parte de la carta tiene su cinta, que empuja a la anterior. En Almuerzos la lista elige la foto; en el teléfono es un carrusel.</li>
+            <li><b>Visitanos</b>: cuadros de marco dorado que se hamacan con el scroll, el día en tres momentos y el mapa con los datos encima.</li>
           </ul>
         </div>
         <div>
           <h3>Contenido</h3>
           <ul>
             <li>De Instagram: "Arte en la cocina", pastelería artesanal, almuerzos y brunch, lunes a sábado de 8 a 20 h, Laprida 2015 (Recoleta). Lo visual sale de sus fotos: caja registradora, platos en la pared, porcelana azul, taza verde.</li>
-            <li>Los platos y textos son de ejemplo (sin precios): reemplazar por su carta real.</li>
+            <li>Los platos y textos son de ejemplo (sin precios): reemplazar por su carta real. En Pastelería, los nombres de las tortas de la foto (sobre todo la tarteleta de manzana) y en Cocina los de los platos fotografiados están puestos a ojo: confirmarlos.</li>
             <li>Los encargos van al chat de Instagram. Confirmar con el local las tortas por encargo y la anticipación.</li>
           </ul>
         </div>

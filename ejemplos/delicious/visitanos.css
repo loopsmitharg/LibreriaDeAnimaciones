@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Delicious · Visitanos
+   La pared del local con cuadros que se hamacan, el día en tres momentos y el
+   mapa con los datos encima.
+   ========================================================================== */
+
+/* ---------- Portada: la pared ---------- */
+.vis-portada { --zoc: clamp(2.6rem, 5vw, 3.6rem); position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr) minmax(0, .8fr); gap: clamp(1.5rem, 3.5vw, 4rem); align-items: center; min-height: max(100svh, 44rem); padding: var(--nav) clamp(1.5rem, 5vw, 5rem) var(--zoc); overflow: hidden; }
+.vis-portada__texto { position: relative; z-index: 1; text-align: center; }
+.vis-portada h1 { margin: 0 0 1.4rem; font: 500 italic clamp(3rem, 6vw, 6.4rem)/.98 var(--italica); letter-spacing: -.03em; text-wrap: balance; }
+.vis-portada p { max-width: 25rem; margin: 0 auto 2rem; font: 400 1.15rem/1.6 var(--sans); }
+/* Cada cuadro cuelga de un clavo: gira desde ahí (visitanos.js pone --giro). */
+.vis-cuadro { transform-origin: 50% 0; transform: rotate(var(--giro, 0deg)); }
+.vis-cuadro .dl-marco { width: 100%; rotate: none; }
+.vis-cuadro--a { width: min(100%, 25rem, 56svh); justify-self: end; }
+.vis-cuadro--b { width: min(100%, 14.5rem); align-self: start; margin-top: clamp(1rem, 6vh, 4rem); }
+.vis-hilo { display: block; width: 100%; height: clamp(2rem, 6vh, 3.6rem); overflow: visible; }
+.vis-hilo path { fill: none; stroke: #d8c08a; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.vis-cuadro::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 0; width: .8rem; height: .8rem; margin-left: -.4rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1c0, #b98a2e 60%, #6d4c12); box-shadow: 0 3px 4px rgba(0, 0, 0, .4); }
+.vis-plato--a { right: 6%; bottom: calc(var(--zoc) + 7%); }
+.vis-plato--b { right: calc(6% + clamp(5.6rem, 10vw, 9rem)); bottom: calc(var(--zoc) + 12%); }
+
+/* ---------- El día ---------- */
+.vis-dia { display: grid; grid-template-columns: 1fr 1.45fr 1fr; gap: clamp(1rem, 2vw, 2rem); padding: 2.2rem clamp(1.5rem, 5vw, 5rem) clamp(4rem, 11vh, 7rem); }
+.vis-hora { color: var(--tinta); text-align: center; text-decoration: none; }
+.vis-hora img { display: block; width: 100%; height: clamp(20rem, 36vw, 34rem); object-fit: cover; border-radius: var(--r); }
+.vis-hora:nth-child(1) img { object-position: 68% 50%; }
+.vis-hora:nth-child(2) img { object-position: 50% 65%; }
+.vis-hora .dl-rotulo { display: block; margin: 1.4rem 0 .6rem; }
+.vis-hora b { display: block; font: 500 italic clamp(1.5rem, 2.3vw, 2.2rem)/1.1 var(--italica); color: var(--frambuesa); text-wrap: balance; transition: color .25s ease; }
+.vis-hora:hover b { color: var(--verde); }
+
+/* ---------- Mapa ---------- */
+.vis-mapa { position: relative; background: var(--crema-2); }
+.dl .vis-mapa { scroll-margin-top: calc(var(--nav) + 3.4rem); }
+.vis-mapa iframe { display: block; width: 100%; height: clamp(32rem, 80vh, 46rem); border: 0; }
+.vis-datos { position: absolute; top: 50%; right: clamp(1.5rem, 6vw, 6rem); translate: 0 -50%; width: min(25rem, 100% - 3rem); padding: 2.4rem 2.2rem; background: var(--crema); box-shadow: 0 20px 40px rgba(42, 29, 26, .25); }
+.vis-datos p { margin: 0; font: 400 1.05rem/1.5 var(--sans); }
+.vis-datos .vis-datos__dir { margin-bottom: .5rem; color: var(--frambuesa); font: 500 italic 2.7rem/1 var(--italica); letter-spacing: -.02em; }
+.vis-datos ul { margin: 1.4rem 0 1.9rem; padding: 0; list-style: none; font: 400 1.05rem/1.3 var(--sans); }
+.vis-datos li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px dashed rgba(42, 29, 26, .3); }
+.vis-datos li b { font-weight: 600; }
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .vis-portada { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .vis-cuadro--b { display: none; }
+}
+@media (max-width: 760px) {
+  .vis-portada { grid-template-columns: 1.35fr 1fr; gap: 1.6rem 1.2rem; min-height: 0; padding: calc(var(--nav) + 2rem) 1.25rem calc(var(--zoc) + 2.6rem); }
+  .vis-portada__texto { grid-column: 1 / -1; order: -1; }
+  .vis-portada h1 { font-size: clamp(3rem, 14.5vw, 4.2rem); }
+  .vis-cuadro--a, .vis-cuadro--b { width: 100%; justify-self: stretch; }
+  .vis-cuadro--b { margin-top: 1.4rem; }
+  .vis-cuadro .dl-marco { padding: .7rem; }
+  .vis-plato--a, .vis-plato--b { display: none; }
+  .vis-dia { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; padding: 1.4rem 0 3.5rem; }
+  .vis-hora img { height: auto; aspect-ratio: 1.15; border-radius: 0; }
+  .dl .vis-mapa { scroll-margin-top: calc(var(--nav) + 2.8rem); }
+  .vis-mapa iframe { height: 22rem; }
+  .vis-datos { position: relative; top: auto; right: auto; translate: none; width: auto; margin: -2.5rem 1.25rem 0; padding: 2rem 1.5rem; box-shadow: 0 10px 24px rgba(42, 29, 26, .18); }
+  .vis-mapa { padding-bottom: 3rem; background: var(--crema); }
+}

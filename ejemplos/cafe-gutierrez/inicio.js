@@ -1,5 +1,5 @@
-/* Café Gutiérrez · Inicio: aviso que se cierra y tira de fotos que se arrastra con el mouse
-   (con el dedo se desliza sola, con el scroll del navegador). */
+/* Café Gutiérrez · Inicio: aviso que se cierra y tira de fotos que arranca centrada y se arrastra
+   con el mouse (con el dedo se desliza sola, con el scroll del navegador). */
 (() => {
   const aviso = document.querySelector('[data-aviso]');
   if (aviso) {
@@ -12,6 +12,20 @@
   }
 
   document.querySelectorAll('[data-riel]').forEach((riel) => {
+    // Arranca con la foto data-centro en el medio de la pantalla; se recentra al cambiar el ancho hasta que alguien la mueva.
+    const centro = riel.querySelector('[data-centro]');
+    let tocada = false;
+    const centrar = () => {
+      if (tocada || !centro) return;
+      const r = riel.getBoundingClientRect(), f = centro.getBoundingClientRect();
+      riel.scrollLeft += f.left + f.width / 2 - (r.left + r.width / 2);
+    };
+    ['pointerdown', 'wheel', 'keydown'].forEach((t) => riel.addEventListener(t, (e) => {
+      if (t !== 'wheel' || e.deltaX || e.shiftKey) tocada = true;
+    }, { passive: true }));
+    centrar();
+    if ('ResizeObserver' in window) new ResizeObserver(centrar).observe(riel);
+
     let x0 = null, inicio = 0, ultimo = 0, vel = 0, raf = 0;
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     riel.addEventListener('dragstart', (e) => e.preventDefault());

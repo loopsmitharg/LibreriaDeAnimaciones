@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Delicious · Cocina
+   Portada cobalto con tres hojas de foto que se abren al pasar; después, la
+   carta en tres partes, cada una con su cinta pegada al menú.
+   ========================================================================== */
+
+/* ---------- Portada ---------- */
+.coc-portada { --zoc: clamp(2.6rem, 5vw, 3.6rem); position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); height: max(100svh, 42rem); padding: var(--nav) 0 var(--zoc); }
+.coc-portada__texto { display: flex; align-items: end; justify-content: space-between; gap: 1rem 3rem; padding: clamp(1.6rem, 4.5vh, 3rem) clamp(1.5rem, 4vw, 4rem) clamp(1.4rem, 3.6vh, 2.4rem); }
+.coc-portada h1 { margin: 0; font: 500 italic clamp(3rem, 6.6vw, 7rem)/.95 var(--italica); letter-spacing: -.03em; }
+.coc-portada p { max-width: 23rem; margin: 0 0 .5rem; font: 400 1.08rem/1.5 var(--sans); }
+.coc-hojas { display: flex; min-height: 0; }
+.coc-hoja { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: #fbf6ec; text-decoration: none; transition: flex-grow .7s cubic-bezier(.22, 1, .36, 1); }
+.coc-hoja:first-child { flex-grow: 1.9; }
+.coc-hojas:is(:hover, :focus-within) .coc-hoja { flex-grow: 1; }
+.coc-hojas .coc-hoja:is(:hover, :focus-visible) { flex-grow: 1.9; }
+.coc-hoja img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.coc-hoja:first-child img { object-position: 50% 78%; }
+.coc-hoja::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(14, 16, 26, .78)); }
+.coc-hoja span { position: absolute; z-index: 1; left: clamp(1.1rem, 2vw, 2rem); bottom: 1.5rem; white-space: nowrap; }
+.coc-hoja b { display: block; font: 500 italic clamp(2rem, 3.4vw, 3.3rem)/1 var(--italica); letter-spacing: -.02em; }
+.coc-hoja small { display: block; margin-top: .55rem; font: 400 1.02rem/1 var(--sans); }
+.coc-hoja:focus-visible { outline: 3px solid var(--mostaza); outline-offset: -6px; }
+
+/* ---------- Partes de la carta ---------- */
+.dl .coc-parte { scroll-margin-top: calc(var(--nav) - 1px); }
+.coc-bajada { max-width: 30rem; margin: 0; font: 400 1.18rem/1.6 var(--sans); text-wrap: pretty; }
+.coc-bajada--centro { max-width: 34rem; margin: 0 auto; padding: 1.4rem 1.25rem 0; text-align: center; }
+
+/* Brunch: la foto sale del borde izquierdo */
+.coc-brunch { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: 1.8rem clamp(1.5rem, 6vw, 6rem) clamp(3.5rem, 9vh, 6rem) 0; }
+.coc-brunch figure { margin: 0; }
+.coc-brunch figure img { display: block; width: 100%; height: clamp(30rem, 82vh, 46rem); object-fit: cover; object-position: 50% 70%; border-radius: 0 var(--r) var(--r) 0; }
+.coc-brunch .dl-carta { margin-top: 1.2rem; }
+
+/* Almuerzos: la lista elige la foto */
+.coc-parte--almuerzos { background: var(--crema-2); }
+.coc-cinta--cobalto { color: var(--cobalto); }
+.coc-cinta--cobalto.is-pegada { background: var(--cobalto); color: #fbf6ec; }
+.coc-almuerzos { padding: clamp(2rem, 5vh, 3.2rem) 0 clamp(3.5rem, 9vh, 6rem); }
+.coc-platos { margin: 0; padding: 0; list-style: none; }
+.coc-platos button { width: 100%; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.coc-platos b { display: block; font: 500 italic 1.6rem/1.1 var(--italica); letter-spacing: -.01em; }
+.coc-platos small { display: block; margin-top: .4rem; font: 400 1rem/1.45 var(--sans); }
+@media (min-width: 720px) {
+  .coc-platos { position: relative; display: grid; align-content: center; min-height: clamp(32rem, 80vh, 46rem); padding: 0 58% 0 clamp(1.5rem, 6vw, 6rem); }
+  .coc-platos li { border-bottom: 1px dashed rgba(42, 29, 26, .3); }
+  .coc-platos li:last-child { border-bottom: 0; }
+  .coc-platos button { padding: 1.15rem 0; }
+  .coc-platos b { font-size: clamp(1.7rem, 2.7vw, 2.7rem); transition: color .3s ease, translate .5s cubic-bezier(.22, 1, .36, 1); }
+  .coc-platos small { transition: translate .5s cubic-bezier(.22, 1, .36, 1); }
+  .coc-platos .is-on b { color: var(--cobalto); }
+  .coc-platos .is-on :is(b, small) { translate: 1rem 0; }
+  .coc-platos img { position: absolute; top: 0; right: 0; width: 54%; height: 100%; object-fit: cover; object-position: 50% 60%; border-radius: var(--r) 0 0 var(--r); opacity: 0; transition: opacity .6s ease; }
+  .coc-platos .is-on img { opacity: 1; }
+}
+
+/* Café: sobre la pared verde, con la taza servida en su plato */
+.coc-cafe .dl-cinta { color: #fbf6ec; }
+.coc-cafe .dl-cinta.is-pegada { color: var(--tinta); }
+.coc-cafe__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 7vw, 7rem); align-items: center; width: min(74rem, 100% - 3rem); margin: 0 auto; padding: 2rem 0 clamp(4rem, 11vh, 7rem); }
+.coc-cafe .dl-carta { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; margin-top: 1.4rem; }
+.coc-cafe .dl-carta li { border-color: rgba(251, 246, 236, .35); }
+.coc-cafe .dl-carta li:nth-last-child(2) { border-bottom: 0; }
+.coc-taza { width: clamp(17rem, 32vw, 27rem); aspect-ratio: 1; padding: 9%; border-radius: 50%; background: radial-gradient(closest-side, #fffdf7 0 82%, #ded6c5 83%, #fbf8f0 85% 94.5%, var(--frambuesa) 95% 96.6%, #fbf8f0 97%); box-shadow: 0 26px 36px rgba(0, 0, 0, .4); }
+.coc-taza img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; border-radius: 50%; }
+
+/* ---------- Cierre ---------- */
+.coc-cierre { padding: clamp(4rem, 12vh, 7rem) 1.25rem; background: var(--mostaza); text-align: center; }
+.coc-cierre h2 { max-width: 17ch; margin: 0 auto 2rem; font: 500 italic clamp(2.3rem, 5.4vw, 4.3rem)/1.05 var(--italica); letter-spacing: -.02em; text-wrap: balance; }
+.coc-cierre p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.2rem 1.8rem; margin: 0; }
+.dl .coc-cierre .cf-btn { margin: 0; background: var(--frambuesa); color: #fbf6ec; }
+.dl .coc-cierre .cf-btn:hover { background: var(--frambuesa-2); }
+.coc-cierre__otro { color: inherit; font: 600 1rem/1 var(--sans); text-underline-offset: .3em; }
+
+@media (max-width: 760px) {
+  .coc-portada { display: block; height: auto; }
+  .coc-portada__texto { display: block; padding: 1.8rem 1.25rem 1.8rem; }
+  .coc-portada h1 { margin-bottom: 1rem; font-size: clamp(3rem, 15vw, 4.3rem); }
+  .coc-hojas { flex-direction: column; }
+  .coc-hoja, .coc-hoja:first-child, .coc-hojas .coc-hoja { flex: none; height: 11.5rem; }
+  .coc-hojas .coc-hoja:first-child { height: 17rem; }
+  .coc-brunch { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 1.4rem 0 3rem; }
+  .coc-brunch figure img { height: auto; aspect-ratio: 1 / 1.05; border-radius: 0; }
+  .coc-brunch > div { padding: 0 1.25rem; }
+  .coc-cafe__cuerpo { grid-template-columns: minmax(0, 1fr); width: auto; padding: 1.4rem 1.25rem 4rem; }
+  .coc-cafe .dl-carta { column-gap: 1.5rem; }
+  .coc-taza { order: -1; justify-self: center; width: min(74vw, 20rem); }
+  .coc-almuerzos { padding-bottom: 3.5rem; }
+}
+/* Teléfono: los platos son tarjetas en carrusel, como los productos del inicio */
+@media (max-width: 719px) {
+  .dl .coc-platos.dl-rail { margin-inline: 0; }
+  .coc-platos li { background: #fffaf1; }
+  .coc-platos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .coc-platos button { padding: 1.1rem 1.1rem 1.3rem; cursor: default; }
+}
+@media (prefers-reduced-motion: reduce) { .coc-hoja, .coc-platos * { transition: none !important; } }

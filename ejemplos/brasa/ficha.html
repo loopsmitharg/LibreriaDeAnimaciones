@@ -34,7 +34,8 @@
           <h3>Nuevo en esta página</h3>
           <ul>
             <li><strong>El armador</strong> (<code>[data-armador]</code>): escena <code>position: sticky</code> (sin pin, así funciona igual en el teléfono). El scroll decide cuántas capas van puestas; cada una cae en tiempo real con aceleración de gravedad (<code>power2.in</code>) y frena en seco, sin rebote ni compresión. Al apoyar, su línea se tilda en la comanda y la capa de abajo recibe la sombra.</li>
-            <li><strong>Hamburguesa que se despliega</strong> (<code>[data-explota]</code>): al acercar el mouse, las capas se separan en vista explotada (más cuanto más cerca) y aparecen las etiquetas de cada ingrediente. En pantallas táctiles, un toque la abre y la cierra.</li>
+            <li><strong>Hamburguesa que se despliega</strong> (<code>[data-explota]</code>): al acercar el mouse, las capas se separan en vista explotada (más cuanto más cerca) y aparecen las etiquetas de cada ingrediente. En pantallas angostas queda fija en el centro y se abre con el scroll, a todo el alto y con las etiquetas a los dos lados.</li>
+            <li><strong>La casa</strong> (<code>[data-casa]</code>): una espátula recorre la plancha y aplasta las bolitas de a una; cada una se sella y le cae el cheddar. La plancha es el borde de la sección siguiente.</li>
             <li><strong>La barra</strong> (<code>[data-barra]</code>): los cuatro acompañamientos en una sola escena, apoyados en el mostrador. Llegan deslizándose y el cartel gigante del fondo cambia según el elegido. En el teléfono se recorre con el dedo.</li>
             <li><strong>Hilo de ketchup</strong> (<code>[data-salsa]</code>): trazo fino y translúcido que sigue al puntero por detrás de la hamburguesa. <strong>Cinta</strong> (<code>[data-cinta]</code>) a paso tranquilo, que el scroll apenas empuja.</li>
             <li><strong>Papel de envoltorio</strong> a cuadros entre páginas (<code>.bz-papel</code>, como el telón de Cuento).</li>
@@ -46,7 +47,7 @@
             <li><code>cafeteria-ejemplo/shared</code>: menú con barra que se esconde, títulos por palabras, párrafo por líneas, tarjetas-acordeón por scroll y tarjetas en dos columnas con parallax.</li>
             <li>Carta: <code>menu-carta-pedidos</code> (filtros de dos niveles, opciones y pedido) + <code>cursor-invertido</code>.</li>
             <li>Locales: <code>acordeon-horizontal</code> con FLIP, más una parrilla con ingredientes que se arrastran y se tiran (física propia, nueva).</li>
-            <li>Ilustraciones: renders 3D propios en <code>img/*.webp</code>. Se modelan por código en Blender (<code>arte/burger.py</code>, <code>arte/costados.py</code>) y se recortan con <code>arte/armar.py</code>. Cada ingrediente tiene una versión limpia y otra con la sombra de la capa de arriba (<code>-s</code>).</li>
+            <li>Ilustraciones: renders 3D propios en <code>img/*.webp</code>. Se modelan por código en Blender (<code>arte/burger.py</code>, <code>arte/costados.py</code>, <code>arte/smash.py</code>) y se recortan con <code>arte/armar.py</code>. Cada ingrediente tiene una versión limpia y otra con la sombra de la capa de arriba (<code>-s</code>).</li>
             <li>Con <code>prefers-reduced-motion</code> o sin GSAP, la hamburguesa queda armada, la comanda completa y no hay estela.</li>
           </ul>
         </div>

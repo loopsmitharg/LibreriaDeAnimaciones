@@ -18,7 +18,7 @@
   <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
   <script defer src="gutierrez.js"></script>
 </head>
-<body class="gz">
+<body class="gz gz-carta">
   <header class="cf-nav" data-nav data-solid-after="top">
     <a class="gz-logo" href="index.html"><svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg>Gutiérrez</a>
     <nav class="cf-nav__links" aria-label="Principal">
@@ -32,8 +32,9 @@
   </header>
   <div class="cf-drawer" id="menu-movil" data-drawer>
     <nav aria-label="Principal (móvil)"><ul>
-      <li><a href="index.html"><span>Inicio</span><small>Café, la casa y eventos</small></a></li>
+      <li><a href="index.html"><span>Inicio</span><small>Café y la casa</small></a></li>
       <li><a href="menu.html" aria-current="page"><span>Menú</span><small>Platitos, vinos y cócteles</small></a></li>
+      <li><a href="index.html#eventos"><span>Eventos</span><small>Música, arte y vinos</small></a></li>
       <li><a href="sedes.html"><span>Sedes</span><small>Dos barras en Recoleta</small></a></li>
     </ul></nav>
     <div class="gz-drawer__pie">
@@ -43,12 +44,20 @@
   </div>
 
   <main>
-    <!-- Cabecera de página: ladrillo visto + la lámpara encendida -->
-    <header class="gz-pagehead gz-brick">
-      <span class="gz-lamp" aria-hidden="true"><i></i></span>
-      <span class="cf-kicker">Desde las 19 h</span>
-      <h1 data-words>Menú de eventos</h1>
-      <p>Cuando cae el sol, la barra de café se vuelve barra de vinos: platitos para compartir, pizzas, copas y cócteles.</p>
+    <!-- Cabecera: la misma pared del pie. El revoque se corta arriba y abajo y deja ver el ladrillo. -->
+    <header class="gz-cabeza gz-brick">
+      <svg class="gz-revoque" viewBox="0 0 1440 140" aria-hidden="true"><defs><clipPath id="corte" clipPathUnits="objectBoundingBox"><path transform="scale(0.00069444 0.00714286)" d="M-10 -4L-10 94L8 95L30 88L41 92L53 88L71 86L85 87L94 93L111 92L120 85L143 91L153 91L178 85L197 84L217 83L240 78L254 80L279 76L285 84L306 77L313 81L337 79L342 78L361 84L375 81L395 86L420 78L435 82L460 80L483 88L503 86L528 89L535 84L554 85L574 89L584 89L601 83L619 84L624 86L642 84L653 84L659 79L669 82L689 77L713 76L737 72L747 71L752 64L772 66L790 55L802 56L811 56L822 51L841 48L864 44L871 37L891 42L904 37L914 32L931 31L946 32L966 23L981 30L997 21L1010 22L1018 22L1025 19L1039 23L1047 28L1054 24L1064 23L1082 20L1095 21L1101 30L1114 31L1133 24L1147 29L1159 33L1183 29L1198 38L1212 36L1229 37L1249 43L1256 45L1264 41L1288 45L1312 46L1321 52L1345 51L1363 56L1385 51L1396 55L1420 52L1430 52L1448 50L1460 -4Z"/></clipPath></defs><path id="revoque-borde" fill="#9c9184" d="M-10 12L-10 95L13 98L22 105L35 98L58 104L67 101L91 95L115 103L124 96L139 98L145 102L155 101L179 100L201 97L209 90L216 85L237 89L259 96L282 87L298 87L311 88L321 83L327 87L346 83L364 92L385 86L407 88L432 98L444 99L455 91L471 94L496 97L513 93L535 97L542 96L562 100L584 92L608 99L629 87L654 84L676 81L692 81L701 79L721 82L736 77L742 75L766 65L781 72L807 57L831 56L848 56L865 45L891 48L911 50L918 38L940 43L952 34L974 35L987 40L999 31L1024 28L1040 30L1052 38L1071 37L1076 34L1084 31L1093 32L1105 42L1120 34L1130 41L1154 39L1166 40L1191 43L1214 48L1230 42L1239 52L1259 49L1275 49L1282 57L1298 51L1323 51L1341 55L1352 66L1367 57L1383 61L1390 65L1402 61L1424 60L1433 66L1452 65L1460 12Z"/></svg>
+      <div class="gz-revoque gz-revoque--papel" aria-hidden="true"></div>
+      <div class="gz-cabeza__texto">
+        <h1 data-words>Menú de eventos</h1>
+        <div>
+          <h2>Desde las 19 h</h2>
+          <p>Cuando cae el sol, la barra de café se vuelve barra de vinos: platitos para compartir, pizzas, copas y cócteles.</p>
+          <nav aria-label="Secciones de la carta"><a href="#platitos">Platitos</a><a href="#vinos">Vinos</a><a href="#pizzas">Pizzas</a><a href="#cocteles">Cócteles</a></nav>
+        </div>
+      </div>
+      <svg class="gz-revoque gz-revoque--abajo" viewBox="0 0 1440 140" aria-hidden="true"><use href="#revoque-borde"/></svg>
+      <div class="gz-revoque gz-revoque--papel gz-revoque--abajo" aria-hidden="true"></div>
     </header>
 
     <!-- Carta de eventos: papel crema, bordó y dibujos de línea (como la carta impresa) -->
@@ -122,12 +131,37 @@
     </a>
   </main>
 
-  <footer class="cf-footer">
-    <div class="cf-footer__inner">
-      <span class="gz-logo"><svg class="gz-g" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.7 27.7A38 38 0 1 0 88 50"/><path d="M67.8 37.1A22 22 0 1 0 72 50"/><path d="M58 50H88"/></svg>Café Gutiérrez</span>
-      <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="index.html#eventos">Eventos</a><a href="sedes.html">Sedes</a></nav>
-      <span>© 2026 Café Gutiérrez</span>
+  <!-- Pie: el revoque se corta y deja ver el ladrillo, como en la pared del salón -->
+  <footer class="gz-pie gz-brick">
+    <svg class="gz-revoque" viewBox="0 0 1440 140" aria-hidden="true"><use href="#revoque-borde"/></svg>
+    <div class="gz-revoque gz-revoque--papel" aria-hidden="true"></div>
+    <div class="gz-pie__cols">
+      <div>
+        <h2>Sedes</h2>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Juan+Mar%C3%ADa+Guti%C3%A9rrez+2637,+Recoleta,+CABA" target="_blank" rel="noopener">Juan María Gutiérrez 2637</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Uruguay+917,+Recoleta,+CABA" target="_blank" rel="noopener">Uruguay 917</a>
+        <a href="sedes.html">Ver las dos barras</a>
+      </div>
+      <nav aria-label="Carta">
+        <h2>Carta de eventos</h2>
+        <a href="menu.html#platitos">Platitos</a>
+        <a href="menu.html#vinos">Vinos por copa</a>
+        <a href="menu.html#pizzas">Pizzas</a>
+        <a href="menu.html#cocteles">Cócteles</a>
+      </nav>
+      <nav aria-label="Pie">
+        <h2>El café</h2>
+        <a href="index.html#cafe">Filtrados</a>
+        <a href="index.html#eventos">Eventos</a>
+        <a href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">Horarios en Instagram</a>
+        <a href="https://linktr.ee/cafe_gutierrez" target="_blank" rel="noopener">Todos los links</a>
+      </nav>
     </div>
+    <a class="gz-pie__ig" href="https://www.instagram.com/cafe_gutierrez/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>
+      @cafe_gutierrez
+    </a>
+    <div class="gz-pie__base"><span>© 2026 Café Gutiérrez</span><a href="#top">Volver arriba</a></div>
   </footer>
 </body>
 </html>
