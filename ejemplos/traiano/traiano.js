@@ -1,7 +1,7 @@
 /* Traiano · Inicio
    - El logo del cartel viaja al menú con el scroll (idea de "scroll-logo-al-navbar").
    - Mosaico de venecitas en canvas, con el dibujo de las mesas de la vereda; se arma con el scroll.
-   - Rieles que se arrastran (de Café Gutiérrez), carrusel de sedes, menú, aviso y videos. */
+   - Luces del local que se prenden al entrar, menú-vidriera, carrusel de sedes, aviso y videos. */
 (() => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +15,10 @@
 
   /* ---------- Menú ---------- */
   const barra = $('[data-barra]'), menu = $('[data-menu]'), hambur = $('[data-hambur]');
-  const abrir = (si) => { barra.classList.toggle('abierta', si); menu.classList.toggle('abierto', si); hambur.setAttribute('aria-expanded', si); menu.inert = !si; document.documentElement.style.overflow = si ? 'hidden' : ''; pedir(); };
+  // Las fotos del menú se piden recién cuando hacen falta, y nunca en el teléfono (ahí no se ven).
+  const fotosMenu = () => { if (matchMedia('(min-width: 701px)').matches) $$('img[data-src]', menu).forEach((f) => { f.src = f.dataset.src; f.removeAttribute('data-src'); }); };
+  hambur.addEventListener('pointerenter', fotosMenu);
+  const abrir = (si) => { if (si) { fotosMenu(); menu.style.setProperty('--tope', barra.getBoundingClientRect().bottom + 'px'); } barra.classList.toggle('abierta', si); menu.classList.toggle('abierto', si); hambur.setAttribute('aria-expanded', si); menu.inert = !si; document.documentElement.style.overflow = si ? 'hidden' : ''; correrVideos(); pedir(); };
   menu.inert = true;
   hambur.addEventListener('click', () => abrir(!menu.classList.contains('abierto')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrir(false); hambur.focus(); } });
@@ -102,31 +105,22 @@
   /* ---------- Vidriera ---------- */
   const videos = $$('.vidriera video'), pausa = $('[data-pausa]');
   let parado = quieto;
-  const alDia = () => { pausa.setAttribute('aria-pressed', parado); $('.sr', pausa).textContent = parado ? 'Reproducir los videos' : 'Pausar los videos'; };
-  const mirar = new IntersectionObserver((es) => es.forEach((e) => { e.target.dataset.visible = e.isIntersecting ? '1' : ''; if (e.isIntersecting && !parado) e.target.play().catch(() => {}); else e.target.pause(); }));
+  // Un video corre solo si su paño se ve: nada de los laterales en el teléfono, ni con el menú encima, la pestaña oculta o la portada ya pasada.
+  function correrVideos() {
+    const tapado = parado || document.hidden || menu.classList.contains('abierto');
+    videos.forEach((v) => { if (!tapado && v.dataset.visible) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
+  }
+  const mirar = new IntersectionObserver((es) => { es.forEach((e) => { e.target.dataset.visible = e.intersectionRatio >= .12 ? '1' : ''; }); correrVideos(); }, { threshold: [0, .12], rootMargin: '-64px 0px 0px' });
   videos.forEach((v) => mirar.observe(v));
-  pausa.addEventListener('click', () => { parado = !parado; videos.forEach((v) => (parado || !v.dataset.visible ? v.pause() : v.play().catch(() => {}))); alDia(); });
+  document.addEventListener('visibilitychange', correrVideos);
+  const alDia = () => { pausa.setAttribute('aria-pressed', parado); $('.sr', pausa).textContent = parado ? 'Reproducir los videos' : 'Pausar los videos'; };
+  pausa.addEventListener('click', () => { parado = !parado; correrVideos(); alDia(); });
   alDia();
   setTimeout(() => $('[data-vidriera]').classList.add('abierta'), quieto ? 0 : 700);
 
-  /* ---------- Rieles ---------- */
-  $$('[data-riel]').forEach((caja) => {
-    const ul = $('ul', caja), quietoRiel = quieto ? 'auto' : 'smooth';
-    const flecha = (dir, d, texto) => { const b = document.createElement('button'); b.type = 'button'; b.className = `flecha flecha--${dir}`; b.setAttribute('aria-label', texto); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`; caja.append(b); b.addEventListener('click', () => ul.scrollBy({ left: (dir === 'izq' ? -1 : 1) * ul.firstElementChild.offsetWidth * 1.5, behavior: quietoRiel })); return b; };
-    const izq = flecha('izq', 'M15 5l-7 7 7 7', 'Anteriores'), der = flecha('der', 'M9 5l7 7-7 7', 'Siguientes');
-    const estado = () => { const max = ul.scrollWidth - ul.clientWidth; izq.hidden = ul.scrollLeft < 8; der.hidden = ul.scrollLeft > max - 8; };
-    ul.addEventListener('scroll', estado, { passive: true }); new ResizeObserver(estado).observe(ul); estado();
-    let x0 = null, ini = 0, ult = 0, vel = 0, raf = 0, movido = false;
-    ul.addEventListener('dragstart', (e) => e.preventDefault());
-    ul.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; cancelAnimationFrame(raf); x0 = ult = e.clientX; ini = ul.scrollLeft; vel = 0; movido = false; });
-    addEventListener('pointermove', (e) => { if (x0 === null) return; if (Math.abs(e.clientX - x0) > 4) { movido = true; ul.classList.add('arrastre'); } vel = ult - e.clientX; ult = e.clientX; ul.scrollLeft = ini - (e.clientX - x0); });
-    const soltar = () => { if (x0 === null) return; x0 = null; ul.classList.remove('arrastre'); if (quieto) return; const seguir = () => { if (Math.abs(vel) < .5) return; ul.scrollLeft += vel; vel *= .93; raf = requestAnimationFrame(seguir); }; seguir(); };
-    addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
-    ul.addEventListener('click', (e) => { if (movido) { e.preventDefault(); movido = false; } }, true);
-  });
-  // Los productos se apoyan de a uno cuando el riel entra en pantalla.
-  const entrar = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('servidos'); entrar.unobserve(e.target); } }), { threshold: .25 });
-  $$('[data-riel]').forEach((r) => entrar.observe(r));
+  /* ---------- Adentro: se prenden las luces ---------- */
+  const luces = new IntersectionObserver(([e]) => { if (e.isIntersecting) { $('[data-adentro]').classList.add('prendida'); luces.disconnect(); } }, { rootMargin: '0px 0px -45% 0px' });
+  luces.observe($('.luz'));
 
   /* ---------- Sedes ---------- */
   const SEDES = [

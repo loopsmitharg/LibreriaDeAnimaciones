@@ -1,7 +1,7 @@
 /* ==========================================================================
    Traiano · café y helados (Recoleta y Núñez)
    Orden de luccianos.net: video a pantalla completa, banda con el producto que se
-   sale, productos en rieles, sedes con título vertical y pie con palabra que rota.
+   sale, productos, sedes con título vertical y pie con palabra que rota.
    Sin novedades, partners ni newsletter.
    Identidad, de su Instagram: el cartel azul petróleo con letras en relieve, la
    vidriera, las pizarras, la madera gris del logo, las tablas naranjas y las mesas
@@ -17,6 +17,7 @@
   --veta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11 0.004' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.1 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --veta-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.003' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+.adentro { --veta-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0022 0.09' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .19 0 0 0 0 .04 1.5 0 0 0 -0.56'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.55 var(--sans); overflow-x: clip; }
@@ -53,6 +54,7 @@ symbol path, use { fill: currentColor; }
 .menu { position: fixed; z-index: 45; inset: 0; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2rem; padding: 7rem var(--lado) 3rem; background: var(--petroleo); color: #fff; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .7s cubic-bezier(.76, 0, .24, 1), visibility 0s .7s; overflow: auto; }
 .menu.abierto { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
 .menu nav { grid-row: 1 / 3; display: grid; }
+.menu img { display: none; } .menu p span { display: inline-block; }
 .menu nav a { width: fit-content; font: 800 clamp(3rem, 9.5vh, 6.5rem)/1.06 var(--sans); font-stretch: 112%; letter-spacing: -.03em; text-decoration: none; transition: color .2s, translate .4s var(--sale); }
 .menu nav a:hover { color: var(--celeste); translate: .8rem 0; } .menu p, .menu__ig { font-weight: 500; }
 
@@ -68,6 +70,7 @@ symbol path, use { fill: currentColor; }
 /* Tres paños de vidrio con marco negro; el del medio es la puerta corrediza. */
 .vidriera { display: grid; grid-template-columns: 1fr 1.28fr 1fr; gap: 8px; min-height: 0; padding: 0 8px; }
 .pano { position: relative; overflow: hidden; min-height: 0; background: #1a2229; }
+.pano--izq { background: url(video/helado.jpg) 50% 42% / cover; } .pano--puerta { background: url(video/copas.jpg) 50% 45% / cover; } .pano--der { background: url(video/cafe.jpg) 50% / cover; }
 .pano video { width: 100%; height: 100%; object-fit: cover; }
 .pano--izq video { object-position: 50% 42%; } .pano--puerta video { object-position: 50% 45%; }
 .pano::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .34), transparent 22%), linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, .13) 22.2% 33%, transparent 33.2% 37%, rgba(255, 255, 255, .08) 37.2% 41%, transparent 41.2%); }
@@ -94,29 +97,54 @@ symbol path, use { fill: currentColor; }
 .mostrador { position: absolute; left: 0; right: 0; bottom: 0; height: 2.6rem; background: linear-gradient(rgba(255, 255, 255, .28) 0 2px, transparent 2px 62%, rgba(60, 20, 0, .5) 62% 66%, rgba(60, 20, 0, .25)), repeating-linear-gradient(90deg, #c96a22 0 17rem, #b3541a 17rem 17.15rem, #cf7529 17.15rem 30rem, #a94d16 30rem 30.1rem, #c2611c 30.1rem 41rem); z-index: -1; }
 .lugar { isolation: isolate; } .lugar__madera { z-index: -2; }
 
-/* ---------- 3 · Productos ---------- */
-.productos { padding: clamp(5rem, 13vh, 8.5rem) 0 clamp(3rem, 9vh, 6rem); overflow-x: clip; }
-.productos__cab { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding: 0 var(--lado); }
-.productos__cab--sola { justify-content: flex-end; margin-top: clamp(2.5rem, 7vh, 5rem); }
-.productos h2 { font: 500 clamp(1.9rem, 3.9vw, 3.6rem)/1 var(--sans); letter-spacing: -.03em; } .productos h2 b { display: block; font-weight: 900; font-size: 1.35em; font-stretch: 112%; line-height: .92; color: var(--petroleo); }
-.productos h3 { font: 800 clamp(1.4rem, 2.3vw, 2.1rem)/1 var(--sans); font-stretch: 112%; letter-spacing: -.02em; color: var(--petroleo); }
-.riel { position: relative; }
-.riel ul { display: flex; gap: clamp(1rem, 2.5vw, 2.5rem); padding: 1.5rem var(--lado) 2.6rem; scroll-padding: var(--lado); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; } .riel ul::-webkit-scrollbar { display: none; }
-.riel ul.arrastre { cursor: grabbing; user-select: none; -webkit-user-select: none; }
-.riel li { flex: 0 0 max(13.5rem, (100% - 3 * clamp(1rem, 2.5vw, 2.5rem)) / 4); text-align: center; }
-.riel figure { position: relative; display: grid; place-items: end center; height: clamp(17rem, 27vw, 27rem); padding-bottom: 1rem; }
-.riel figure::before { content: ""; position: absolute; left: 16%; right: 16%; bottom: .35rem; height: 1.5rem; border-radius: 50%; background: rgba(20, 35, 46, .3); filter: blur(9px); transition: scale .6s var(--sale), opacity .4s; }
-.riel figure img { position: relative; width: auto; max-width: 100%; height: 100%; max-height: 100%; object-fit: contain; object-position: 50% 100%; min-height: 0; transition: translate .6s var(--sale), rotate .6s var(--sale); }
-.riel .plato figure img { width: 100%; height: 72%; }
-.riel li:hover figure img { translate: 0 -1rem; rotate: -2.5deg; } .riel li:hover figure::before { scale: .8; opacity: .6; }
-.riel h4 { margin-top: 1.1rem; font: 700 1.22rem/1.2 var(--sans); } .riel li p { color: var(--gris); }
-.riel__pizarra { display: grid; align-content: end; } .riel__pizarra .pizarra { min-height: clamp(16rem, 25vw, 24rem); font-size: clamp(1.6rem, 2.3vw, 2.3rem); box-shadow: inset 0 0 0 2px #7d5830, 0 18px 24px rgba(20, 35, 46, .25); transition: rotate .5s var(--sale); }
-.riel__pizarra .pizarra:hover { rotate: -1.5deg; } .pizarra small { margin-top: 1rem; font: 500 1rem/1.35 var(--sans); text-decoration: underline; text-underline-offset: .2em; }
-.js .riel li { transition: translate .9s var(--sale), opacity .5s; } .js .riel:not(.servidos) li { translate: 0 3.5rem; opacity: .002; }
-.riel li:nth-child(2) { transition-delay: .08s !important; } .riel li:nth-child(3) { transition-delay: .16s !important; } .riel li:nth-child(4) { transition-delay: .24s !important; } .riel li:nth-child(5) { transition-delay: .32s !important; }
+/* ---------- 3 · Adentro ---------- */
+/* Todo sale de las fotos del local: cielorraso con focos, pared grafito con el cartel de
+   LED, mostrador de madera con frente de listones y la vitrina negra con luz cálida. */
+.adentro { --madera: linear-gradient(rgba(255, 255, 255, .4) 0 2px, transparent 2px 88%, rgba(70, 30, 0, .35)), var(--veta-h), linear-gradient(90deg, #d9934e, #e0a05c 30%, #d28a44 62%, #dd9a55); position: relative; background: #34353a; color: #fff; overflow-x: clip; }
+.adentro h3 { font: 700 1.2rem/1.2 var(--sans); } .adentro li p { font-size: 1rem; line-height: 1.35; }
+.adentro li > img { position: relative; width: auto; transition: translate .6s var(--sale), rotate .6s var(--sale); } .adentro li:hover > img { translate: 0 -.9rem; rotate: -2deg; }
+.techo { position: relative; display: flex; justify-content: space-around; align-items: center; height: clamp(4rem, 9vh, 6rem); padding: 0 12%; background: linear-gradient(#b9b09c, #ded5c0 70%, #c9bfa9); box-shadow: 0 3px 0 #1f2024, 0 14px 30px rgba(0, 0, 0, .35); z-index: 1; }
+.techo i { width: 3.6rem; height: 1.15rem; border-radius: 50%; background: #fffdf4; box-shadow: 0 0 0 3px #a79d88, 0 0 26px 12px rgba(255, 250, 228, .85); }
+.pared { display: grid; grid-template-columns: minmax(17rem, clamp(17rem, 46vh, 28rem)) 1fr; align-items: end; column-gap: clamp(2rem, 5vw, 5rem); padding-left: var(--lado);
+  background: radial-gradient(24% 78% at 23% 0, rgba(255, 240, 205, .2), transparent), radial-gradient(24% 78% at 50% 0, rgba(255, 240, 205, .17), transparent), radial-gradient(24% 78% at 77% 0, rgba(255, 240, 205, .2), transparent), linear-gradient(transparent 60%, rgba(0, 0, 0, .3)), #3a3b41; }
+/* El cartel: dos marcos de LED con las letras apoyadas en la pared. */
+.luz { align-self: start; display: grid; gap: 1.25rem; padding: clamp(2rem, 5.5vh, 4.5rem) 0 clamp(8rem, 16.5vh, 10rem); }
+.luz > * { display: grid; place-items: center; border: 6px solid #fffbe8; box-shadow: 0 0 10px 2px rgba(255, 246, 205, .9), 0 0 44px 8px rgba(255, 238, 180, .38), inset 0 0 10px 2px rgba(255, 246, 205, .85), inset 0 0 52px 8px rgba(255, 238, 180, .3); color: #e4e2dc; }
+.luz h2 { aspect-ratio: 1.3; padding: 0 12%; font: 700 clamp(2.2rem, 5.9vh, 3.6rem)/1.02 var(--sans); font-stretch: 92%; letter-spacing: -.02em; text-align: center; text-shadow: 0 3px 3px rgba(0, 0, 0, .6); }
+.luz p { aspect-ratio: 3.1; } .luz svg { width: 52%; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .6)); }
+/* Lo que se apoya en la madera lleva el nombre en el canto. */
+.barral, .mesita { display: grid; align-items: end; text-align: center; }
+.barral { position: relative; grid-template-columns: 1.15fr .95fr 1fr 1.25fr; padding-right: var(--lado); }
+.barral::before { content: ""; position: absolute; z-index: 0; left: -100vw; right: 0; bottom: 0; height: 6.6rem; background: var(--madera); box-shadow: 0 -10px 24px rgba(0, 0, 0, .28); }
+.barral li, .mesita li, .vitrina li { position: relative; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: end; }
+.barral li > div { align-content: center; height: 6.6rem; margin-top: -.9rem; padding: .9rem .4rem 0; color: #2a1505; }
+.barral li > div, .mesita li > div { position: relative; } .barral li > img, .mesita li > img { z-index: 1; filter: drop-shadow(0 9px 6px rgba(40, 15, 0, .5)); }
+.barral img { --h: clamp(18rem, min(30vw, 54vh), 32rem); height: var(--h); } .barral .bajo img { height: calc(var(--h) * .74); } .barral .medio img { height: calc(var(--h) * .9); }
+.barral .pizarra { position: relative; z-index: 1; width: min(100%, 15rem); min-height: clamp(14rem, 20vw, 18rem); font-size: clamp(1.5rem, 2vw, 2rem); rotate: 1.5deg; transform-origin: 50% 100%; transition: rotate .5s var(--sale); } .barral .pizarra:hover { rotate: -1deg; }
+/* Frente del mostrador: listones y, delante, una mesita con los cafés. */
+.frente { display: grid; grid-template-columns: 38% 1fr; background: #17181b; box-shadow: inset 0 18px 22px -8px rgba(0, 0, 0, .7); scroll-margin-top: var(--alto); }
+.listones { display: grid; grid-template-rows: auto 1fr; gap: 2rem; padding: clamp(2.2rem, 5.5vh, 3.5rem) 0 0 var(--lado); background: linear-gradient(rgba(0, 0, 0, .5), transparent 9rem), repeating-linear-gradient(90deg, #1b1613 0 7px, #7c4a27 7px 9px, #633a1e 9px 21px, #4c2b15 21px 23px); }
+.listones h2 { justify-self: start; max-width: 100%; margin-left: -.5rem; padding: .7rem 1.1rem .85rem; background: #17181b; font: 800 clamp(2.1rem, 3.6vw, 3.4rem)/1 var(--sans); font-stretch: 104%; letter-spacing: -.03em; text-wrap: balance; }
+.mesita { position: relative; align-self: end; grid-template-columns: 1fr 1.1fr; margin-left: calc(var(--lado) * -1); padding: 0 1.5rem 3.5rem var(--lado); }
+.mesita::before { content: ""; position: absolute; left: 0; right: 1.2rem; bottom: 3.5rem; height: 5rem; border-radius: 0 5px 5px 0; background: var(--madera); box-shadow: 0 16px 22px rgba(0, 0, 0, .5); }
+.mesita::after { content: ""; position: absolute; left: 46%; bottom: 0; width: 2.2rem; height: 3.5rem; background: linear-gradient(90deg, #0c0d0f, #33353a 40%, #0c0d0f); }
+.mesita li > div { align-content: center; height: 5rem; margin-top: -.7rem; padding: .7rem .2rem 0; color: #2a1505; }
+.mesita img { height: clamp(12rem, 17vw, 16rem); } .mesita li + li img { height: clamp(9.5rem, 13.4vw, 12.8rem); }
+/* La vitrina: marco negro, luz cálida de arriba y estantes de vidrio. */
+.vitrina { position: relative; display: grid; grid-template-columns: 1.5fr 1fr 1.25fr; column-gap: 1rem; padding: 0 clamp(.8rem, 1.5vw, 1.5rem); border: solid #0d0e10; border-width: 1.1rem var(--lado) 2.6rem 1.1rem; color: #fff;
+  background: linear-gradient(#fffef6 0 .5rem, transparent .5rem), radial-gradient(85% 75% at 50% 0, #fff7dc, rgba(255, 240, 200, .5) 60%, transparent), linear-gradient(#f6dfae, #e3bd80); box-shadow: inset 0 0 60px rgba(140, 80, 20, .35); }
+.vitrina::after { content: ""; position: absolute; z-index: 3; inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, .24) 18.2% 27%, transparent 27.2% 30%, rgba(255, 255, 255, .16) 30.2% 33%, transparent 33.2%); }
+.vitrina::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4.9rem; border-top: 5px solid #d6ece6; background: #17181b; }
+.vitrina li { padding-top: 3.2rem; text-align: center; } .vitrina li > div { position: relative; align-content: center; height: 4.9rem; }
+.vitrina li > img { max-width: 100%; filter: drop-shadow(0 10px 7px rgba(90, 45, 0, .45)); } .vitrina img { width: 25rem; height: auto; } .vitrina li:nth-child(2) img { width: 16.5rem; } .vitrina li:nth-child(3) img { width: 19rem; }
+/* Las luces se prenden al entrar: primero el cartel, después la vitrina. */
+.vitrina { transition: filter .5s .75s; } .js .adentro:not(.prendida) .vitrina { filter: brightness(.38); }
+.js .adentro:not(.prendida) .luz > * { border-color: #77756e; box-shadow: none; }
+.prendida .luz > * { animation: prender .95s linear both; } .prendida .luz p { animation-delay: .22s; }
+@keyframes prender { 0%, 14%, 26%, 48% { border-color: #77756e; box-shadow: none; } 15%, 25%, 49% { border-color: #fffbe8; } }
+
 .flecha { display: grid; place-items: center; width: 4rem; height: 4rem; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--petroleo); box-shadow: 0 8px 26px rgba(20, 35, 46, .2); transition: background-color .25s, color .25s; }
 .flecha:hover { background: var(--petroleo); color: #fff; } .flecha svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.riel > .flecha { position: absolute; z-index: 2; top: 42%; } .flecha--izq { left: 1.25rem; } .flecha--der { right: 1.25rem; }
 
 /* ---------- La mesa de venecitas ---------- */
 .venecitas { width: 100%; height: 100%; }
@@ -166,8 +194,6 @@ symbol path, use { fill: currentColor; }
   .fachada { grid-template-rows: 15rem 1fr; height: calc(100svh - 4.3rem); min-height: 34rem; } .vidriera { grid-template-columns: 1fr; padding: 0; } .pano--izq, .pano--der { display: none; }
   .cartel__logo { width: 78vw; } .cartel p { letter-spacing: .14em; } .fachada .pizarra { left: 1rem; bottom: -1.6rem; font-size: 1.25rem; }
   .lugar { height: 40rem; } .lugar h2 { top: 4.4rem; font-size: 18.5vw; } .lugar__milk { left: auto; right: -.6rem; translate: 0 calc(var(--corre, 0) * -2rem); height: 27rem; } .lugar__pie { max-width: 10.5rem; font-size: 1.0625rem; } .lugar__pie .boton { padding: 1rem 1.1rem; line-height: 1.15; }
-  .productos__cab:not(.productos__cab--sola) { display: grid; gap: 2rem; } .productos__cab--sola { justify-content: flex-start; }
-  .riel li { flex-basis: 62vw; } .riel figure { height: 19rem; } .riel > .flecha { display: none; }
   .servido { min-height: 15rem; } .servido--grande { min-height: 32rem; }
   .pie__cols { grid-template-columns: 1fr; } .pie__seguir { grid-column: auto; } .pie__logo { gap: 1.2rem; }
 }
@@ -180,3 +206,36 @@ symbol path, use { fill: currentColor; }
 @media (min-width: 701px) { .sedes__dir { min-height: 2.24em; } }
 @media (min-width: 701px) and (max-width: 1000px) { .lugar h2 { font-size: 11.5vw; } .lugar__milk { left: 80%; } }
 @media (max-width: 1000px) { .sedes h2 { font-size: 2.9rem; } }
+
+/* ---------- Menú en escritorio y tableta: la vidriera ---------- */
+@media (min-width: 701px) {
+  .menu { grid-template: minmax(0, 1fr) auto / 1fr auto; gap: 0; padding: var(--tope, var(--alto)) 0 0; background: linear-gradient(#1f5073, var(--petroleo) var(--tope, 5rem), #0b0f12 0); clip-path: none; overflow: hidden; transition: visibility 0s .75s; }
+  .menu.abierto { transition: none; }
+  .menu::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(10, 29, 44, .6); }
+  .menu nav { position: relative; grid-area: 1 / 1 / 2 / 3; display: flex; gap: 8px; height: 100%; padding: 8px 8px 0; overflow: hidden; }
+  .menu nav a { position: relative; flex: 1 1 0; width: auto; min-width: 0; overflow: hidden; background: #1a2229; font-size: clamp(1.5rem, 3.15vw, 3.6rem); line-height: 1; font-stretch: 104%; transition: flex-grow .7s var(--sale), translate .75s cubic-bezier(.7, 0, .2, 1); }
+  /* Cerrado, cada mitad espera a su lado, como las hojas de la puerta. */
+  .menu:not(.abierto) nav a:nth-child(-n+2) { translate: calc(-200% - 1.5rem) 0; } .menu:not(.abierto) nav a:nth-child(n+3) { translate: calc(200% + 1.5rem) 0; }
+  .menu nav a:hover, .menu nav a:focus-visible { flex-grow: 1.55; color: #fff; translate: none; } .menu nav a:focus-visible { outline-offset: -6px; }
+  .menu nav img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 1.08; filter: blur(7px) brightness(.72) saturate(.8); transition: filter .5s, scale .9s var(--sale); }
+  .menu nav a:nth-child(4) img { object-position: 50% 8%; } .menu nav a:nth-child(-n+2) img { object-position: 50% 80%; }
+  .menu nav a:hover img, .menu nav a:focus-visible img { filter: none; scale: 1; }
+  /* La franja amarilla de seguridad que cruza sus vidrios, y el reflejo. */
+  .menu nav a::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(transparent 46%, rgba(203, 208, 40, .9) 46% 48.2%, transparent 48.2%), linear-gradient(112deg, transparent 24%, rgba(255, 255, 255, .15) 24.2% 40%, transparent 40.2% 46%, rgba(255, 255, 255, .09) 46.2% 52%, transparent 52.2%), linear-gradient(transparent 55%, rgba(6, 16, 25, .85)); }
+  .menu nav span { position: absolute; z-index: 2; left: clamp(1rem, 1.9vw, 2rem); bottom: clamp(1.3rem, 3.4vh, 2.2rem); white-space: nowrap; }
+  .menu p, .menu__ig { align-self: stretch; padding: 1.3rem var(--lado) 1.5rem; background: #0b0f12; transition: opacity .4s; } .menu__ig { padding-left: 0; } .menu p span { margin-right: 2rem; }
+  .menu:not(.abierto) p, .menu:not(.abierto) .menu__ig { opacity: 0; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .pared { grid-template-columns: 1fr; padding-left: 0; } .luz { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 3.5rem var(--lado) 4.5rem; } .luz h2 { aspect-ratio: 1.7; } .barral { padding: 0 1rem; }
+  .frente { grid-template-columns: 1fr; } .mesita { padding-right: var(--lado); } .mesita::before { right: 0; } .vitrina { border-left-width: var(--lado); }
+}
+@media (max-width: 700px) {
+  .pared { grid-template-columns: 1fr; padding-left: 0; } .luz { gap: 1rem; width: 15.5rem; margin: 0 auto; padding: 3rem 0 3.2rem; } .luz h2 { font-size: 2.3rem; }
+  /* El mostrador sigue de largo: se desliza con el dedo. */
+  .barral { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58vw; padding: 1rem 1rem 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; background: var(--madera); background-size: 100% 6.6rem; background-position: 0 100%; background-repeat: no-repeat; } .barral::-webkit-scrollbar, .barral::before { display: none; }
+  .barral li { scroll-snap-align: center; } .barral .pizarra { width: 12.5rem; }
+  .frente { grid-template-columns: 1fr; } .mesita { padding-right: 1rem; } .mesita::before { right: 0; }
+  .vitrina { grid-template-columns: 1fr 1fr; border-width: .8rem .8rem 1.6rem; padding: 0; } .vitrina li { padding-top: 3.2rem; } .vitrina li:first-child { grid-column: 1 / 3; } .vitrina li:first-child img { width: 17rem; } .vitrina li:nth-child(2) img { width: 8.8rem; }
+  .vitrina li:first-child::before { content: ""; position: absolute; inset: auto 0 0; height: 4.9rem; border-top: 5px solid #d6ece6; background: #17181b; }
+}

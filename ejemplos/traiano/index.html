@@ -33,14 +33,15 @@
     <a class="pildora" href="#sedes">Cómo llegar</a>
   </header>
 
+  <!-- En escritorio el menú es la vidriera: cuatro paños que se cierran como la puerta corrediza -->
   <div class="menu" id="menu" data-menu>
     <nav aria-label="Principal">
-      <a href="#helados">Helados</a>
-      <a href="#cafe">Café</a>
-      <a href="#mesa">En la mesa</a>
-      <a href="#sedes">Sedes</a>
+      <a href="#helados"><img data-src="img/bowl-helado.jpg" alt="" /><span>Helados</span></a>
+      <a href="#cafe"><img data-src="img/torta-cafe.jpg" alt="" /><span>Café</span></a>
+      <a href="#mesa"><img data-src="img/recoleta-vereda.jpg" alt="" /><span>En la mesa</span></a>
+      <a href="#sedes"><img data-src="img/recoleta-fachada.jpg" alt="" /><span>Sedes</span></a>
     </nav>
-    <p>Laprida 2102, Recoleta<br />Av. Comodoro Martín Rivadavia 2096, Núñez</p>
+    <p><span>Laprida 2102, Recoleta</span> <span>Av. Comodoro Martín Rivadavia 2096, Núñez</span></p>
     <a class="menu__ig" href="https://www.instagram.com/traianoheladeriacafe/" target="_blank" rel="noopener">@traianoheladeriacafe</a>
   </div>
 
@@ -52,12 +53,12 @@
         <p>Café <i>&amp;</i> helados</p>
       </div>
       <div class="vidriera" data-vidriera>
-        <div class="pano pano--izq"><video src="video/helado.mp4" poster="video/helado.jpg" muted loop playsinline preload="none" aria-label="Armado de un vasito de helado con espátula"></video></div>
+        <div class="pano pano--izq"><video src="video/helado.mp4" muted loop playsinline preload="none" aria-label="Armado de un vasito de helado con espátula"></video></div>
         <div class="pano pano--puerta">
-          <video src="video/copas.mp4" poster="video/copas.jpg" muted loop playsinline preload="none" aria-label="Copas heladas y un milkshake en las mesas de la vereda"></video>
+          <video src="video/copas.mp4" muted loop playsinline preload="none" aria-label="Copas heladas y un milkshake en las mesas de la vereda"></video>
           <span class="hoja" aria-hidden="true"></span><span class="hoja hoja--der" aria-hidden="true"></span>
         </div>
-        <div class="pano pano--der"><video src="video/cafe.mp4" poster="video/cafe.jpg" muted loop playsinline preload="none" aria-label="Café con leche, tostados y pastelería del mostrador"></video></div>
+        <div class="pano pano--der"><video src="video/cafe.mp4" muted loop playsinline preload="none" aria-label="Café con leche, tostados y pastelería del mostrador"></video></div>
       </div>
       <a class="pizarra" href="#helados"><span>Helados</span><b>Traiano</b><span>100% artesanal</span></a>
       <button class="pausa" type="button" data-pausa aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pausa__si" d="M8 5v14M16 5v14"/><path class="pausa__no" d="M8 5l11 7-11 7z"/></svg><span class="sr">Pausar los videos</span></button>
@@ -75,29 +76,33 @@
       <div class="mostrador" aria-hidden="true"></div>
     </section>
 
-    <!-- 3 · Productos: dos rieles que se arrastran -->
-    <section class="productos" id="productos">
-      <div class="productos__cab" id="helados">
-        <h2>Conocé nuestros <b>productos</b></h2>
-        <h3>Helados</h3>
-      </div>
-      <div class="riel" data-riel>
-        <ul tabindex="0" aria-label="Helados">
-          <li><figure><img src="img/frutos.webp" width="440" height="740" loading="lazy" alt="Vaso alto con helado de crema y frutos rojos sobre chocolate" /></figure><h4>Copa de frutos rojos</h4><p>Con crema y chocolate</p></li>
-          <li><figure><img src="img/vaso.webp" width="336" height="620" loading="lazy" alt="Vasito de helado de dulce de leche con cucharita" /></figure><h4>Vasito de dulce de leche</h4><p>Bien cargado, a espátula</p></li>
-          <li><figure><img src="img/copa.webp" width="260" height="500" loading="lazy" alt="Vaso alto con helado de dulce de leche granizado" /></figure><h4>Copa de dulce de leche</h4><p>Granizado, en vaso alto</p></li>
-          <li class="riel__pizarra"><a class="pizarra" href="https://www.instagram.com/stories/highlights/17863136384157128/" target="_blank" rel="noopener"><span>¿Qué</span><b>sabores</b><span>hay hoy?</span><small>Mirá el destacado en Instagram</small></a></li>
+    <!-- 3 · Adentro: la pared gris con el cartel de luz, el mostrador, la mesa y la vitrina, como en Recoleta -->
+    <section class="adentro" id="productos" aria-label="Productos" data-adentro>
+      <div class="techo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="pared" id="helados">
+        <div class="luz">
+          <h2>Helado artesanal</h2>
+          <p aria-hidden="true"><svg viewBox="0 0 1000 272"><use href="#logo"/></svg></p>
+        </div>
+        <ul class="barral" tabindex="0" aria-label="Helados">
+          <li><img src="img/frutos.webp" width="440" height="740" loading="lazy" alt="Vaso alto con helado de crema y frutos rojos sobre chocolate" /><div><h3>Copa de frutos rojos</h3><p>Con crema y chocolate</p></div></li>
+          <li class="bajo"><img src="img/vaso.webp" width="336" height="620" loading="lazy" alt="Vasito de helado de dulce de leche con cucharita" /><div><h3>Vasito de dulce de leche</h3><p>A espátula</p></div></li>
+          <li class="medio"><img src="img/copa.webp" width="260" height="500" loading="lazy" alt="Vaso alto con helado de dulce de leche granizado" /><div><h3>Copa de dulce de leche</h3><p>Granizado</p></div></li>
+          <li class="apoyada"><a class="pizarra" href="https://www.instagram.com/stories/highlights/17863136384157128/" target="_blank" rel="noopener"><span>¿Qué</span><b>sabores</b><span>hay hoy?</span></a><div><h3>Los sabores del día</h3><p>En su Instagram</p></div></li>
         </ul>
       </div>
-
-      <div class="productos__cab productos__cab--sola" id="cafe"><h3>Café y algo rico</h3></div>
-      <div class="riel" data-riel>
-        <ul tabindex="0" aria-label="Café y algo rico">
-          <li><figure><img src="img/latte.webp" width="400" height="520" loading="lazy" alt="Café con leche en vaso de vidrio, con espuma y canela" /></figure><h4>Café con leche</h4><p>En vaso, con espuma</p></li>
-          <li class="plato"><figure><img src="img/tostado.webp" width="576" height="460" loading="lazy" alt="Plato con triángulos de tostado de jamón y queso" /></figure><h4>Tostado</h4><p>En pan de miga</p></li>
-          <li class="plato"><figure><img src="img/capuchino.webp" width="550" height="540" loading="lazy" alt="Taza de vidrio con capuchino" /></figure><h4>Capuchino</h4><p>En taza de doble vidrio</p></li>
-          <li class="plato"><figure><img src="img/muffin.webp" width="276" height="280" loading="lazy" alt="Muffin con chips de chocolate" /></figure><h4>Muffin</h4><p>Con chips de chocolate</p></li>
-          <li class="plato"><figure><img src="img/pebete.webp" width="295" height="185" loading="lazy" alt="Pebete tostado en un plato" /></figure><h4>Pebete</h4><p>Tostado a la plancha</p></li>
+      <div class="frente" id="cafe">
+        <div class="listones">
+          <h2>Café y algo rico</h2>
+          <ul class="mesita" aria-label="Café">
+            <li><img src="img/latte.webp" width="400" height="520" loading="lazy" alt="Café con leche en vaso de vidrio, con espuma y canela" /><div><h3>Café con leche</h3><p>En vaso</p></div></li>
+            <li><img src="img/capuchino.webp" width="550" height="540" loading="lazy" alt="Taza de vidrio con capuchino" /><div><h3>Capuchino</h3><p>En doble vidrio</p></div></li>
+          </ul>
+        </div>
+        <ul class="vitrina" aria-label="Para acompañar">
+          <li><img src="img/tostado.webp" width="576" height="460" loading="lazy" alt="Plato con triángulos de tostado de jamón y queso" /><div><h3>Tostado</h3><p>En pan de miga</p></div></li>
+          <li><img src="img/muffin.webp" width="276" height="280" loading="lazy" alt="Muffin con chips de chocolate" /><div><h3>Muffin</h3><p>Con chips de chocolate</p></div></li>
+          <li><img src="img/pebete.webp" width="295" height="185" loading="lazy" alt="Pebete tostado en un plato" /><div><h3>Pebete</h3><p>Tostado a la plancha</p></div></li>
         </ul>
       </div>
     </section>

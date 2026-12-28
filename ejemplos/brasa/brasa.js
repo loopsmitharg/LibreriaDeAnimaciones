@@ -3,7 +3,7 @@
      .bz-papel       papel de envoltorio a cuadros entre páginas
      [data-cinta]    cinta que acompaña apenas la velocidad del scroll
      [data-explota]  hero: la hamburguesa se despliega en capas cuando el mouse se acerca; en pantallas
-                     angostas queda fija en el centro y se abre con el scroll
+                     angostas se abre al tocarla: el texto le deja lugar y ocupa todo el alto
      [data-salsa]    hero: un hilo fino de ketchup sigue al puntero, por detrás de la hamburguesa
      [data-casa]     la casa: una espátula aplasta las bolitas de a una y les cae el cheddar
      [data-armador]  escena sticky: caen los ingredientes y se marcan en la comanda
@@ -93,50 +93,64 @@
     const sombras = $$('.bz-sombra', svg);   // la sombra de la capa de arriba se va al abrirse
     const c = (capas.length - 1) / 2;
     const cajas = etiquetas.map((li, i) => li && capas[i].getBBox());
-    // Pantalla angosta: el dedo no se "acerca", así que manda el scroll. El texto se va, la hamburguesa queda
-    // fija en el centro y se abre hacia arriba al mismo ritmo que el texto le deja lugar, hasta ocupar el alto
-    // de la pantalla. Sin toques: la escena entera entra siempre.
+    // Pantalla angosta: el dedo no se "acerca", así que se abre al tocarla. En su lugar no entra abierta, entonces
+    // el texto se corre y la hamburguesa va al centro y se despliega a todo el alto, con etiquetas a los dos lados.
+    // Otro toque, o seguir bajando, la cierra.
     const angosta = matchMedia('(max-width: 900px)');
-    const texto = $('.bz-hero__texto', hero);
-    const NAV = 68, AIRE = 27;
-    let abre = 0, meta = 0, px = 0, py = 0, tx = 0, ty = 0, tocado = false, anchoAntes = 0;
-    let porScroll = false, W = 0, H = 0, escAbierta = 1, aireAbierta = AIRE, desde = 0, crece = 1;
-    if (document.fonts) document.fonts.ready.then(() => { anchoAntes = 0; });   // re-medir con la fuente cargada
-    const medir = () => {
-      anchoAntes = innerWidth;
-      porScroll = angosta.matches && !reduce;
-      hero.classList.toggle('is-scroll', porScroll);
-      W = caja.clientWidth; H = svg.clientHeight || W * VB.height / VB.width;
-      etiquetas.forEach((li) => { if (li) li.style.cssText = ''; });
-      escAbierta = 1; aireAbierta = AIRE;
-      if (!porScroll) return;
-      const alto = innerHeight, u = W / VB.width, pila = 394;   // pila: alto del dibujo cerrado, en unidades
-      escAbierta = clamp(hero.clientWidth * .54 / W, .5, 1);    // deja lugar a las etiquetas de los dos lados
-      const libre = alto - NAV - 36;
-      aireAbierta = clamp((libre / (u * escAbierta) - pila) / (capas.length - 1), 20, 74);
-      const abierta = (pila + aireAbierta * (capas.length - 1)) * u * escAbierta;
-      crece = Math.max(60, (abierta - H) / 2);
-      const top = NAV + (alto - NAV - H) / 2;
-      hero.style.setProperty('--fija', `${top.toFixed(0)}px`);
-      hero.style.setProperty('--margen', `${(crece + 24).toFixed(0)}px`);
-      hero.style.setProperty('--recorrido', `${(crece + alto * .4).toFixed(0)}px`);
-      desde = texto.offsetTop + texto.offsetHeight + parseFloat(getComputedStyle(caja).marginTop) - top;
+    const texto = $('.bz-hero__texto', hero), cerrar = $('.bz-hero__cerrar', hero);
+    const NAV = 68, AIRE = 27, PIE = 52;
+    let abre = 0, meta = 0, px = 0, py = 0, tx = 0, ty = 0, tocada = false, usada = false, anchoAntes = 0;
+    let chica = false, W = 0, H = 0, escAbierta = 1, aireAbierta = AIRE, sube = 0, tocadaEn = 0, asoma = 0;
+    const tocar = (abrir) => {
+      tocada = abrir; meta = abrir ? 1 : 0;
+      caja.setAttribute('aria-expanded', abrir);
+      hero.classList.toggle('is-tocada', abrir && chica);
+      texto.inert = abrir && chica;
+      if (!abrir || !chica) return;
+      usada = true;
+      // Tramo del hero que va a ocupar: la pantalla que se está viendo, sin pasarse del final.
+      const alto = Math.min(innerHeight, hero.offsetHeight), ini = clamp(scrollY, 0, hero.offsetHeight - alto);
+      const u = W / VB.width, pila = 394, libre = alto - NAV - PIE;   // pila: alto del dibujo cerrado, en unidades
+      escAbierta = clamp(hero.clientWidth * .54 / W, .5, 1);          // deja lugar a las etiquetas
+      aireAbierta = clamp((libre / (u * escAbierta) - pila) / (capas.length - 1), 12, 74);
+      escAbierta = Math.min(escAbierta, libre / ((pila + aireAbierta * (capas.length - 1)) * u));
+      sube = ini + NAV + libre / 2 - (caja.offsetTop + H / 2);
       const lado = hero.clientWidth / 2 - 186 * u * escAbierta - 8;
       etiquetas.forEach((li) => { if (li) li.style.maxWidth = `${lado.toFixed(0)}px`; });
+      cerrar.style.top = `${(ini + alto - 34).toFixed(0)}px`;
+      tocadaEn = ini;
+      if (scrollY > ini + 1) scrollTo({ top: ini, behavior: 'smooth' });
     };
-    const pintar = () => {
+    const medir = () => {
+      anchoAntes = innerWidth;
+      chica = angosta.matches;
+      W = caja.clientWidth; H = svg.clientHeight || W * VB.height / VB.width;
+      etiquetas.forEach((li) => { if (li) li.style.cssText = ''; });
+      escAbierta = 1; aireAbierta = AIRE; sube = 0; abre = 0;
+      const boton = (chica || !mouse) && !reduce;
+      if (boton) { caja.setAttribute('role', 'button'); caja.tabIndex = 0; caja.setAttribute('aria-label', 'Ver los ingredientes de la hamburguesa'); }
+      else ['role', 'tabindex', 'aria-label'].forEach((a) => caja.removeAttribute(a));
+      tocar(false);
+      if (!boton) caja.removeAttribute('aria-expanded');
+    };
+    if (document.fonts) document.fonts.ready.then(() => { if (!tocada) anchoAntes = 0; });   // re-medir con la fuente cargada
+    const pintar = (dt, t = 0) => {
       // La barra del navegador del celular cambia el alto al scrollear: solo se re-mide si cambia el ancho.
       const remide = anchoAntes !== innerWidth;
       if (remide) medir();
-      if (porScroll) { meta = clamp((scrollY - desde) / crece, 0, 1); tx = ty = 0; }
+      if (chica && tocada && Math.abs(scrollY - tocadaEn) > innerHeight * .3) tocar(false);
+      // Mientras nadie la tocó, cada tanto las capas se separan apenas: avisa que se abre.
+      const fase = (t % 4200) / 750;
+      const asomaAntes = asoma; asoma = chica && !usada && t > 1500 && fase < 1 ? Math.sin(fase * Math.PI) * 5 : 0;
       // Quieta y ya dibujada: no hay nada que hacer en este frame.
-      if (!remide && Math.abs(meta - abre) + Math.abs(tx - px) + Math.abs(ty - py) < .002) return;
-      abre += (meta - abre) * (porScroll ? .22 : .09); px += (tx - px) * .08; py += (ty - py) * .08;
+      if (!remide && asoma === asomaAntes && Math.abs(meta - abre) + Math.abs(tx - px) + Math.abs(ty - py) < .002) return;
+      abre += (meta - abre) * (chica ? .13 : .09); px += (tx - px) * .08; py += (ty - py) * .08;
       const esc = 1 - (1 - escAbierta) * abre;
+      caja.style.transform = chica ? `translateY(${(sube * abre).toFixed(1)}px)` : '';
       svg.style.transform = `scale(${esc.toFixed(3)}) rotateY(${(px * 5).toFixed(2)}deg) rotateX(${(-py * 4).toFixed(2)}deg)`;
       capas.forEach((g, i) => {
         const k = i - c;
-        const y = -k * aireAbierta * abre;
+        const y = -k * (aireAbierta * abre + asoma);
         const x = px * k * 3 * abre;
         const rot = px * k * .35 * abre;
         g.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`;
@@ -144,7 +158,7 @@
         if (!li) return;
         const centro = (cajas[i].y + cajas[i].height / 2 + y - VB.y) / VB.height;
         const borde = li.classList.contains('is-der') ? 'left' : 'right';
-        if (porScroll) {
+        if (chica) {
           li.style.top = `${(H / 2 + (centro * H - H / 2) * esc).toFixed(1)}px`;
           li.style[borde] = `${(W / 2 + 186 * W / VB.width * esc).toFixed(1)}px`;
         } else {
@@ -152,7 +166,7 @@
           li.style[borde] = `${86 + (i % 3) * 3}%`;
         }
         li.style.translate = '0 -50%';
-        li.classList.toggle('is-on', abre > (porScroll ? .8 : .55));
+        li.classList.toggle('is-on', abre > (chica ? .8 : .55));
       });
       sombras.forEach((s) => { s.style.opacity = (1 - abre).toFixed(3); });
       hero.classList.toggle('is-abierta', abre > .3);
@@ -162,7 +176,7 @@
       enPantalla(hero, pintar);
       if (mouse) {
         hero.addEventListener('pointermove', (e) => {
-          if (porScroll) return;
+          if (chica) return;
           const r = caja.getBoundingClientRect();
           const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
           tx = clamp((e.clientX - cx) / (r.width / 2), -1.2, 1.2);
@@ -171,10 +185,16 @@
           const d = Math.hypot(tx, ty);
           meta = clamp(1.6 - d, 0, 1);
         });
-        hero.addEventListener('pointerleave', () => { meta = 0; tx = ty = 0; });
-      } else {   // tablet apaisada: hay lugar a los costados, se abre con un toque
-        caja.addEventListener('click', () => { if (!porScroll) { tocado = !tocado; meta = tocado ? 1 : 0; } });
+        hero.addEventListener('pointerleave', () => { if (!chica) { meta = 0; tx = ty = 0; } });
       }
+      // Abierta, cualquier toque en el hero la cierra (las capas se salen de la caja).
+      hero.addEventListener('click', (e) => {
+        if (!chica && mouse) return;
+        if (tocada) tocar(false); else if (caja.contains(e.target)) tocar(true);
+      });
+      caja.addEventListener('keydown', (e) => {
+        if (caja.getAttribute('role') === 'button' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tocar(!tocada); }
+      });
     }
   }
 
@@ -349,7 +369,7 @@
 
   /* ---------- Locales: horario de hoy ---------- */
   const hoy = String(new Date().getDay());
-  $$('.bz-local-horas li').forEach((li) => li.classList.toggle('is-hoy', li.dataset.dias.split(',').includes(hoy)));
+  $$('.bz-local__horas li').forEach((li) => li.classList.toggle('is-hoy', li.dataset.dias.split(',').includes(hoy)));
 
   /* ---------- Parrilla: fichas con física ---------- */
   const parrilla = $('[data-parrilla]');

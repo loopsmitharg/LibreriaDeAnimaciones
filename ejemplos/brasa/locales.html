@@ -12,13 +12,11 @@
   <link rel="stylesheet" href="../../assets/css/fonts.css" />
   <link rel="stylesheet" href="../../assets/css/shell.css" />
   <link rel="stylesheet" href="../../animaciones/cafeteria-ejemplo/shared/cafe.css" />
-  <link rel="stylesheet" href="../../animaciones/acordeon-horizontal/style.css" />
   <link rel="stylesheet" href="brasa.css" />
   <script>document.documentElement.classList.add('cf-js', 'bz-js'); if (sessionStorage.getItem('bz-papel')) document.documentElement.classList.add('bz-llegando');</script>
   <script defer src="../../assets/vendor/gsap.min.js"></script>
   <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../../animaciones/cafeteria-ejemplo/shared/cafe.js"></script>
-  <script defer src="../../animaciones/acordeon-horizontal/script.js"></script>
   <script defer src="brasa.js"></script>
 </head>
 <body class="bz">
@@ -32,7 +30,6 @@
       <a href="carta.html">Carta</a>
       <a href="locales.html" aria-current="page">Locales</a>
     </nav>
-    <a class="cf-nav__cta" href="carta.html">Pedir</a>
     <button class="cf-burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span><b class="cf-sr">Abrir menú</b></button>
   </header>
   <div class="cf-drawer" id="menu-movil" data-drawer>
@@ -48,31 +45,50 @@
   </div>
 
   <main>
-    <!-- Acordeón horizontal con FLIP (animaciones/acordeon-horizontal): un local por tarjeta. En mobile, fichas completas con dibujo y horarios -->
-    <section class="services" style="padding-top:clamp(7rem,14vh,9rem)">
-      <div class="services__inner">
-        <div class="services__heading">
-          <span class="kicker">Locales</span>
-          <h1 data-words>Tres planchas</h1>
-          <p>La misma carta en los tres. Elegí el que te quede más cerca.</p>
-        </div>
-        <div class="services-accordion">
-          <article class="service-accordion__item is-active" tabindex="0" aria-expanded="true">
-            <div class="service-accordion__signal" aria-hidden="true"><span class="material-icons-round">place</span><i></i><span class="material-icons-round">outdoor_grill</span></div>
-            <img class="bz-local-arte" src="img/salsas.webp" width="843" height="934" alt="" loading="lazy" />
-            <div class="service-accordion__copy"><span class="bz-local-num">Local 01</span><h3>Centro</h3><p><span class="bz-local-dir">Dirección de ejemplo 1234</span><span class="bz-local-hs">Todos los días de 12 a 0 h. </span>Barra al paso y mesas en la vereda.</p><ul class="bz-local-horas" aria-label="Horarios de Centro"><li data-dias="1,2,3,4,5,6,0"><span>Todos los días</span><b>12 a 0 h</b></li></ul><a class="service-card__more" href="carta.html">Ver la carta <span class="material-icons-round">north_east</span></a></div>
-          </article>
-          <article class="service-accordion__item" tabindex="0" aria-expanded="false">
-            <div class="service-accordion__signal" aria-hidden="true"><span class="material-icons-round">place</span><i></i><span class="material-icons-round">deck</span></div>
-            <img class="bz-local-arte" src="img/shake.webp" width="466" height="1199" alt="" loading="lazy" />
-            <div class="service-accordion__copy"><span class="bz-local-num">Local 02</span><h3>Parque</h3><p><span class="bz-local-dir">Dirección de ejemplo 567</span><span class="bz-local-hs">Todos los días de 12 a 1 h. </span>Patio con parrilla a la vista y cerveza tirada.</p><ul class="bz-local-horas" aria-label="Horarios de Parque"><li data-dias="1,2,3,4,5,6,0"><span>Todos los días</span><b>12 a 1 h</b></li></ul><a class="service-card__more" href="carta.html">Ver la carta <span class="material-icons-round">north_east</span></a></div>
-          </article>
-          <article class="service-accordion__item" tabindex="0" aria-expanded="false">
-            <div class="service-accordion__signal" aria-hidden="true"><span class="material-icons-round">place</span><i></i><span class="material-icons-round">delivery_dining</span></div>
-            <img class="bz-local-arte" src="img/papas.webp" width="548" height="951" alt="" loading="lazy" />
-            <div class="service-accordion__copy"><span class="bz-local-num">Local 03</span><h3>Estación</h3><p><span class="bz-local-dir">Dirección de ejemplo 89</span><span class="bz-local-hs">De lunes a sábado de 11 a 23 h. </span>Solo para llevar: pedís, esperás tres minutos y te vas.</p><ul class="bz-local-horas" aria-label="Horarios de Estación"><li data-dias="1,2,3,4,5,6"><span>Lunes a sábado</span><b>11 a 23 h</b></li><li data-dias="0"><span>Domingos</span><b>Cerrado</b></li></ul><a class="service-card__more" href="carta.html">Ver la carta <span class="material-icons-round">north_east</span></a></div>
-          </article>
-        </div>
+    <!-- Una ficha por local, igual en web y mobile: banda de color con su dibujo, dirección y horarios (hoy, marcado) -->
+    <section class="bz-locales">
+      <div class="bz-locales__head">
+        <span class="bz-kicker">Locales</span>
+        <h1 data-words>Tres planchas</h1>
+        <p>La misma carta en los tres. Elegí el que te quede más cerca.</p>
+      </div>
+      <div class="bz-locales__fila">
+        <article class="bz-local cf-fade">
+          <header class="bz-local__banda">
+            <div><span>Local 01</span><h2>Centro</h2></div>
+            <img src="img/salsas.webp" width="843" height="934" alt="" />
+          </header>
+          <div class="bz-local__txt">
+            <h3>Dirección de ejemplo 1234</h3>
+            <p>Barra al paso y mesas en la vereda.</p>
+            <ul class="bz-local__horas" aria-label="Horarios de Centro"><li data-dias="1,2,3,4,5,6,0"><span>Todos los días</span><b>12 a 0 h</b></li></ul>
+            <a class="bz-btn" href="carta.html">Ver la carta</a>
+          </div>
+        </article>
+        <article class="bz-local cf-fade">
+          <header class="bz-local__banda">
+            <div><span>Local 02</span><h2>Parque</h2></div>
+            <img src="img/shake.webp" width="466" height="1199" alt="" />
+          </header>
+          <div class="bz-local__txt">
+            <h3>Dirección de ejemplo 567</h3>
+            <p>Patio con parrilla a la vista y cerveza tirada.</p>
+            <ul class="bz-local__horas" aria-label="Horarios de Parque"><li data-dias="1,2,3,4,5,6,0"><span>Todos los días</span><b>12 a 1 h</b></li></ul>
+            <a class="bz-btn" href="carta.html">Ver la carta</a>
+          </div>
+        </article>
+        <article class="bz-local cf-fade">
+          <header class="bz-local__banda">
+            <div><span>Local 03</span><h2>Estación</h2></div>
+            <img src="img/papas.webp" width="548" height="951" alt="" />
+          </header>
+          <div class="bz-local__txt">
+            <h3>Dirección de ejemplo 89</h3>
+            <p>Solo para llevar: pedís, esperás tres minutos y te vas.</p>
+            <ul class="bz-local__horas" aria-label="Horarios de Estación"><li data-dias="1,2,3,4,5,6"><span>Lunes a sábado</span><b>11 a 23 h</b></li><li data-dias="0"><span>Domingos</span><b>Cerrado</b></li></ul>
+            <a class="bz-btn" href="carta.html">Ver la carta</a>
+          </div>
+        </article>
       </div>
     </section>
 
